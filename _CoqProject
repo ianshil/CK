@@ -6,11 +6,13 @@
 -R theories/Soundness Soundness
 -R theories/Completeness_th Complth
 -R theories/Completeness_seg Complseg
+-R theories/Completeness_epth Complepth
 -R theories/Completeness_segAB ComplsegAB
 -R theories/Completeness_segP ComplsegP
 -R theories/Conservativity Conservativity
 -R theories/Sequent Sequent
 -R theories/Sahlqvist Sahlqvist
 -R theories/Sahlqvist_prelims Sahlqvist_prelims
+-R theories/Sahlqvist_epth Sahlqvist_epth
 -R theories/Algebra Algebra
 theories

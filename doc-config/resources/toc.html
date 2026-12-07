@@ -27,9 +27,13 @@
     <div id="content" tabindex="-1" onblur="document.getElementById('content').focus()">
     <div id="main">
 <div id="toc">
-<p><strong>Jump to</strong> <a href="#syntax">Syntax and semantics</a> · <a href="#interpolation">Uniform interpolation</a> · <a href="#algebra">Algebra and general frames</a> · <a href="#preliminaries">Sahlqvist preliminaries</a> · <a href="#sahlqvist">Sahlqvist completeness</a></p>
+<p><strong>Jump to</strong> <a href="#syntax">Syntax and semantics</a> · <a href="#interpolation">Uniform interpolation</a> · <a href="#algebra">Algebra and general frames</a> · <a href="#preliminaries">Sahlqvist preliminaries</a> · <a href="#sahlqvist">Sahlqvist completeness</a> · <a href="#ep-theories">EP-theory completeness</a> · <a href="#sahlqvist-ep">Sahlqvist canonicity</a> · <a href="#scott-lemmon">Scott–Lemmon axioms</a> · <a href="#diamond-density">Limits of canonicity</a></p>
 
-<h2 id="syntax"><a href="Syntax.im_syntax.html">Syntax</a></h2>
+<h2 id="syntax">Syntax</h2>
+<ul class="doclist">
+  <li><a href="Syntax.im_syntax.html">Syntax of constructive modal formulas</a></li>
+  <li><a href="Syntax.Scott_Lemmon_syntax.html">Iterated modalities and the four-exponent Scott–Lemmon schemes</a></li>
+</ul>
 
 <h2><a>Generalised Hilbert calculus CK with axioms</a></h2>
 <ul class="doclist">
@@ -44,6 +48,8 @@
 <li><a href="GHC.properties.html">Properties of CK with axioms</a>
 
 </li>
+
+<li><a href="GHC.extra_properties.html">Hilbert lemmas for CK extensions, directed theories and substitution instances</a></li>
 
 <li><a href="GHC.enum.html">Enumeration of the language</a>
 
@@ -372,6 +378,62 @@
       <li><a href="Sahlqvist.completeness_examples.html">Soundness and strong completeness for CK extended by seriality or by box T</a></li>
     </ul>
   </li>
+</ul>
+
+<h2 id="ep-theories">Completeness via enhanced prime theories (EP-theories)</h2>
+<ul class="doclist">
+  <li><strong>Canonical construction</strong>
+    <ul class="doclist">
+      <li><a href="Complepth.general_epth_completeness.html">The canonical model, Truth Lemma, countermodels and generic strong completeness</a></li>
+      <li><a href="Complepth.epth_canonicity.html">Canonicity of axiom families, their unions and the resulting completeness theorems</a></li>
+    </ul>
+  </li>
+  <li><strong>CK–IK logics and weak-normality variants</strong>
+    <ul class="doclist">
+      <li><a href="Complepth.CK_IK.common_epth_conditions.html">Canonical frame conditions for Cd, Idb, Nd and Ndb</a></li>
+      <li><a href="Complepth.CK_IK.CK_completeness.html">Soundness and strong completeness of CK</a></li>
+      <li><a href="Complepth.CK_IK.WK_completeness.html">Soundness and strong completeness of WK</a></li>
+      <li><a href="Complepth.CK_IK.CK_Cd_completeness.html">Soundness and strong completeness of CK + Cd</a></li>
+      <li><a href="Complepth.CK_IK.CK_Idb_completeness.html">Soundness and strong completeness of CK + Idb</a></li>
+      <li><a href="Complepth.CK_IK.CK_Cd_Nd_completeness.html">Soundness and strong completeness of CK + Cd + Nd</a></li>
+      <li><a href="Complepth.CK_IK.CK_Idb_Nd_completeness.html">Soundness and strong completeness of CK + Idb + Nd</a></li>
+      <li><a href="Complepth.CK_IK.CK_Cd_Idb_completeness.html">Soundness and strong completeness of CK + Cd + Idb</a></li>
+      <li><a href="Complepth.CK_IK.IK_completeness.html">Soundness and strong completeness of IK</a></li>
+      <li><a href="Complepth.CK_IK.CK_Ndb_completeness.html">Soundness and strong completeness of CK + Ndb</a></li>
+      <li><a href="Complepth.CK_IK.CK_Cd_Ndb_completeness.html">Soundness and strong completeness of CK + Cd + Ndb</a></li>
+      <li><a href="Complepth.CK_IK.CK_Idb_Ndb_completeness.html">Soundness and strong completeness of CK + Idb + Ndb</a></li>
+      <li><a href="Complepth.CK_IK.CK_Cd_Idb_Ndb_completeness.html">Soundness and strong completeness of CK + Cd + Idb + Ndb</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="sahlqvist-ep">Sahlqvist canonicity via EP-theories</h2>
+<ul class="doclist">
+  <li><a href="Sahlqvist_epth.canonical_general.html">Formula-defined admissible sets and semi-descriptiveness of the canonical general frame</a></li>
+  <li><a href="Sahlqvist_epth.sahlqvist_canonicity.html">Canonicity of CK-Sahlqvist formulas and families</a></li>
+  <li><a href="Sahlqvist_epth.sahlqvist_completeness.html">Canonical countermodels and strong completeness for compiled first-order correspondents</a></li>
+  <li><a href="Sahlqvist_epth.CK_to_IK_Sahlqvist_extensions.html">Sahlqvist extensions of the twelve CK–IK and weak-normality logics</a></li>
+</ul>
+
+<h2 id="scott-lemmon">Scott–Lemmon axioms</h2>
+<ul class="doclist">
+  <li><a href="Complepth.SL.Scott_Lemmon_conditions.html">Sufficient frame conditions for the Scott–Lemmon schemes with zero or one final diamond</a></li>
+  <li><a href="Complepth.SL.Scott_Lemmon_34_one_diamond.html">Canonicity for modal words with one final diamond</a></li>
+  <li><a href="Complepth.SL.Scott_Lemmon_34_one_diamond_frame.html">The canonical frame condition for one final diamond</a></li>
+  <li><a href="Complepth.SL.Scott_Lemmon_34_epth_conditions.html">The canonical frame condition and canonicity with no final diamond</a></li>
+  <li><a href="Complepth.SL.Scott_Lemmon_34_up_to_one_diamond_completeness.html">Soundness and strong completeness for final diamond exponent zero or one</a></li>
+  <li><a href="Complepth.SL.Scott_Lemmon_34_completeness.html">Strong completeness with no final diamond</a></li>
+  <li><a href="Complepth.SL.Scott_Lemmon_34_one_diamond_completeness.html">Strong completeness with one final diamond</a></li>
+</ul>
+
+<h2 id="diamond-density">The limits of canonicity for diamond density</h2>
+<ul class="doclist">
+  <li><a href="Complepth.SL.limit.Diamond_density_algebra.html">The algebra of clopen sets and the π-extension of diamond</a></li>
+  <li><a href="Complepth.SL.limit.Diamond_density_interpretation.html">Interpreting formulas in the clopen algebra</a></li>
+  <li><a href="Complepth.SL.limit.Diamond_density_classification.html">Classifying proper prime theories by points</a></li>
+  <li><a href="Complepth.SL.limit.Diamond_density_frame.html">Intuitionistic futures and modal successors in the canonical frame</a></li>
+  <li><a href="Complepth.SL.limit.Diamond_density_nonroot_futures.html">Forbidden sets and intuitionistic futures away from the root</a></li>
+  <li><a href="Complepth.SL.limit.Diamond_density_noncanonicity.html">A counterexample to ◇p → ◇◇p on the EP-theory canonical frame of CK extended by density</a></li>
 </ul>
 
 </div>

@@ -1,0 +1,135 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link href="coqdoc.css" rel="stylesheet" type="text/css" />
+<link href="coqdocjs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="config.js"></script>
+<script type="text/javascript" src="coqdocjs.js"></script>
+</head>
+
+<body onload="document.getElementById('content').focus()">
+  <div id="header">
+    <span class="left">
+      <span class="modulename"> <script> document.write(document.title) </script> </span>
+    </span>
+
+    <span class="button" id="toggle-proofs"></span>
+
+    <span class="right">
+      <a href="https://github.com/ianshil/CK">Project Page</a>
+      <a href="./indexpage.html"> Index </a>
+      <a href="./toc.html"> Table of Contents </a>
+    </span>
+</div>
+    <div id="content" tabindex="-1" onblur="document.getElementById('content').focus()">
+    <div id="main">
+<h1 class="libtitle">Complepth.CK_IK.CK_completeness</h1>
+
+<div class="code">
+<span class="id" title="keyword">From</span> <span class="id" title="var">Stdlib</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <span class="id" title="library">Ensembles</span>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="keyword">Syntax</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Syntax.im_syntax.html#"><span class="id" title="library">im_syntax</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">GHC</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="GHC.CKH_export.html#"><span class="id" title="library">CKH_export</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Kripke</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Kripke.kripke_export.html#"><span class="id" title="library">kripke_export</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Soundness</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Soundness.CK_soundness.html#"><span class="id" title="library">CK_soundness</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Complepth</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Complepth.general_epth_completeness.html#"><span class="id" title="library">general_epth_completeness</span></a> <a class="idref" href="Complepth.CK_IK.common_epth_conditions.html#"><span class="id" title="library">common_epth_conditions</span></a>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab152"></a><h1 class="section">The canonical frame for CK</h1>
+
+
+<div class="paragraph"> </div>
+
+    With no additional axioms, the correspondence class consists of all
+    frames. The ep-theory construction also gives backward confluence, so the
+    canonical frame belongs to the smaller class <span class="inlinecode"><a class="idref" href="Complepth.CK_IK.CK_completeness.html#CK_epth_frames"><span class="id" title="definition">CK_epth_frames</span></a></span>. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Definition</span> <a id="CK_axioms" class="idref" href="#CK_axioms"><span class="id" title="definition">CK_axioms</span></a> : <a class="idref" href="Syntax.im_syntax.html#form"><span class="id" title="inductive">form</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <span class="id" title="keyword">Prop</span> := <span class="id" title="keyword">fun</span> <span class="id" title="var">_</span> =&gt; <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#False"><span class="id" title="inductive">False</span></a>.<br/>
+
+<br/>
+<span class="id" title="keyword">Definition</span> <a id="CK_epth_frames" class="idref" href="#CK_epth_frames"><span class="id" title="definition">CK_epth_frames</span></a> (<a id="F:1" class="idref" href="#F:1"><span class="id" title="binder">F</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a>) : <span class="id" title="keyword">Prop</span> :=<br/>
+&nbsp;&nbsp;<a class="idref" href="Kripke.kripke_sem.html#backward_confluent"><span class="id" title="definition">backward_confluent</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#F:1"><span class="id" title="variable">F</span></a>.<br/>
+
+<br/>
+<span class="id" title="keyword">Lemma</span> <a id="CF_CK" class="idref" href="#CF_CK"><span class="id" title="lemma">CF_CK</span></a> : (<span class="id" title="keyword">fun</span> <span class="id" title="var">_</span> =&gt; <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#True"><span class="id" title="inductive">True</span></a>) (<a class="idref" href="Complepth.general_epth_completeness.html#CF"><span class="id" title="definition">CF</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#CK_axioms"><span class="id" title="definition">CK_axioms</span></a>).<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">exact</span> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#I"><span class="id" title="constructor">I</span></a>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Lemma</span> <a id="CF_CK_epth" class="idref" href="#CF_CK_epth"><span class="id" title="lemma">CF_CK_epth</span></a> : <a class="idref" href="Complepth.CK_IK.CK_completeness.html#CK_epth_frames"><span class="id" title="definition">CK_epth_frames</span></a> (<a class="idref" href="Complepth.general_epth_completeness.html#CF"><span class="id" title="definition">CF</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#CK_axioms"><span class="id" title="definition">CK_axioms</span></a>).<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">unfold</span> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#CK_epth_frames"><span class="id" title="definition">CK_epth_frames</span></a>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <a class="idref" href="Complepth.general_epth_completeness.html#CF_backward_confluent"><span class="id" title="lemma">CF_backward_confluent</span></a>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Lemma</span> <a id="CK_epth_frames_correspond" class="idref" href="#CK_epth_frames_correspond"><span class="id" title="lemma">CK_epth_frames_correspond</span></a> <a id="F:2" class="idref" href="#F:2"><span class="id" title="binder">F</span></a> : <a class="idref" href="Complepth.CK_IK.CK_completeness.html#CK_epth_frames"><span class="id" title="definition">CK_epth_frames</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#F:2"><span class="id" title="variable">F</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> (<span class="id" title="keyword">fun</span> <span class="id" title="var">_</span> =&gt; <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#True"><span class="id" title="inductive">True</span></a>) <a class="idref" href="Complepth.CK_IK.CK_completeness.html#F:2"><span class="id" title="variable">F</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">_</span>. <span class="id" title="tactic">exact</span> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#I"><span class="id" title="constructor">I</span></a>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab153"></a><h1 class="section">Soundness and strong completeness for the two frame classes</h1>
+
+
+<div class="paragraph"> </div>
+
+    The general completeness theorem applies first to all frames and then to
+    backward-confluent frames, since both classes contain the canonical
+    frame. CK soundness gives the converse implication for arbitrary contexts
+    in both classes. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="CK_Strong_Completeness" class="idref" href="#CK_Strong_Completeness"><span class="id" title="lemma">CK_Strong_Completeness</span></a> : <span class="id" title="keyword">forall</span> <a id="55485d85e29df2faa6748490a2d4cd13" class="idref" href="#55485d85e29df2faa6748490a2d4cd13"><span class="id" title="binder">Γ</span></a> <a id="6d99d4a7cb908e141b2f4c9b66be9fba" class="idref" href="#6d99d4a7cb908e141b2f4c9b66be9fba"><span class="id" title="binder">φ</span></a>,<br/>
+&nbsp;&nbsp;<a class="idref" href="Kripke.kripke_sem.html#loc_conseq"><span class="id" title="definition">loc_conseq</span></a> (<span class="id" title="keyword">fun</span> <span class="id" title="var">_</span> =&gt; <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#True"><span class="id" title="inductive">True</span></a>) <a class="idref" href="Complepth.CK_IK.CK_completeness.html#55485d85e29df2faa6748490a2d4cd13"><span class="id" title="variable">Γ</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#6d99d4a7cb908e141b2f4c9b66be9fba"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="GHC.CKH.html#CKH_prv"><span class="id" title="definition">CKH_prv</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#55485d85e29df2faa6748490a2d4cd13"><span class="id" title="variable">Γ</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#6d99d4a7cb908e141b2f4c9b66be9fba"><span class="id" title="variable">φ</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">Γ</span> φ <span class="id" title="var">H</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">exact</span> (<a class="idref" href="Complepth.general_epth_completeness.html#Strong_Completeness"><span class="id" title="lemma">Strong_Completeness</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#CK_axioms"><span class="id" title="definition">CK_axioms</span></a> (<span class="id" title="keyword">fun</span> <span class="id" title="var">_</span> =&gt; <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#True"><span class="id" title="inductive">True</span></a>) <a class="idref" href="Complepth.CK_IK.CK_completeness.html#CF_CK"><span class="id" title="lemma">CF_CK</span></a> <span class="id" title="var">Γ</span> φ <span class="id" title="var">H</span>).<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="CK_Sound_Complete" class="idref" href="#CK_Sound_Complete"><span class="id" title="lemma">CK_Sound_Complete</span></a> : <span class="id" title="keyword">forall</span> <a id="a66eb0e7c85ea280f33904e5ac83af54" class="idref" href="#a66eb0e7c85ea280f33904e5ac83af54"><span class="id" title="binder">Γ</span></a> <a id="f31941f97cff399b3460ce2d587b0530" class="idref" href="#f31941f97cff399b3460ce2d587b0530"><span class="id" title="binder">φ</span></a>,<br/>
+&nbsp;&nbsp;<a class="idref" href="GHC.CKH.html#CKH_prv"><span class="id" title="definition">CKH_prv</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#a66eb0e7c85ea280f33904e5ac83af54"><span class="id" title="variable">Γ</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#f31941f97cff399b3460ce2d587b0530"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#::type_scope:x_'&lt;-&gt;'_x"><span class="id" title="notation">&lt;-&gt;</span></a> <a class="idref" href="Kripke.kripke_sem.html#loc_conseq"><span class="id" title="definition">loc_conseq</span></a> (<span class="id" title="keyword">fun</span> <span class="id" title="var">_</span> =&gt; <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#True"><span class="id" title="inductive">True</span></a>) <a class="idref" href="Complepth.CK_IK.CK_completeness.html#a66eb0e7c85ea280f33904e5ac83af54"><span class="id" title="variable">Γ</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#f31941f97cff399b3460ce2d587b0530"><span class="id" title="variable">φ</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">Γ</span> φ. <span class="id" title="tactic">split</span>; [<span class="id" title="tactic">apply</span> <a class="idref" href="Soundness.CK_soundness.html#CK_Soundness"><span class="id" title="lemma">CK_Soundness</span></a> | <span class="id" title="tactic">apply</span> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#CK_Strong_Completeness"><span class="id" title="lemma">CK_Strong_Completeness</span></a>].<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="suff_CK_Strong_Completeness" class="idref" href="#suff_CK_Strong_Completeness"><span class="id" title="lemma">suff_CK_Strong_Completeness</span></a> : <span class="id" title="keyword">forall</span> <a id="de9bdb4e9c2be34cf9b5e2f20d66b06e" class="idref" href="#de9bdb4e9c2be34cf9b5e2f20d66b06e"><span class="id" title="binder">Γ</span></a> <a id="ff6bfbc9a0c453784b0bcccf32874e12" class="idref" href="#ff6bfbc9a0c453784b0bcccf32874e12"><span class="id" title="binder">φ</span></a>,<br/>
+&nbsp;&nbsp;<a class="idref" href="Kripke.kripke_sem.html#loc_conseq"><span class="id" title="definition">loc_conseq</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#CK_epth_frames"><span class="id" title="definition">CK_epth_frames</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#de9bdb4e9c2be34cf9b5e2f20d66b06e"><span class="id" title="variable">Γ</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#ff6bfbc9a0c453784b0bcccf32874e12"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="GHC.CKH.html#CKH_prv"><span class="id" title="definition">CKH_prv</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#de9bdb4e9c2be34cf9b5e2f20d66b06e"><span class="id" title="variable">Γ</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#ff6bfbc9a0c453784b0bcccf32874e12"><span class="id" title="variable">φ</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">Γ</span> φ <span class="id" title="var">H</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">exact</span> (<a class="idref" href="Complepth.general_epth_completeness.html#Strong_Completeness"><span class="id" title="lemma">Strong_Completeness</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#CK_axioms"><span class="id" title="definition">CK_axioms</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#CK_epth_frames"><span class="id" title="definition">CK_epth_frames</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#CF_CK_epth"><span class="id" title="lemma">CF_CK_epth</span></a> <span class="id" title="var">Γ</span> φ <span class="id" title="var">H</span>).<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="suff_CK_Sound_Complete" class="idref" href="#suff_CK_Sound_Complete"><span class="id" title="lemma">suff_CK_Sound_Complete</span></a> : <span class="id" title="keyword">forall</span> <a id="a27a3f5be2c643b658176c4fa6dd32d6" class="idref" href="#a27a3f5be2c643b658176c4fa6dd32d6"><span class="id" title="binder">Γ</span></a> <a id="ec4b304ddf42d851d75fca6932b4d645" class="idref" href="#ec4b304ddf42d851d75fca6932b4d645"><span class="id" title="binder">φ</span></a>,<br/>
+&nbsp;&nbsp;<a class="idref" href="GHC.CKH.html#CKH_prv"><span class="id" title="definition">CKH_prv</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#a27a3f5be2c643b658176c4fa6dd32d6"><span class="id" title="variable">Γ</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#ec4b304ddf42d851d75fca6932b4d645"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#::type_scope:x_'&lt;-&gt;'_x"><span class="id" title="notation">&lt;-&gt;</span></a> <a class="idref" href="Kripke.kripke_sem.html#loc_conseq"><span class="id" title="definition">loc_conseq</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#CK_epth_frames"><span class="id" title="definition">CK_epth_frames</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#a27a3f5be2c643b658176c4fa6dd32d6"><span class="id" title="variable">Γ</span></a> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#ec4b304ddf42d851d75fca6932b4d645"><span class="id" title="variable">φ</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">Γ</span> φ. <span class="id" title="tactic">split</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> <span class="id" title="var">Hprv</span> <span class="id" title="var">M</span> <span class="id" title="var">HM</span> <span class="id" title="var">w</span> <span class="id" title="var">Hw</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">exact</span> (<a class="idref" href="Soundness.CK_soundness.html#CK_Soundness"><span class="id" title="lemma">CK_Soundness</span></a> <span class="id" title="var">Γ</span> φ <span class="id" title="var">Hprv</span> <span class="id" title="var">M</span> (<a class="idref" href="Complepth.CK_IK.CK_completeness.html#CK_epth_frames_correspond"><span class="id" title="lemma">CK_epth_frames_correspond</span></a> (@<a class="idref" href="Kripke.kripke_sem.html#fra"><span class="id" title="method">fra</span></a> <span class="id" title="var">M</span>) <span class="id" title="var">HM</span>) <span class="id" title="var">w</span> <span class="id" title="var">Hw</span>).<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">apply</span> <a class="idref" href="Complepth.CK_IK.CK_completeness.html#suff_CK_Strong_Completeness"><span class="id" title="lemma">suff_CK_Strong_Completeness</span></a>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+</div>
+</div>
+<div id="footer">
+  Generated by <a href="http://coq.inria.fr/">coqdoc</a> and improved with <a href="https://github.com/tebbi/coqdocjs">CoqdocJS</a>
+</div>
+</div>
+</body>
+
+</html>
