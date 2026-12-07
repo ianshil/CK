@@ -219,7 +219,7 @@ induction ψ ; intros c ; split ; intros H0 ; simpl ; try simpl in H1 ; auto.
     destruct HB as (C & (D & HD0 & HD1) & HC) ; subst ; auto.
     intros B HB. apply K0 in HB. inversion HB ; subst. apply imp_Id_gen. }
   pose (Lindenbaum_cworld _ _ H1). destruct e as [w [Hw1 Hw2]].
-  assert (~ pair_extCKH_prv AdAxCdIdb (Union _ (@th c) (fun x => exists A, (@th w) A /\ x = ◊ A)) (fun x => exists A, ~ ((@th w) A) /\ x = □ A)).
+  assert (~ pair_extCKH_prv AdAxCdIdb (Union _ (@th c) (fun x => exists A, (@th w) A /\ x = ◊ A)) (fun x => exists A, ~ ((@th w) A) /\ x = (□ A))).
   { intro. destruct H2 as (l & K0 & K1).
     destruct (list_disj_map_Box l) as (l' & Hl') ; subst. intros. apply K0 in H2. destruct H2. destruct H2 ; subst ; eexists ; auto.
     apply list_disj_Box in K1.
@@ -248,7 +248,7 @@ induction ψ ; intros c ; split ; intros H0 ; simpl ; try simpl in H1 ; auto.
   assert (cireach  c v). intros C HC ; auto. unfold In in *. unfold th in *. apply Hv1 ; left ; auto.
   assert (cmreach  v w). split.
   { intros. unfold th in *. epose (LEM _). destruct o as [P | NP] ; [exact P | ].
-    exfalso. assert ((fun x : form => exists A : form, ~ (let (th, _, _) := w in th) A /\ x = □ A) (□ A)).
+    exfalso. assert ((fun x : form => exists A : form, ~ (let (th, _, _) := w in th) A /\ x = (□ A)) (□ A)).
     exists A ; split ; auto. apply Hv2 in H4. auto. }
   { intros. unfold th in *. apply Hv1. right ; exists A ; split ; auto. }
     pose (H0 _ H2 _ H3). apply IHψ in f ; auto. assert (~ ((@th w) ψ)).
@@ -340,7 +340,7 @@ split.
       * split ; intros A HA. 2: unfold th ; unfold cexpl ; cbn ; unfold AllForm ; auto.
         apply Closed. eapply MP. apply EFQ. apply Id ; auto.
   + assert (~ pair_extCKH_prv AdAxCdIdb (Union _ (@th x) (fun B => exists A, (@th z) A /\ B = ◊ A))
-        (fun B => exists A, ~ ((@th z) A) /\ B = □ A)).
+        (fun B => exists A, ~ ((@th z) A) /\ B = (□ A))).
     { intro. destruct H0 as (l & H1 & H2).
       apply partial_finite in H2. destruct H2 as (lz & H3 & H4). apply prv_list_left_conj in H4.
       destruct (list_Diam_map_repr lz) as (dlz & J0) ; subst. intros. apply H3 in H0. destruct H0. destruct H0 ; subst ; eexists ; auto.
@@ -362,7 +362,7 @@ split.
     * intros A HA. apply H1. left. auto.
     * split ; intros A HA.
       destruct (LEM ((@th z) A)) ; auto.
-      assert ((fun B : form => exists A : form, ~ (@th z) A /\ B = □ A) (□ A)). exists A ; split ; auto.
+      assert ((fun B : form => exists A : form, ~ (@th z) A /\ B = (□ A)) (□ A)). exists A ; split ; auto.
       apply H2 in H3 ; exfalso ; auto.
       apply H1. right. exists A ; auto.
 Qed.

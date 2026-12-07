@@ -565,7 +565,7 @@ eapply MP. eapply MP. apply Imp_trans.
 eapply MP. eapply MP. apply Imp_trans.
 - apply extCKH_Deduction_Theorem. apply extCKH_Deduction_Theorem.
   eapply MP. apply Id ; left ; right ; split. apply extCKH_Deduction_Theorem.
-  apply extCKH_monot with (Union _ (Union _ Γ (Singleton _ (□ φ))) (Singleton _ (◊¬φ))).
+  apply extCKH_monot with (Union _ (Union _ Γ (Singleton _ (□ φ))) (Singleton _ (◊ (¬φ)))).
   apply extCKH_Detachment_Theorem.
   eapply MP. eapply MP. apply Imp_trans. 2: apply Ax ; right ; right ; reflexivity.
   eapply MP. apply Ax ; left ; right ; eapply Kd ; reflexivity.

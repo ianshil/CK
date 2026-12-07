@@ -842,7 +842,7 @@ dependent destruction Hp; simpl in Hleh.
 - forward. apply ImpLImp.
   + backward. apply IHh with Hp1. lia. ms.
   + backward. apply IHh with Hp2. lia. ms.
-- case (decide ((□ φ0 → φ3) = □ φ1 → φ2)); intro Heq.
+- case (decide ((□ φ0 → φ3) = (□ φ1 → φ2))); intro Heq.
   + dependent destruction Heq; subst.
       exch 0. apply weakening. exch 0. apply weakening. peapply Hp2.
   + forward. apply ImpBox.
@@ -1181,7 +1181,7 @@ Qed.
 
 Global Hint Resolve imp_cut : proof.
 
-Lemma open_boxes_case Δ : {φ | (□ φ) ∈ Δ} + {∅ ≡ ⊗Δ}.
+Lemma open_boxes_case Δ : {φ | (□ φ) ∈ Δ} + {∅ ≡ (⊗Δ)}.
 Proof.
 unfold open_boxes.
 induction Δ as [|ψ Δ IH] using gmultiset_rec.

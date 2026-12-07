@@ -107,7 +107,7 @@ Equations e_rule_12 {Δ : list form} {ϕ : form}
   (* Default case *)
   | _ , _ => ⊤.
 Next Obligation.
-enough ((□⁻¹ rm (◊ δ3) (rm (◊ δ1 → δ2) Δ)) = □⁻¹ rm (◊ δ3) Δ).
+enough ((□⁻¹ rm (◊ δ3) (rm (◊ δ1 → δ2) Δ)) = (□⁻¹ rm (◊ δ3) Δ)).
 - rewrite H. apply env_order_compat ; cbn ; [ lia | apply l_open_boxes_env_order].
 - repeat rewrite l_open_boxes_rm ; auto.
 Qed.
@@ -200,7 +200,7 @@ Equations a_rule_env17 {Δ : list form} {ϕ : form}
   (* Default case *)
   | _ , _ => ⊥.
 Next Obligation.
-enough ((□⁻¹ rm (◊ δ3) (rm (◊ δ1 → δ2) Δ)) = □⁻¹ rm (◊ δ3) Δ).
+enough ((□⁻¹ rm (◊ δ3) (rm (◊ δ1 → δ2) Δ)) = (□⁻¹ rm (◊ δ3) Δ)).
 - rewrite H. apply env_order_compat ; cbn ; [ lia | apply l_open_boxes_env_order].
 - repeat rewrite l_open_boxes_rm ; auto.
 Qed.

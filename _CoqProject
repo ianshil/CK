@@ -1,3 +1,5 @@
+# Let guarded clear tactics backtrack when the hypothesis is already gone.
+-arg -w -arg +clear-no-such-hyp
 -R theories/GHC GHC
 -R theories/Syntax Syntax
 -R theories/Kripke Kripke

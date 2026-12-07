@@ -96,6 +96,9 @@ Defined.
 
 End CountablyManyFormulas.
 
+(* Keep the shallow induction principles: registering an All scheme for sum
+   would add induction hypotheses to each binary case of the public eliminators. *)
+#[warnings="-register-all"]
 Inductive subformP : form -> form -> Prop :=
 | SubEq : ∀ φ, subformP φ φ
 | SubAnd : ∀ φ ψ1 ψ2, (subformP φ ψ1 + subformP φ ψ2) -> subformP φ (ψ1 ∧ ψ2)
@@ -103,6 +106,7 @@ Inductive subformP : form -> form -> Prop :=
 | SubImpl : ∀ φ ψ1 ψ2, (subformP φ ψ1 + subformP φ ψ2) -> subformP φ (ψ1 → ψ2)
 | SubBox : ∀ φ ψ, subformP φ ψ -> subformP φ (□ ψ)
 | SubDiam : ∀ φ ψ, subformP φ ψ -> subformP φ (◊ ψ).
+Create HintDb dyckhoff.
 Local Hint Constructors subformP : dyckhoff.
 
 (** ** Weight

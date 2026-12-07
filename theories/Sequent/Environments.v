@@ -11,7 +11,7 @@ Require Export stdpp.gmultiset.
 
 (* The sequent proofs use the earlier stdpp name for list membership. *)
 
-Notation elem_of_list_In := list_elem_of_In (only parsing).
+Abbreviation elem_of_list_In := list_elem_of_In (only parsing).
 
 (** Our propositional formulas, including their countability. *)
 Require Export im_syntax.
@@ -26,6 +26,13 @@ Definition env  := @gmultiset form form_eq_dec form_count.
 
 Global Instance singleton  : Singleton form env := gmultiset_singleton.
 Global Instance singletonMS  : SingletonMS form env := base.singleton.
+
+Create HintDb mset.
+Create HintDb multiset.
+Create HintDb proof.
+Create Rewrite HintDb proof.
+Create HintDb order.
+Create Rewrite HintDb order.
 
 Global Hint Unfold mult empty singleton union intersection env : mset.
 (* useful notations :
@@ -45,7 +52,7 @@ Ltac ms :=
   repeat rewrite gmultiset_elem_of_disj_union; try tauto;
   multiset_solver.
 
-Notation "Γ • φ" := (disj_union Γ (base.singletonMS φ)) (at level 105, φ at level 85, left associativity).
+Notation "Γ • φ" := (disj_union Γ (base.singletonMS φ)) (at level 89, φ at level 85, left associativity).
 
 Section GeneralEnvironments.
 
@@ -114,9 +121,9 @@ Definition irreducible (Γ : env) :=
   ∀ φ ψ, ¬ (φ ∧ ψ) ∈ Γ /\ ¬ (φ ∨ ψ) ∈ Γ.
 
 
-Definition is_double_negation φ ψ := φ = ¬ ¬ ψ.
+Definition is_double_negation φ ψ := φ = (¬ ¬ ψ).
 Global Instance decidable_is_double_negation φ ψ :
-  Decision (is_double_negation φ ψ) := decide (φ =  ¬ ¬ ψ).
+  Decision (is_double_negation φ ψ) := decide (φ = (¬ ¬ ψ)).
 
 Definition is_implication  (φ ψ : form) := exists θ, φ = (θ → ψ).
 Global Instance decidable_is_implication φ ψ : Decision (is_implication φ ψ).
@@ -128,8 +135,8 @@ case (decide (φ2 = ψ)).
 - intro n. right; intros [θ Hθ]. now dependent destruction Hθ.
 Defined.
 
-Definition is_negation φ ψ := φ = ¬ ψ.
-Global Instance decidable_is_negation φ ψ : Decision (is_negation φ ψ) := decide (φ =  ¬ ψ).
+Definition is_negation φ ψ := φ = (¬ ψ).
+Global Instance decidable_is_negation φ ψ : Decision (is_negation φ ψ) := decide (φ = (¬ ψ)).
 
 Definition is_diam_implication  (φ : form) := exists θ ψ, φ = ((◊ θ) → ψ).
 Global Instance decidable_is_diam_implication φ : Decision (is_diam_implication φ).
@@ -544,7 +551,7 @@ destruct (is_box a) eqn:E.
 Qed.
 
 Notation "⊙ φ" := (open_box φ) (at level 75).
-Notation "⊗ Γ" := (open_boxes Γ) (at level 75).
+Notation "⊗ Γ" := (open_boxes Γ) (at level 69, Γ at level 75).
 
 Section Modal.
 
@@ -730,7 +737,7 @@ induction l as [| a l].
 Qed.
 
 Lemma list_to_set_disj_env_add Δ v:
-  ((list_to_set_disj Δ : env) • v : env) ≡ list_to_set_disj (v :: Δ).
+  ((list_to_set_disj Δ : env) • v) ≡ list_to_set_disj (v :: Δ).
 Proof. ms. Qed.
 
 Lemma list_to_set_disj_rm Δ v:

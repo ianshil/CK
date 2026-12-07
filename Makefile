@@ -13,8 +13,9 @@ BUILD_FILES := $(foreach DIR,$(DIRS),$(addprefix $(DIR)/,$(BUILD_PATTERNS)))
 
 _: makefile.coq
 
-makefile.coq:
-	coq_makefile -f _CoqProject -docroot docs -o $@
+# The library exposes several logical roots and uses Rocq's user-contrib layout.
+makefile.coq: _CoqProject Makefile
+	rocq makefile --no-rocq-package-warning -f _CoqProject -docroot docs -o $@
 
 
 doc: makefile.coq

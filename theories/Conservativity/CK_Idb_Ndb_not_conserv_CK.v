@@ -17,7 +17,7 @@ Section negboxbot_negneg_box.
 Lemma negboxbot_negneg_box_prv : forall Γ φ, CKIdbNdbH_prv Γ ((¬ □ ⊥) → (¬ ¬ □ φ) → □ ¬ ¬ φ).
 Proof.
 intros.
-assert (CKIdbNdbH_prv Γ ((□ φ) → ((◊ ¬ φ) → (□ ⊥)))).
+assert (CKIdbNdbH_prv Γ ((□ φ) → ((◊ (¬ φ)) → (□ ⊥)))).
 { eapply MP. eapply MP. apply Imp_trans.
   - Unshelve. 2: exact (□ ¬ ¬ φ). eapply MP. apply Ax ; left ; right ; eapply Kb ; reflexivity.
     apply Nec. apply extCKH_Deduction_Theorem. apply extCKH_Deduction_Theorem.
@@ -27,7 +27,7 @@ assert (CKIdbNdbH_prv Γ ((□ φ) → ((◊ ¬ φ) → (□ ⊥)))).
     + apply extCKH_Deduction_Theorem. eapply MP. eapply MP. apply Imp_trans.
        apply Id ; right ; apply In_singleton.
        apply Ax ; right ; right ; auto. }
-assert (CKIdbNdbH_prv Γ ((¬ (¬ (□ φ))) → ((¬ □ ⊥) → (¬ ◊ ¬ φ)))).
+assert (CKIdbNdbH_prv Γ ((¬ (¬ (□ φ))) → ((¬ □ ⊥) → (¬ ◊ (¬ φ))))).
 repeat apply extCKH_Deduction_Theorem. eapply MP. apply Id ; left ; left ; right ; apply In_singleton.
 apply extCKH_Deduction_Theorem. eapply MP. apply Id ; left ; left ; right ; apply In_singleton.
 repeat apply extCKH_Detachment_Theorem in H.

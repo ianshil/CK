@@ -165,7 +165,7 @@ match l with
  | h :: t => h ∨ list_disj t
 end.
 
-Lemma list_disj_map_Box : forall l, (forall A, List.In A l -> exists B, A = □ B) ->
+Lemma list_disj_map_Box : forall l, (forall A, List.In A l -> exists B, A = (□ B)) ->
                 exists l', l = map Box l'.
 Proof.
 induction l ; cbn ; intros ; auto.
