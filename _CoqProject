@@ -8,4 +8,7 @@
 -R theories/Completeness_segP ComplsegP
 -R theories/Conservativity Conservativity
 -R theories/Sequent Sequent
+-R theories/Sahlqvist Sahlqvist
+-R theories/Sahlqvist_prelims Sahlqvist_prelims
+-R theories/Algebra Algebra
 theories
