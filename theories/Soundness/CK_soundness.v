@@ -11,7 +11,7 @@ Require Import general_soundness.
 
 Section CK_soundness.
 
-Theorem CK_Soundness : forall Γ phi, (CKH_prv Γ phi) ->  (loc_conseq (fun x => True) Γ phi).
+Theorem CK_Soundness : forall Γ φ, (CKH_prv Γ φ) ->  (loc_conseq (fun x => True) Γ φ).
 Proof.
 apply Soundness. firstorder.
 Qed.

@@ -11,7 +11,7 @@ Require Import general_soundness.
 
 Section CK_Idb_soundness.
 
-Theorem CKIdb_Soundness : forall Γ phi, (CKIdbH_prv Γ phi) ->  (loc_conseq Idb_frame Γ phi).
+Theorem CKIdb_Soundness : forall Γ φ, (CKIdbH_prv Γ φ) ->  (loc_conseq Idb_frame Γ φ).
 Proof.
 apply Soundness. pose correspond_Idb.
 intro F ; intros H A HA ; destruct HA as (B & C & J) ; subst ; apply i ; auto.

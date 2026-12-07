@@ -9,14 +9,14 @@ Import ListNotations.
 
 Fixpoint L_enum n :=
   match n with
-  | 0 => [Bot]
+  | 0 => [⊥]
   | S n => let LL := list_prod (L_enum n) (L_enum n)
-          in L_enum n ++ [Var n]
-                    ++ map (fun p => And (fst p) (snd p)) LL
-                    ++ map (fun p => Or (fst p) (snd p)) LL
-                    ++ map (fun p => Imp (fst p) (snd p)) LL
-                    ++ map (fun p => Box (fst p)) LL
-                    ++ map (fun p => Diam (fst p)) LL
+          in L_enum n ++ [# n]
+                    ++ map (fun p => fst p ∧ snd p) LL
+                    ++ map (fun p => fst p ∨ snd p) LL
+                    ++ map (fun p => fst p → snd p) LL
+                    ++ map (fun p => □ (fst p)) LL
+                    ++ map (fun p => ◊ (fst p)) LL
   end.
 
 Lemma L_enum_cumulative n m :
@@ -57,13 +57,13 @@ Proof.
 Qed.
 
 Definition form_enum n :=
-  let (k, l) := of_nat n in nth k (L_enum l) Bot.
+  let (k, l) := of_nat n in nth k (L_enum l) ⊥.
 
 Lemma form_enum_sur A :
   exists n, form_enum n = A.
 Proof.
   destruct (L_enum_exhaustive A) as [l Hl].
-  destruct (In_nth (L_enum l) A Bot Hl) as [k Hk].
+  destruct (In_nth (L_enum l) A ⊥ Hl) as [k Hk].
   exists (to_nat (k, l)). unfold form_enum. rewrite cancel_of_to. apply Hk.
 Qed.
 

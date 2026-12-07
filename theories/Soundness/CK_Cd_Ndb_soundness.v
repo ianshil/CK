@@ -13,7 +13,7 @@ Section CK_Cd_Ndb_soundness.
 
 Definition CdNdb_frame := fun F => Cd_frame F /\ Ndb_frame F.
 
-Theorem CKCdNdb_Soundness : forall Γ phi, CKCdNdbH_prv Γ phi ->  loc_conseq CdNdb_frame Γ phi.
+Theorem CKCdNdb_Soundness : forall Γ φ, CKCdNdbH_prv Γ φ ->  loc_conseq CdNdb_frame Γ φ.
 Proof.
 apply Soundness. pose correspond_Cd. pose correspond_Ndb.
 intro F ; intros H A HA ; destruct HA as [(B & C & J) | H0].

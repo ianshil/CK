@@ -73,6 +73,7 @@ Instance CdNd_frame_former : frame :=
         ireach_expl := CdNdireach_expl ;
 
         (* Modal Relation *)
+
         mreachable := CdNdmreach ;
         mreach_expl := CdNdmreach_expl ;
       |}.
@@ -144,18 +145,18 @@ Lemma model_forces_iff_CdNd_model_forces : forall φ, diam_free φ ->
         forall x, forces M x φ <-> forces CdNd_model_former (true,x) φ.
 Proof.
 induction φ ; intros Hφ x ; cbn ; split ; intro H ; subst ; auto.
-(* Var *)
+(* # p *)
 - split ; cbn ; auto. intro. inversion H0.
 - destruct H ; auto.
-(* Bot *)
+(* ⊥ *)
 - inversion H ; auto.
-(* And *)
+(* ∧ *)
 - destruct H. firstorder.
 - destruct H. firstorder.
-(* Or *)
+(* ∨ *)
 - destruct H ; firstorder.
 - destruct H ; firstorder.
-(* Imp *)
+(* → *)
 - intros. inversion Hφ. destruct v. destruct H0 ; cbn in *.
   + destruct H0. destruct H4. apply Persistence with (true,n).
     * apply IHφ2 ; auto. apply H ; auto. apply IHφ1 ; auto.
@@ -168,7 +169,7 @@ induction φ ; intros Hφ x ; cbn ; split ; intro H ; subst ; auto.
 - intros. inversion Hφ. apply IHφ2 ; auto. apply H. left ; cbn.
   repeat split ; auto. 1-2: intro K ; inversion K.
   apply IHφ1 ; auto.
-(* Box *)
+(* □ *)
 - intros. cbn in Hφ. destruct v, u, H0 ; cbn in *.
   + destruct H0. destruct H2. destruct H1 ; cbn in *. destruct H4 ; subst.
      apply IHφ ; auto. apply H with n ; auto.
@@ -177,7 +178,7 @@ induction φ ; intros Hφ x ; cbn ; split ; intro H ; subst ; auto.
 - intros. cbn in Hφ. apply IHφ ; auto. apply H with (true,v).
   left ; cbn. repeat split ; auto. 1-2: intro K ; inversion K.
   split ; cbn ; auto.
-(* Diam *)
+(* ◊ *)
 - exfalso ; cbn in * ; auto.
 - exfalso ; cbn in * ; auto.
 Qed.

@@ -12,28 +12,41 @@ Section kripke_sem.
     Class frame :=
       {
         (* Nodes *)
+
         nodes : Type ;
         expl: nodes ; (* exploding node *)
 
         (* Intuitionistic Relation *)
+
         ireachable : nodes -> nodes -> Prop ;
         ireach_refl u : ireachable u u ;
         ireach_tran u v w : ireachable u v -> ireachable v w -> ireachable u w ;
         ireach_expl u : ireachable expl u -> u = expl ;
 
         (* Modal Relation *)
+
         mreachable : nodes -> nodes -> Prop ;
         mreach_expl u : mreachable expl u <-> u = expl ;
       }.
+
+(* Conditions can be imposed on frames. For example, we can require them to be 
+   backward confluent. *)
+
+Definition backward_confluent (F : frame) : Prop :=
+  forall x y z, @mreachable F x y -> @ireachable F y z ->
+    exists u, @ireachable F x u /\ @mreachable F u z.
+
 
 (* Then models. *)
 
     Class model :=
       {
         (* Frame *)
+
         fra : frame ;
 
         (* Valuation *)
+
         val : nodes -> nat -> Prop ;
         persist :  forall u v, ireachable u v -> forall p, val u p -> val v p ;
         val_expl :  forall p, val expl p
@@ -44,8 +57,8 @@ Section kripke_sem.
 
 Fixpoint forces (M: model) w (φ : form) : Prop :=
 match φ with
-  | Var p => val w p
-  | Bot => w = expl
+  | # p => val w p
+  | ⊥ => w = expl
   | ψ ∧ χ => (forces M w ψ) /\ (forces M w χ)
   | ψ ∨ χ => (forces M w ψ) \/ (forces M w χ)
   | ψ → χ => forall v, ireachable w v -> forces M v ψ -> forces M v χ

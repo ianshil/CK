@@ -13,7 +13,7 @@ Section IK_soundness.
 
 Definition CdIdbNb_frame := fun F => Cd_frame F /\ Idb_frame F /\ Nd_frame F.
 
-Theorem IK_Soundness : forall Γ phi, (IKH_prv Γ phi) ->  (loc_conseq CdIdbNb_frame Γ phi).
+Theorem IK_Soundness : forall Γ φ, (IKH_prv Γ φ) ->  (loc_conseq CdIdbNb_frame Γ φ).
 Proof.
 apply Soundness. pose correspond_Cd. pose correspond_Idb. pose correspond_Nd.
 intro F ; intros H A HA ; destruct HA as [ (B & C & J) | J] ; destruct H as (H0 & H1 & H2) ; subst.

@@ -1214,7 +1214,6 @@ Qed.
 Lemma box_var_not_tautology v: (∅ ⊢ □ (Var v)) -> False.
 Proof.
 intro Hp.
-remember ∅ as Γ.
 dependent induction Hp;
 try match goal with | Heq : (_ • ?f%stdpp) = _ |- _ => symmetry in Heq;
   pose(Heq' := env_equiv_eq _ _ Heq);

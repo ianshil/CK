@@ -38,6 +38,18 @@ intros F HF x. exists x ; repeat split.
 - intros. destruct (HF _ _ _ H H0). exists x0 ; firstorder.
 Qed.
 
+Definition cluster_Cd_frame (F : frame) : Prop :=
+  forall x, exists x', @ireachable F x x' /\ @ireachable F x' x /\
+    forall y z, @ireachable F x' y -> @mreachable F x' z ->
+      exists t, @mreachable F y t /\ @ireachable F z t.
+
+Lemma cluster_Cd_is_suff F : cluster_Cd_frame F -> suff_Cd_frame F.
+Proof.
+  intros H x. destruct (H x) as [x' [Hxx' [Hx'x Hstable]]].
+  exists x'. split; [exact Hxx' |]. intros y z Hxy Hxz.
+  apply Hstable; [eapply ireach_tran; eassumption | exact Hxz].
+Qed.
+
 (* The axiom Cd corresponds to the following frame property. *)
 
 Definition Cd_frame (F : frame) := forall x y z, ireachable x y -> ireachable x z ->
@@ -154,6 +166,25 @@ Definition suff_Idb_frame (F : frame) := forall x y z, mreachable x y -> ireacha
                     exists u, ireachable x u /\
                                   Included _ (iupcone F (Singleton _ u)) (mdowncone F (iupcone F (Singleton _ z))) /\
                                   mreachable u z.
+
+Definition stable_Idb_frame (F : frame) : Prop :=
+  forall x y, @mreachable F x y -> exists z,
+    @ireachable F x z /\ @mreachable F z y /\
+    forall t, @ireachable F z t ->
+      exists s, @mreachable F t s /\ @ireachable F y s.
+
+Lemma stable_Idb_is_suff F : backward_confluent F ->
+  stable_Idb_frame F -> suff_Idb_frame F.
+Proof.
+  intros Hback Hstable x y z Hxy Hyz.
+  destruct (Hback x y z Hxy Hyz) as [w [Hxw Hwz]].
+  destruct (Hstable w z Hwz) as [u [Hwu [Huz Hu]]].
+  exists u. split; [eapply ireach_tran; eassumption |]. split.
+  - intros t [v [Hv Hvt]]. inversion Hv; subst v.
+    destruct (Hu t Hvt) as [s [Hts Hzs]].
+    exists s. split; [exists z; split; [apply In_singleton | exact Hzs] | exact Hts].
+  - exact Huz.
+Qed.
 
 (* The axiom Idb ((◊φ) → (□ψ)) →  □(φ → ψ) corresponds to the following frame property. *)
 
@@ -307,8 +338,7 @@ End Nd.
 Section suff_CdIdb.
 
 
-(* While we did not present an alternative condition to sufficient and correspondence
-    for Idb, we can find one once both Cd and Idb are present. *)
+(* On frames satisfying strong Cd, weak Idb suffices for the Idb correspondence condition. *)
 
 Definition weak_Idb_frame (F : frame) := forall x y z, mreachable x y -> ireachable y z -> exists w, ireachable x w /\ mreachable w z.
 

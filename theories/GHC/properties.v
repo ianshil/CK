@@ -33,7 +33,7 @@ Lemma comm_And_obj : forall A B Γ ,
     extCKH_prv AdAx Γ ((A ∧ B) → (B ∧ A)).
 Proof.
 intros A B Γ . eapply MP. eapply MP.
-apply Ax. left ; left. apply IA8 with (And A B) B A ; reflexivity.
+apply Ax. left ; left. apply IA8 with (A ∧ B) B A ; reflexivity.
 apply Ax. left ; left. apply IA7 with A B ; reflexivity.
 apply Ax. left ; left. apply IA6 with A B ; reflexivity.
 Qed.
@@ -41,7 +41,7 @@ Qed.
 Lemma comm_Or_obj : forall A B Γ, extCKH_prv AdAx Γ ((A ∨ B) →  (B ∨ A)).
 Proof.
 intros A B Γ. eapply MP. eapply MP.
-apply Ax. left ; left. apply IA5 with A B (Or B A) ; reflexivity.
+apply Ax. left ; left. apply IA5 with A B (B ∨ A) ; reflexivity.
 apply Ax. left ; left. apply IA4 with B A ; reflexivity.
 apply Ax. left ; left. apply IA3 with B A ; reflexivity.
 Qed.
@@ -58,19 +58,19 @@ Qed.
 
 Lemma Imp_trans_help7 : forall x y z Γ, extCKH_prv AdAx Γ ((x → (y → (z → y)))).
 Proof.
-intros. eapply  MP ; apply Ax ; left ; left ; eapply IA1 ; reflexivity.
+intros. eapply  MP. all: apply Ax ; left ; left ; eapply IA1 ; reflexivity.
 Qed.
 
 Lemma Imp_trans_help8 : forall x y z Γ,
   extCKH_prv AdAx Γ ((((x → (y → z)) → (x → y)) → ((x → (y → z)) → (x → z)))).
 Proof.
-intros. eapply MP ; apply Ax ; left ; left ; eapply IA2 ; reflexivity.
+intros. eapply  MP. all: apply Ax ; left ; left ; eapply IA2 ; reflexivity.
 Qed.
 
 Lemma Imp_trans_help9 : forall x y z u Γ,
   extCKH_prv AdAx Γ ((x → ((y → (z → u)) → ((y → z) → (y → u))))).
 Proof.
-intros. eapply  MP ; apply Ax ; left ; left.
+intros. eapply  MP. all: apply Ax ; left ; left.
 eapply IA1 ; reflexivity. eapply IA2 ; reflexivity.
 Qed.
 
@@ -119,38 +119,9 @@ intros. eapply  MP. eapply  MP. apply Imp_trans_help54. apply Imp_trans_help427.
 apply Imp_trans_help170.
 Qed.
 
-Lemma meta_Imp_trans : forall A B C Γ, extCKH_prv AdAx Γ (A → B) -> extCKH_prv AdAx Γ (B → C) ->
-                extCKH_prv AdAx Γ (A → C).
-Proof.
-intros A B C Γ H H0. eapply MP. 
-- eapply MP.
-  + eapply Imp_trans.
-  + exact H.
-- auto.
-Qed.
-
-Lemma Or_imp_assoc : forall A B C D Γ,
-  extCKH_prv AdAx Γ (A → ((B ∨ C) ∨ D)) ->
-  extCKH_prv AdAx Γ (A → (B ∨ (C ∨ D))).
-Proof.
-intros. eapply MP.
-- eapply MP ; [apply Imp_trans | exact H].
-- eapply MP.
-  + eapply MP ; [apply Ax ; left ; left ; eapply IA5 ; reflexivity | ].
-    eapply MP.
-    * eapply MP ; [apply Ax ; left ; left ; eapply IA5 ; reflexivity | ].
-      apply Ax ; left ; left ; eapply IA3 ; reflexivity.
-    * eapply MP.
-      -- eapply MP ; [ apply Imp_trans | apply Ax ; left ; left ; eapply IA3 ; reflexivity].
-      -- apply Ax ; left ; left ; eapply IA4 ; reflexivity.
-  + eapply MP.
-    * eapply MP ; [apply Imp_trans | apply Ax ; left ; left ; eapply IA4 ; reflexivity].
-    * apply Ax ; left ; left ; eapply IA4 ; reflexivity.
-Qed.
-
 Lemma monotR_Or : forall A B Γ ,
     extCKH_prv AdAx Γ (A →  B) ->
-    forall C, extCKH_prv AdAx Γ ((Or A C) →  (Or B C)).
+    forall C, extCKH_prv AdAx Γ ((A ∨ C) →  (B ∨ C)).
 Proof.
 intros A B Γ D C. eapply MP. eapply MP.
 apply Ax ; left ; left ; eapply IA5 ; reflexivity.
@@ -161,7 +132,7 @@ Qed.
 
 Lemma monotL_Or : forall A B Γ,
     extCKH_prv AdAx Γ (A →  B) ->
-    forall C, extCKH_prv AdAx Γ ((Or C A) →  (Or C B)).
+    forall C, extCKH_prv AdAx Γ ((C ∨ A) →  (C ∨ B)).
 Proof.
 intros A B Γ D C. eapply MP. eapply MP.
 apply Ax ; left ; left ; eapply IA5 ; reflexivity.
@@ -171,7 +142,7 @@ apply Ax ; left ; left ; eapply IA4 ; reflexivity.
 Qed.
 
 Lemma monot_Or2 : forall A B Γ, extCKH_prv AdAx Γ (A →  B) ->
-    forall C, extCKH_prv AdAx Γ ((Or A C) →  (Or C B)).
+    forall C, extCKH_prv AdAx Γ ((A ∨ C) →  (C ∨ B)).
 Proof.
 intros A B Γ D C.
 eapply MP. eapply MP.
@@ -187,7 +158,7 @@ intros. apply imp_Id_gen.
 Qed.
 
 Lemma absorp_Or1 : forall A Γ ,
-    extCKH_prv AdAx Γ (Or A (Bot)) ->
+    extCKH_prv AdAx Γ (A ∨ ⊥) ->
     extCKH_prv AdAx Γ A.
 Proof.
 intros A Γ D. eapply MP. eapply MP. eapply MP.
@@ -195,7 +166,7 @@ apply Ax ; left ; left ; eapply IA5 ; reflexivity.
 apply imp_Id_gen. apply EFQ. auto.
 Qed.
 
-Lemma Imp_And : forall A B C Γ, extCKH_prv AdAx Γ ((A →  (B →  C)) → ((And A B) →  C)).
+Lemma Imp_And : forall A B C Γ, extCKH_prv AdAx Γ ((A →  (B →  C)) → ((A ∧ B) → C)).
 Proof.
 intros A B C Γ. eapply MP. eapply MP. apply Imp_trans. eapply MP. apply Imp_trans.
 apply Ax ; left ; left ; eapply IA6 ; reflexivity.
@@ -207,7 +178,7 @@ apply Ax ; left ; left ; eapply IA1 ; reflexivity.
 apply Ax ; left ; left ; eapply IA7 ; reflexivity.
 Qed.
 
-Lemma Contr_Bot : forall A Γ, extCKH_prv AdAx Γ (And A (Neg A) →  (Bot)).
+Lemma Contr_Bot : forall A Γ, extCKH_prv AdAx Γ (¬ (A ∧ ¬ A)).
 Proof.
 intros A Γ . eapply MP. eapply MP. apply Imp_trans.
 apply comm_And_obj. eapply MP. apply Imp_And.
@@ -244,7 +215,7 @@ intros L B D. induction D ; intros C Γ0 id ; subst.
 - eapply MP. apply Thm_irrel. eapply Nec ; auto.
 Qed.
 
-Lemma And_Imp : forall A B C Γ, extCKH_prv AdAx Γ (((And A B) →  C) → (A → (B →  C))).
+Lemma And_Imp : forall A B C Γ, extCKH_prv AdAx Γ (((A ∧ B) → C) → (A → (B →  C))).
 Proof.
 intros. repeat apply extCKH_Deduction_Theorem.
 eapply MP. apply Id. apply Union_introl. apply Union_introl. apply Union_intror. apply In_singleton.
@@ -279,7 +250,7 @@ intro A. induction l.
 Qed.
 
 Lemma Explosion : forall Γ A B,
-  extCKH_prv AdAx Γ ((B → Bot) → (B → A)).
+  extCKH_prv AdAx Γ (¬ B → (B → A)).
 Proof.
 intros. repeat apply extCKH_Deduction_Theorem. eapply MP.
 apply Ax ; left ; left ; eapply IA9 ; reflexivity.
@@ -338,7 +309,7 @@ induction l ; cbn ; intros ; split ; intros.
 Qed.
 
 Lemma K_list_Imp : forall l Γ A,
-extCKH_prv AdAx Γ (Box (list_Imp A l) → list_Imp (Box A) (Box_list l)).
+extCKH_prv AdAx Γ (□ (list_Imp A l) → list_Imp (□ A) (Box_list l)).
 Proof.
 induction l ; cbn ; intros.
 - apply imp_Id_gen.
@@ -350,7 +321,7 @@ Qed.
 
 Lemma Box_distrib_list_Imp : forall l A,
     extCKH_prv AdAx (Empty_set _) (list_Imp A l) ->
-    extCKH_prv AdAx (Empty_set _) (list_Imp (Box A) (Box_list l)).
+    extCKH_prv AdAx (Empty_set _) (list_Imp (□ A) (Box_list l)).
 Proof.
 induction l ; cbn ; intros.
 - eapply Nec ; auto.
@@ -360,7 +331,7 @@ induction l ; cbn ; intros.
 Qed.
 
 Lemma In_list_In_Box_list : forall l A,
-    List.In A l -> List.In (Box A) (Box_list l).
+    List.In A l -> List.In (□ A) (Box_list l).
 Proof.
 induction l ; intros ; cbn.
 - inversion H.
@@ -368,7 +339,7 @@ induction l ; intros ; cbn.
 Qed.
 
 Lemma In_Box_list_In_list : forall l A,
-     List.In A (Box_list l) -> (exists B, List.In B l /\ A = Box B).
+     List.In A (Box_list l) -> (exists B, List.In B l /\ A = (□ B)).
 Proof.
 induction l ; cbn ; intros.
 - inversion H.
@@ -377,35 +348,29 @@ induction l ; cbn ; intros.
 Qed.
 
 Lemma K_rule : forall Γ A, extCKH_prv AdAx Γ A ->
-    extCKH_prv AdAx (fun x => (exists B, In _ Γ B /\ x = Box B)) (Box A).
+    extCKH_prv AdAx (fun x => (exists B, In _ Γ B /\ x = (□ B))) (□ A).
 Proof.
 intros. apply extCKH_finite in H. cbn in H.
 destruct H as (X & HX1 & HX2 & (l & Hl)).
-apply (extCKH_monot _ (fun x1 : form => exists B : form, List.In B l /\ x1 = Box B)) ; cbn.
+apply (extCKH_monot _ (fun x1 : form => exists B : form, List.In B l /\ x1 = (□ B))) ; cbn.
 apply (extCKH_Imp_list_Detachment_Deduction_Theorem l X A) in HX2.
 apply Box_distrib_list_Imp in HX2.
-epose (extCKH_Imp_list_Detachment_Deduction_Theorem (Box_list l) _  (Box A)).
+epose (extCKH_Imp_list_Detachment_Deduction_Theorem (Box_list l) _  (□ A)).
 apply i in HX2 ; auto. exact HX2. intros. split ; intro. destruct H0. destruct H0. subst.
 apply In_list_In_Box_list ; auto. apply In_Box_list_In_list in H0 ; auto.
 intro. split ; intros ; apply Hl ; auto. intros C HC. inversion HC. destruct H. subst. unfold In.
 exists x ; split ; auto. apply HX1. apply Hl ; auto.
 Qed.
 
-Lemma Diam_rule : forall Γ B A, 
-    extCKH_prv AdAx (Union _ Γ (Singleton _ B)) A ->
-    extCKH_prv AdAx (Union _  (fun x => (exists B, In _ Γ B /\ x = Box B)) (Singleton _ (◊ B))) (◊ A).
-Proof.
-intros. 
-apply extCKH_Detachment_Theorem.
-eapply MP ; [ apply Ax ; left ; right ; eapply Kd ; reflexivity | ].
-apply K_rule. apply extCKH_Deduction_Theorem ; auto.
-Qed.
-
 
 
 Section list_of_disjunctions.
 
-Lemma remove_disj : forall l B Γ , extCKH_prv AdAx Γ (list_disj l →  Or B (list_disj (remove eq_dec_form B l))).
+Definition list_disj := im_syntax.list_disj.
+
+Definition list_disj_map_Box := im_syntax.list_disj_map_Box.
+
+Lemma remove_disj : forall l B Γ , extCKH_prv AdAx Γ (list_disj l →  (B ∨ list_disj (remove eq_dec_form B l))).
 Proof.
 induction l.
 - intros. cbn. apply EFQ.
@@ -495,6 +460,10 @@ End list_of_disjunctions.
 
 
 Section list_of_conjunctions.
+
+Definition list_conj := im_syntax.list_conj.
+
+Definition list_conj_map_Diam := im_syntax.list_conj_map_Diam.
 
 Lemma forall_list_conj : forall l Γ,
   (forall B, List.In B l -> extCKH_prv AdAx Γ B) ->
@@ -611,6 +580,10 @@ eapply MP. eapply MP. apply Imp_trans.
   apply Imp_trans. apply EFQ.
 Qed.
 
+Definition list_Box_map_repr := im_syntax.list_Box_map_repr.
+
+Definition list_Diam_map_repr := im_syntax.list_Diam_map_repr.
+
 Variable AdAx : form -> Prop.
 
 Definition AdAxCd := fun x => AdAx x \/ (exists A B, (Cd A B) = x).
@@ -634,14 +607,48 @@ Qed.
 
 End Additional_ax.
 
-
-
-
-
-
-Section Natural_Deduction.
+Section Derived_rules.
 
 Variable AdAx : form -> Prop.
+
+Lemma meta_Imp_trans : forall A B C Γ, extCKH_prv AdAx Γ (A → B) -> extCKH_prv AdAx Γ (B → C) ->
+                extCKH_prv AdAx Γ (A → C).
+Proof.
+intros A B C Γ H H0. eapply MP. 
+- eapply MP.
+  + eapply Imp_trans.
+  + exact H.
+- auto.
+Qed.
+
+Lemma Or_imp_assoc : forall A B C D Γ,
+  extCKH_prv AdAx Γ (A → ((B ∨ C) ∨ D)) ->
+  extCKH_prv AdAx Γ (A → (B ∨ (C ∨ D))).
+Proof.
+intros. eapply MP.
+- eapply MP ; [apply Imp_trans | exact H].
+- eapply MP.
+  + eapply MP ; [apply Ax ; left ; left ; eapply IA5 ; reflexivity | ].
+    eapply MP.
+    * eapply MP ; [apply Ax ; left ; left ; eapply IA5 ; reflexivity | ].
+      apply Ax ; left ; left ; eapply IA3 ; reflexivity.
+    * eapply MP.
+      -- eapply MP ; [ apply Imp_trans | apply Ax ; left ; left ; eapply IA3 ; reflexivity].
+      -- apply Ax ; left ; left ; eapply IA4 ; reflexivity.
+  + eapply MP.
+    * eapply MP ; [apply Imp_trans | apply Ax ; left ; left ; eapply IA4 ; reflexivity].
+    * apply Ax ; left ; left ; eapply IA4 ; reflexivity.
+Qed.
+
+Lemma Diam_rule : forall Γ B A, 
+    extCKH_prv AdAx (Union _ Γ (Singleton _ B)) A ->
+    extCKH_prv AdAx (Union _  (fun x => (exists B, In _ Γ B /\ x = (□ B))) (Singleton _ (◊ B))) (◊ A).
+Proof.
+intros. 
+apply extCKH_Detachment_Theorem.
+eapply MP ; [ apply Ax ; left ; right ; eapply Kd ; reflexivity | ].
+apply K_rule. apply extCKH_Deduction_Theorem ; auto.
+Qed.
 
 Lemma ND_BotE Γ φ : extCKH_prv AdAx Γ ⊥ -> extCKH_prv AdAx Γ φ.
 Proof.
@@ -689,14 +696,6 @@ intros Hp1 Hp2 Hp3.
 eapply MP ; [ eapply MP ; [ eapply MP ; [ eapply Ax ; left ; left ; eapply IA5 ; reflexivity | exact Hp2 ]| exact Hp3 ] | exact Hp1].
 Qed.
 
-
-End Natural_Deduction.
-
-
-Section even_more.
-
-Variable AdAx : form -> Prop.
-
 Lemma assoc_And_obj : forall A B C Γ, extCKH_prv AdAx Γ (A ∧ B ∧ C → (A ∧ B) ∧ C) /\ 
                                       extCKH_prv AdAx Γ ((A ∧ B) ∧ C → A ∧ B ∧ C).
 Proof.
@@ -713,4 +712,4 @@ intros ; split.
     * eapply ND_AndE2. apply Id ; right ; split.
 Qed.
 
-End even_more.
+End Derived_rules.

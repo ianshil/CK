@@ -64,6 +64,7 @@ Instance CdIdb_frame_former : frame :=
         ireach_expl := CdIdbireach_expl ;
 
         (* Modal Relation *)
+
         mreachable := CdIdbmreach ;
         mreach_expl := CdIdbmreach_expl ;
       |}.
@@ -118,19 +119,19 @@ Lemma model_forces_iff_CdIdb_model_forces : forall φ, diam_free φ ->
         forall x, forces M x φ <-> forces CdIdb_model_former x φ.
 Proof.
 induction φ ; intros Hφ x ; cbn ; split ; intro H ; subst ; auto.
-(* And *)
+(* ∧ *)
 - destruct H. firstorder.
 - destruct H. firstorder.
-(* Or *)
+(* ∨ *)
 - destruct H ; firstorder.
 - destruct H ; firstorder.
-(* Imp *)
+(* → *)
 - intros. inversion Hφ. destruct H0 ; subst.
   + apply IHφ2 ; auto. apply H ; auto. apply IHφ1 ; auto.
   + pose (Expl φ2 CdIdb_model_former) ; auto.
 - intros. inversion Hφ. apply IHφ2 ; auto. apply H. left ; cbn.
   repeat split ; auto. apply IHφ1 ; auto.
-(* Box *)
+(* □ *)
 - intros. cbn in Hφ. destruct H0 ; subst.
   + destruct H1 ; subst.
     * apply IHφ ; auto. apply H with v ; auto.
@@ -140,7 +141,7 @@ induction φ ; intros Hφ x ; cbn ; split ; intro H ; subst ; auto.
     * pose (Expl φ CdIdb_model_former) ; auto.
 - intros. cbn in Hφ. apply IHφ ; auto. apply H with v.
   left ; auto. left ; auto.
-(* Diam *)
+(* ◊ *)
 - exfalso ; cbn in * ; auto.
 - exfalso ; cbn in * ; auto.
 Qed.

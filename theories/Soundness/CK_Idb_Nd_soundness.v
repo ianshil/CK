@@ -4,7 +4,6 @@ From Stdlib Require Import Arith.
 From Stdlib Require Import Lia.
 From Stdlib Require Import Ensembles.
 
-
 Require Import im_syntax.
 Require Import CKH_export.
 Require Import kripke_export.
@@ -14,7 +13,7 @@ Section CK_Idb_Nd_soundness.
 
 Definition IdbNd_frame := fun F => Idb_frame F /\ Nd_frame F.
 
-Theorem CKIdbNd_Soundness : forall Γ phi, CKIdbNdH_prv Γ phi ->  loc_conseq IdbNd_frame Γ phi.
+Theorem CKIdbNd_Soundness : forall Γ φ, CKIdbNdH_prv Γ φ ->  loc_conseq IdbNd_frame Γ φ.
 Proof.
 apply Soundness. pose correspond_Idb. pose correspond_Nd.
 intro F ; intros H A HA ; destruct H ; destruct HA as [ (B & C & J) | J] ; subst.

@@ -9,6 +9,10 @@ From Stdlib Require Import Program.Wf.
 (** Stdpp implementation of multisets *)
 Require Export stdpp.gmultiset.
 
+(* The sequent proofs use the earlier stdpp name for list membership. *)
+
+Notation elem_of_list_In := list_elem_of_In (only parsing).
+
 (** Our propositional formulas, including their countability. *)
 Require Export im_syntax.
 Require Export syntax_facts.
@@ -73,7 +77,7 @@ Proof. apply multiplicity_disj_union. Qed.
 
 Lemma singleton_mult_in x y: x = y -> multiplicity x {[+ y +]} = 1.
 Proof.
-  intro Heq. rewrite Heq. apply multiplicity_singleton. Qed.
+  intro Heq. rewrite Heq. apply multiplicity_singleton_eq. Qed.
 
 Lemma singleton_mult_notin x y: x <> y -> multiplicity x {[y]} = 0.
 Proof. apply multiplicity_singleton_ne. Qed.

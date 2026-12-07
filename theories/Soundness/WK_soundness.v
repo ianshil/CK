@@ -11,7 +11,7 @@ Require Import general_soundness.
 
 Section WK_soundness.
 
-Theorem WK_Soundness : forall Γ phi, (WKH_prv Γ phi) ->  (loc_conseq Nd_frame Γ phi).
+Theorem WK_Soundness : forall Γ φ, (WKH_prv Γ φ) ->  (loc_conseq Nd_frame Γ φ).
 Proof.
 apply Soundness. pose correspond_Nd.
 intro F ; intros H A HA ; inversion HA ; subst ; apply i ; auto.

@@ -49,12 +49,14 @@ Inductive extCKH_prv (AdAx: form -> Prop) : (form -> Prop) -> form -> Prop :=
 
 Definition CKH_prv := extCKH_prv (fun x => False).
 (* One axiom. *)
+
 Definition CKCdH_prv := extCKH_prv (fun x => exists A B, Cd A B = x).
 Definition CKIdbH_prv := extCKH_prv (fun x => exists A B, Idb A B = x).
 Definition WKH_prv := extCKH_prv (fun x => Nd = x).
 Definition CKNdbH_prv := extCKH_prv (fun x => Ndb = x).
 Definition CKwCDH_prv := extCKH_prv (fun x => exists A B, wCD A B = x).
 (* Two axioms. *)
+
 Definition CKCdIdbH_prv := extCKH_prv (fun x => exists A B, Cd A B = x \/ Idb A B = x).
 Definition CKCdNdH_prv := extCKH_prv (fun x => (exists A B, Cd A B = x) \/ Nd = x).
 Definition CKIdbNdH_prv := extCKH_prv (fun x => (exists A B, Idb A B = x) \/ Nd = x).
@@ -63,6 +65,7 @@ Definition CKIdbNdbH_prv := extCKH_prv (fun x => (exists A B, Idb A B = x) \/ Nd
 Definition CKCdwCDH_prv := extCKH_prv (fun x => exists A B, Cd A B = x \/ wCD A B = x).
 Definition CKwCDNdH_prv := extCKH_prv (fun x => (exists A B, wCD A B = x) \/ Nd = x).
 (* Three axioms. *)
+
 Definition CKCdIdbNdbH_prv := extCKH_prv (fun x => (exists A B, Cd A B = x \/ Idb A B = x) \/ Ndb = x).
 Definition FIKH_prv := extCKH_prv (fun x => (exists A B, Cd A B = x \/ wCD A B = x) \/ Nd = x).
 Definition IKH_prv := extCKH_prv (fun x => (exists A B, Cd A B = x \/ Idb A B = x) \/ Nd = x).

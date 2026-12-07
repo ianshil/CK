@@ -25,17 +25,22 @@ Class Psegment : Type :=
     tail : @Ensemble (@Ensemble form) ;
 
     (* head and tail are closed under deduction *)
+
     segClosed : forall th, (th = head \/ tail th) -> closed AdAxIdb th ;
     (* head and tail of the Psegment are quasi-prime *)
+
     segPrime : forall th, (th = head \/ tail th) -> prime th ;
 
     (* Psegment ⊥ *)
+
     segP_Bot : head ⊥ -> (forall th, tail th <-> th = AllForm) ;
     (* Psegment not ⊥ but  (◊ ⊥) *)
-    segP_noBot_DiamBot : ~ head ⊥ -> head (◊ ⊥) -> (forall th, Theory AdAxIdb th -> (tail th <-> (fun x => forall C, head (Box C) -> x C) th)) ;
+
+    segP_noBot_DiamBot : ~ head ⊥ -> head (◊ ⊥) -> (forall th, Theory AdAxIdb th -> (tail th <-> (fun x => forall C, head (□ C) -> x C) th)) ;
     (* Psegment not ⊥ not  (◊ ⊥) *)
+
     segP_noBot_noDiamBot : ~ head ⊥ -> ~ head (◊ ⊥) ->
-                exists A, ~ head (◊ A) /\ (forall th, Theory AdAxIdb th -> (tail th <-> (fun x => (forall C, head (Box C) -> x C) /\ ~ x A) th))
+                exists A, ~ head (◊ A) /\ (forall th, Theory AdAxIdb th -> (tail th <-> (fun x => (forall C, head (□ C) -> x C) /\ ~ x A) th))
   }.
 
 (* P-segments are also segments as the satisfy the two following properties. *)
@@ -103,13 +108,13 @@ intros. split ; intros.
 - subst ; apply In_singleton.
 Qed.
 
-Lemma cexpl_segP_noBot_DiamBot : ~ AllForm ⊥ -> AllForm (◊ ⊥) -> (forall th, Theory AdAxIdb th -> ((Singleton _ AllForm) th <-> (fun x => forall C, AllForm (Box C) -> x C) th)).
+Lemma cexpl_segP_noBot_DiamBot : ~ AllForm ⊥ -> AllForm (◊ ⊥) -> (forall th, Theory AdAxIdb th -> ((Singleton _ AllForm) th <-> (fun x => forall C, AllForm (□ C) -> x C) th)).
 Proof.
 intros. exfalso. apply H. unfold AllForm ; auto.
 Qed.
 
 Lemma cexpl_segP_noBot_noDiamBot: ~ AllForm ⊥ -> ~ AllForm (◊ ⊥) ->
-    exists A, ~ AllForm (◊ A) /\ (forall th, Theory AdAxIdb th -> ((Singleton _ AllForm) th <-> (fun x => (forall C, AllForm (Box C) -> x C) /\ ~ x A) th)).
+    exists A, ~ AllForm (◊ A) /\ (forall th, Theory AdAxIdb th -> ((Singleton _ AllForm) th <-> (fun x => (forall C, AllForm (□ C) -> x C) /\ ~ x A) th)).
 Proof.
 intros. exfalso. apply H. unfold AllForm ; auto.
 Qed.
@@ -154,7 +159,7 @@ assert (@tail  u = @tail  cexpl).
   - unfold In in *. unfold tail in *. unfold cexpl.
     assert (C = AllForm). apply Extensionality_Ensembles.
     split ; intros A HA ; auto. unfold AllForm ; unfold In ; auto.
-    assert (In form C Bot). apply boxreflect with u ; auto. rewrite H0.
+    assert (In form C ⊥). apply boxreflect with u ; auto. rewrite H0.
     unfold head. unfold cexpl. unfold AllForm. auto.
     apply segClosed ; auto. eapply MP. apply EFQ. apply Id ; auto.
     subst. apply In_singleton.
@@ -181,7 +186,7 @@ split ; intro ; subst.
     * unfold In in *. unfold tail in *. unfold cexpl.
       assert (C = AllForm). apply Extensionality_Ensembles.
       split ; intros A HA ; auto. unfold In ; unfold AllForm ; auto.
-      assert (In form C Bot). apply boxreflect with u ; auto. rewrite H0.
+      assert (In form C ⊥). apply boxreflect with u ; auto. rewrite H0.
       unfold head. unfold cexpl. unfold AllForm. auto.
       apply segClosed ; auto. eapply MP. apply EFQ. apply Id ; auto.
       subst. apply In_singleton.
@@ -237,26 +242,26 @@ Proof.
     + destruct H ; subst ; auto. apply LEM_prime ; auto. destruct H ; destruct H ; auto.
     + exfalso. apply H5. eapply MP. apply EFQ. apply Id ; auto.
     + split ; intros ; auto. destruct H7 as (H10 & H11 & H12). auto.
-    + exists Bot. split ; auto. intros. split ; intros ; auto. split. firstorder.
+    + exists ⊥. split ; auto. intros. split ; intros ; auto. split. firstorder.
        intro. firstorder.
 Qed.
 
 Lemma Lindenbaum_Psegment_Diam ψ Δ :
   Theory AdAxIdb Δ -> ~ Δ (◊ ψ) ->
-  exists w : Psegment, Δ = (@head w) /\ (forall th, Theory AdAxIdb th -> ((@tail w) th <-> (fun x => (forall C, (@head w) (Box C) -> x C) /\ ~ x ψ) th)).
+  exists w : Psegment, Δ = (@head w) /\ (forall th, Theory AdAxIdb th -> ((@tail w) th <-> (fun x => (forall C, (@head w) (□ C) -> x C) /\ ~ x ψ) th)).
 Proof.
   intros H1 H2.
-  assert (K0: forall th : Ensemble form, th = Δ \/ (fun x => Theory AdAxIdb x /\ (forall C, Δ (Box C) -> x C) /\ ~ x ψ) th -> closed AdAxIdb th).
+  assert (K0: forall th : Ensemble form, th = Δ \/ (fun x => Theory AdAxIdb x /\ (forall C, Δ (□ C) -> x C) /\ ~ x ψ) th -> closed AdAxIdb th).
   intros. destruct H ; subst ; auto. destruct H1 ; auto. destruct H ; destruct H ; auto.
-  assert (K1: forall th : Ensemble form, th = Δ \/ (fun x => Theory AdAxIdb x /\ (forall C, Δ (Box C) -> x C) /\ ~ x ψ) th -> prime th).
+  assert (K1: forall th : Ensemble form, th = Δ \/ (fun x => Theory AdAxIdb x /\ (forall C, Δ (□ C) -> x C) /\ ~ x ψ) th -> prime th).
   intros. destruct H ; subst ; auto. destruct H1 ; auto. destruct H ; destruct H ; auto.
-  assert (K2: Δ ⊥ -> (forall th, (fun x => Theory AdAxIdb x /\ (forall C, Δ (Box C) -> x C) /\ ~ x ψ) th <-> th = AllForm)).
+  assert (K2: Δ ⊥ -> (forall th, (fun x => Theory AdAxIdb x /\ (forall C, Δ (□ C) -> x C) /\ ~ x ψ) th <-> th = AllForm)).
   intros. exfalso. apply H2. apply H1. eapply MP. apply EFQ. apply Id ; auto.
-  assert (K3: ~ Δ ⊥ -> Δ (◊ ⊥) -> (forall th, Theory AdAxIdb th -> ((fun x => Theory AdAxIdb x /\ (forall C, Δ (Box C) -> x C) /\ ~ x ψ) th <-> (fun x => forall C, Δ (Box C) -> x C) th))).
+  assert (K3: ~ Δ ⊥ -> Δ (◊ ⊥) -> (forall th, Theory AdAxIdb th -> ((fun x => Theory AdAxIdb x /\ (forall C, Δ (□ C) -> x C) /\ ~ x ψ) th <-> (fun x => forall C, Δ (□ C) -> x C) th))).
   intros. exfalso. apply H2. apply H1. eapply MP. eapply MP.
   apply Ax ; left ; right ; eapply Kd ; reflexivity. apply Nec. apply EFQ. apply Id ; auto.
   assert (K4: ~ Δ ⊥ -> ~ Δ (◊ ⊥) ->
-    exists A, ~ Δ (◊ A) /\ (forall th, Theory AdAxIdb th -> ((fun x => Theory AdAxIdb x /\ (forall C, Δ (Box C) -> x C) /\ ~ x ψ) th <-> (fun x => (forall C, Δ (Box C) -> x C) /\ ~ x A) th))).
+    exists A, ~ Δ (◊ A) /\ (forall th, Theory AdAxIdb th -> ((fun x => Theory AdAxIdb x /\ (forall C, Δ (□ C) -> x C) /\ ~ x ψ) th <-> (fun x => (forall C, Δ (□ C) -> x C) /\ ~ x A) th))).
   intros. exists ψ. split ; auto. intros. split ; auto. intros. firstorder.
   pose (Build_Psegment _ _ K0 K1 K2 K3 K4).
   exists p ; split ; auto.
@@ -302,7 +307,7 @@ Proof.
 induction ψ ; intros s ; split ; intros H0 ; simpl ; try simpl in H0 ; auto.
 (* nat *)
 - inversion H0. firstorder.
-(* Bot *)
+(* ⊥ *)
 - assert (@head s = @head cexpl). unfold head. unfold cexpl.
   { apply Extensionality_Ensembles. split ; intros C HC ; auto.
     * unfold In in *. unfold AllForm ; auto.
@@ -313,7 +318,7 @@ induction ψ ; intros s ; split ; intros H0 ; simpl ; try simpl in H0 ; auto.
     * unfold In in *. unfold tail in *. unfold cexpl.
       assert (C = AllForm). apply Extensionality_Ensembles.
       split ; intros A HA ; auto. unfold In ; unfold AllForm ; auto.
-      assert (In form C Bot). apply boxreflect with s ; auto. rewrite H.
+      assert (In form C ⊥). apply boxreflect with s ; auto. rewrite H.
       unfold head. unfold cexpl. unfold AllForm. auto.
       apply segClosed ; auto. eapply MP. apply EFQ. apply Id ; auto.
       subst. apply In_singleton.
@@ -324,7 +329,7 @@ induction ψ ; intros s ; split ; intros H0 ; simpl ; try simpl in H0 ; auto.
       split ; intros A HA ; auto. unfold In ; unfold AllForm ; auto.
       apply segClosed ; auto. eapply MP. apply EFQ. apply Id ; auto. subst. auto. }
   apply Psegment_prf_irrel ; auto.
-(* And ψ1 ψ2 *)
+(* ψ1 ∧ ψ2 *)
 - destruct H0. apply IHψ1 in H ; auto. apply IHψ2 in H0 ; auto. apply segClosed ; auto.
   eapply MP. eapply MP. eapply MP. apply Ax ; left ; left ; eapply IA8 ; reflexivity.
   apply imp_Id_gen. eapply MP. apply Thm_irrel. 1-2: apply Id ; auto.
@@ -333,7 +338,7 @@ induction ψ ; intros s ; split ; intros H0 ; simpl ; try simpl in H0 ; auto.
   apply Ax ; left ; left ; eapply IA6 ; reflexivity. apply Id. exact H0.
   apply IHψ2 ; auto. apply segClosed ; auto. eapply MP.
   apply Ax ; left ; left ; eapply IA7 ; reflexivity. apply Id. exact H0.
-(* Or ψ1 ψ2 *)
+(* ψ1 ∨ ψ2 *)
 - destruct H0.
   apply IHψ1 in H ; auto. apply segClosed ; auto. eapply MP.
   apply Ax ; left ; left ; eapply IA3 ; reflexivity. apply Id. exact H.
@@ -343,7 +348,7 @@ induction ψ ; intros s ; split ; intros H0 ; simpl ; try simpl in H0 ; auto.
   apply H in H0. destruct H0 ; auto.
   left. apply IHψ1 ; auto.
   right. apply IHψ2 ; auto.
-(* Imp ψ1 ψ2 *)
+(* ψ1 → ψ2 *)
 - destruct (LEM (head (ψ1 → ψ2))) ; auto. exfalso.
   assert (~ extCKH_prv AdAxIdb (Union _ head (Singleton _ ψ1)) ψ2).
   intro. apply extCKH_Deduction_Theorem in H1. apply H. apply segClosed ; auto.
@@ -358,7 +363,7 @@ induction ψ ; intros s ; split ; intros H0 ; simpl ; try simpl in H0 ; auto.
   apply IHψ2 ; auto.
   assert (extCKH_prv AdAxIdb head ψ2). eapply MP. apply Id ; exact H0.
   apply Id ; auto. apply segClosed ; auto.
-(* Box ψ *)
+(* □ ψ *)
 - destruct (LEM (head (□ ψ))) ; auto. exfalso.
   assert (~ extCKH_prv AdAxIdb (fun x => exists A, (@head s) (□ A) /\ x = A) ψ).
   intro. apply H. apply segClosed ; auto. apply K_rule in H1.
@@ -371,7 +376,7 @@ induction ψ ; intros s ; split ; intros H0 ; simpl ; try simpl in H0 ; auto.
     apply P. intros. apply H1 ; unfold In ; exists C ; auto. intro H4. apply H.
     apply (@segClosed s) ; auto. eapply MP. apply EFQ. apply Id ; auto.
     split ; [apply segClosed | apply segPrime] ; auto. }
-  { remember (fun x => Theory AdAxIdb x /\ (forall C, (@head s) (Box C) -> x C) /\ ~ x ⊥) as UBot.
+  { remember (fun x => Theory AdAxIdb x /\ (forall C, (@head s) (□ C) -> x C) /\ ~ x ⊥) as UBot.
     (* Need to create the UBot-tail of head. *)
     pose (Lindenbaum_Psegment_Diam ⊥ (@head s)). destruct e as (p & Hp0 & Hp1) ; subst ; auto.
     split ; [apply (@segClosed s) | apply (@segPrime s)] ; auto.
@@ -380,9 +385,9 @@ induction ψ ; intros s ; split ; intros H0 ; simpl ; try simpl in H0 ; auto.
     split ; auto. intros. apply H1 ; exists C ; rewrite Hp0 ; auto. intro. apply H2. apply (@segClosed s0) ; auto.
     eapply MP. apply EFQ. apply Id ; auto. }
 - intros. apply IHψ ; auto. apply H in H0. pose (boxreflect _ _ H0). apply p ; auto.
-(* Diam ψ *)
+(* ◊ ψ *)
 - destruct (LEM (head (◊ ψ))) ; auto. exfalso.
-  remember (fun x => Theory AdAxIdb x /\ (forall C, (@head s) (Box C) -> x C) /\ ~ x ψ) as Upsi.
+  remember (fun x => Theory AdAxIdb x /\ (forall C, (@head s) (□ C) -> x C) /\ ~ x ψ) as Upsi.
   (* Need to create the Upsi-tail of head. *)
   pose (Lindenbaum_Psegment_Diam ψ (@head s)). destruct e as (p & Hp0 & Hp1) ; subst ; auto.
   split ; [apply (@segClosed s) | apply (@segPrime s)] ; auto.
@@ -399,40 +404,40 @@ induction ψ ; intros s ; split ; intros H0 ; simpl ; try simpl in H0 ; auto.
     intros. destruct H3 ; subst ; auto. eapply (@segPrime v) ; auto. inversion H3 ; subst ; apply (@Theory_AllForm AdAxIdb).
     assert (x ⊥ -> (forall th, (Singleton _ AllForm) th <-> th = AllForm)).
     intros. split ; intros ; subst ; auto. inversion H5 ; subst ; auto. apply In_singleton.
-    assert (~ x ⊥ -> x (◊ ⊥) -> (forall th, Theory AdAxIdb th -> ((Singleton _ AllForm) th <-> (fun y => forall C, x (Box C) -> y C) th))).
+    assert (~ x ⊥ -> x (◊ ⊥) -> (forall th, Theory AdAxIdb th -> ((Singleton _ AllForm) th <-> (fun y => forall C, x (□ C) -> y C) th))).
     intros. exfalso ; auto.
     assert (~ x ⊥ -> ~ x (◊ ⊥) ->
-      exists A, ~ x (◊ A) /\ (forall th, Theory AdAxIdb th -> ((Singleton _ AllForm) th <-> (fun y => (forall C, x (Box C) -> y C) /\ ~ y A) th))).
+      exists A, ~ x (◊ A) /\ (forall th, Theory AdAxIdb th -> ((Singleton _ AllForm) th <-> (fun y => (forall C, x (□ C) -> y C) /\ ~ y A) th))).
     intros. exfalso ; auto.
     pose (Build_Psegment x (Singleton _ AllForm) H2 H3 H4 H5 H6).
     exists p. split ; auto. apply IHψ. auto. }
   { destruct (LEM (x (◊ ⊥))) as [P0 | NP0].
-    { remember (fun y => Theory AdAxIdb y /\ (forall C, x (Box C) -> y C)) as U.
+    { remember (fun y => Theory AdAxIdb y /\ (forall C, x (□ C) -> y C)) as U.
       assert (forall th : Ensemble form, th = x \/ U th -> closed AdAxIdb th).
       intros. destruct H2 ; subst ; auto. apply (@segClosed v) ; auto. destruct H2 ; destruct H2 ; auto.
       assert (forall th : Ensemble form, th = x \/ U th -> prime th).
       intros. destruct H3 ; subst ; auto. eapply (@segPrime v) ; auto. destruct H3 ; destruct H3 ; auto.
       assert (x ⊥ -> (forall th, U th <-> th = AllForm)).
       intros. exfalso ; auto.
-      assert (~ x ⊥ -> x (◊ ⊥) -> (forall th, Theory AdAxIdb th -> (U th <-> (fun y => forall C, x (Box C) -> y C) th))).
+      assert (~ x ⊥ -> x (◊ ⊥) -> (forall th, Theory AdAxIdb th -> (U th <-> (fun y => forall C, x (□ C) -> y C) th))).
       intros. split ; subst ; firstorder.
       assert (~ x ⊥ -> ~ x (◊ ⊥) ->
-        exists A, ~ x (◊ A) /\ (forall th, Theory AdAxIdb th -> (U th <-> (fun y => (forall C, x (Box C) -> y C) /\ ~ y A) th))).
+        exists A, ~ x (◊ A) /\ (forall th, Theory AdAxIdb th -> (U th <-> (fun y => (forall C, x (□ C) -> y C) /\ ~ y A) th))).
       intros. exfalso ; auto.
       pose (Build_Psegment x U H2 H3 H4 H5 H6).
       exists p. split ; auto. apply IHψ. auto. }
-    { remember (fun y => Theory AdAxIdb y /\ (forall C, x (Box C) -> y C) /\ ~ y ⊥) as UBot.
+    { remember (fun y => Theory AdAxIdb y /\ (forall C, x (□ C) -> y C) /\ ~ y ⊥) as UBot.
       assert (forall th : Ensemble form, th = x \/ UBot th -> closed AdAxIdb th).
       intros. destruct H2 ; subst ; auto. apply (@segClosed v) ; auto. destruct H2 ; destruct H2 ; auto.
       assert (forall th : Ensemble form, th = x \/ UBot th -> prime th).
       intros. destruct H3 ; subst ; auto. eapply (@segPrime v) ; auto. destruct H3 ; destruct H3 ; auto.
       assert (x ⊥ -> (forall th, UBot th <-> th = AllForm)).
       intros. exfalso ; auto.
-      assert (~ x ⊥ -> x (◊ ⊥) -> (forall th, Theory AdAxIdb th -> (UBot th <-> (fun y => forall C, x (Box C) -> y C) th))).
+      assert (~ x ⊥ -> x (◊ ⊥) -> (forall th, Theory AdAxIdb th -> (UBot th <-> (fun y => forall C, x (□ C) -> y C) th))).
       intros. exfalso ; auto.
       assert (~ x ⊥ -> ~ x (◊ ⊥) ->
-        exists A, ~ x (◊ A) /\ (forall th, Theory AdAxIdb th -> (UBot th <-> (fun y => (forall C, x (Box C) -> y C) /\ ~ y A) th))).
-      intros. exists Bot ; split ; auto. intros. subst. firstorder.
+        exists A, ~ x (◊ A) /\ (forall th, Theory AdAxIdb th -> (UBot th <-> (fun y => (forall C, x (□ C) -> y C) /\ ~ y A) th))).
+      intros. exists ⊥ ; split ; auto. intros. subst. firstorder.
       pose (Build_Psegment x UBot H2 H3 H4 H5 H6).
       exists p. split ; auto. apply IHψ. auto. } }
 Qed.
@@ -447,10 +452,10 @@ destruct (LEM (z = expl)) as [P | NP]; subst.
   intros w Hw ; unfold In in *. destruct Hw. destruct H. inversion H ; subst. apply ireach_expl in H0 ; subst.
   exists expl. repeat split ; auto. exists expl. repeat split.
 
-*** assert (~ pair_extCKH_prv AdAxIdb (Union _ (@head x) (fun A => exists B, A = Diam B /\ (@head z) B))
-    (fun A => exists B, A = Box B /\ ~ (@head z) B)).
+*** assert (~ pair_extCKH_prv AdAxIdb (Union _ (@head x) (fun A => exists B, A = (◊ B) /\ (@head z) B))
+    (fun A => exists B, A = (□ B) /\ ~ (@head z) B)).
 { intro. destruct H as (l0 & H0 & H1). destruct (list_Box_map_repr l0) as [ l1 H2]. intros ; firstorder. subst.
-  apply MP with (B:= Box (list_disj l1)) in H1. 2: apply list_disj_Box_obj.
+  apply MP with (B:= □ (list_disj l1)) in H1. 2: apply list_disj_Box_obj.
   apply partial_finite in H1. destruct H1 as (l2 & H1 & H2).
   apply prv_list_left_conj in H2. destruct (list_Diam_map_repr l2) as [ l3 H3]. intros ; firstorder. subst.
   apply extCKH_Deduction_Theorem in H2.
@@ -468,25 +473,25 @@ destruct (LEM (z = expl)) as [P | NP]; subst.
   eapply MP. apply EFQ. apply Id ; auto. apply (@segPrime z) ; auto. }
 apply Lindenbaum_pair in H.
 destruct H as (Δ & J0 & J1 & J2 & J3).
-destruct (LEM (Δ (◊ Bot))).
-- remember (fun y => Theory AdAxIdb y /\ (forall C, Δ (Box C) -> y C)) as U.
+destruct (LEM (Δ (◊ ⊥))).
+- remember (fun y => Theory AdAxIdb y /\ (forall C, Δ (□ C) -> y C)) as U.
   assert (forall th : Ensemble form, th = Δ \/ U th -> closed AdAxIdb th).
   intros. destruct H0 ; subst ; auto. destruct H0 as ((H0 & G) & G0) ; auto.
   assert (forall th : Ensemble form, th = Δ \/ U th -> prime th).
   intros. destruct H1 ; subst ; auto. apply LEM_prime ; auto. destruct H1 ; destruct H1 ; auto.
   assert (Δ ⊥ -> (forall th, U th <-> th = AllForm)).
   intros. exfalso. apply J3. exists [] ; cbn ; repeat split ; auto. intros. inversion H3. apply Id ; auto.
-  assert (~ Δ ⊥ -> Δ (◊ ⊥) -> (forall th, Theory AdAxIdb th -> (U th <-> (fun y => forall C, Δ (Box C) -> y C) th))).
+  assert (~ Δ ⊥ -> Δ (◊ ⊥) -> (forall th, Theory AdAxIdb th -> (U th <-> (fun y => forall C, Δ (□ C) -> y C) th))).
   intros. split ; intros ; subst ; firstorder.
   assert (~ Δ ⊥ -> ~ Δ (◊ ⊥) ->
-    exists A, ~ Δ (◊ A) /\ (forall th, Theory AdAxIdb th -> (U th <-> (fun y => (forall C, Δ (Box C) -> y C) /\ ~ y A) th))).
+    exists A, ~ Δ (◊ A) /\ (forall th, Theory AdAxIdb th -> (U th <-> (fun y => (forall C, Δ (□ C) -> y C) /\ ~ y A) th))).
   intros. exfalso ; auto.
   pose (Build_Psegment Δ U H0 H1 H2 H3 H4).
   exists p. repeat split ; auto.
   + intros A HA. unfold head in * ; cbn. apply J0. left. auto.
   + intros s Hs. unfold In in *. destruct Hs. destruct H5. inversion H5 ; subst.
      exists expl. split. exists z. repeat split ; auto.
-     destruct (diamwitness s Bot). apply H6 ; auto. destruct H7.
+     destruct (diamwitness s ⊥). apply H6 ; auto. destruct H7.
      unfold mreachable ; cbn ; unfold cmreach.
      assert (x0 = (@head expl)). apply Extensionality_Ensembles ; split ; intros A HA ;
      unfold In in *. unfold head ; cbn ; unfold expl ; unfold AllForm ; auto.
@@ -496,10 +501,10 @@ destruct (LEM (Δ (◊ Bot))).
      intro H5. apply J3. exists [] ; cbn. repeat split ; auto. intros A F ; inversion F. apply Id ; auto.
      split ; [apply (@segClosed z) | apply (@segPrime z)] ; auto.
      intros. destruct (LEM ((@head z) C)) ; auto. exfalso. apply J3.
-     exists [Box C]. cbn ; repeat split ; auto. intros. destruct H7 ; subst ; auto. exists C ; split ; auto.
+     exists [□ C]. cbn ; repeat split ; auto. intros. destruct H7 ; subst ; auto. exists C ; split ; auto.
      inversion H7. eapply MP. apply Ax ; left ; left ; eapply IA3 ; reflexivity.
      apply Id ; auto.
-- remember (fun x => Theory AdAxIdb x /\ (forall C, Δ (Box C) -> x C) /\ ~ x ⊥) as UBot.
+- remember (fun x => Theory AdAxIdb x /\ (forall C, Δ (□ C) -> x C) /\ ~ x ⊥) as UBot.
   (* Need to create the UBot-tail of head. *)
   pose (Lindenbaum_Psegment_Diam ⊥ Δ). destruct e as (p & Hp0 & Hp1) ; subst ; auto.
   split. intros C HC ; apply J1 ; auto. apply LEM_prime ; auto.
@@ -512,7 +517,7 @@ destruct (LEM (Δ (◊ Bot))).
        { exists expl ; repeat split ; auto. exists z ; repeat split. apply (@segP_noBot_DiamBot s) ; auto. apply Theory_AllForm.
          unfold head. intros C HC ; unfold expl ; cbn ; unfold AllForm ; auto. }
        { destruct (@segP_noBot_noDiamBot s H2 H3) as (A & K0 & K1).
-         assert (~ extCKH_prv AdAxIdb (Union _ (fun B => (@head s) (Box B))  (@head z)) A).
+         assert (~ extCKH_prv AdAxIdb (Union _ (fun B => (@head s) (□ B))  (@head z)) A).
         { intro. apply partial_finite in H4. destruct H4 as (l & G1 & G2). apply prv_list_left_conj in G2.
           apply extCKH_Deduction_Theorem in G2. apply K_rule in G2. apply K0.
           apply (@segClosed s) ; auto. eapply MP. eapply MP. apply Ax ; left ; right ; eapply Kd ; reflexivity.
@@ -526,7 +531,7 @@ destruct (LEM (Δ (◊ Bot))).
   + subst. unfold mreachable. cbn. apply Hp1.
      split ; [apply (@segClosed z) | apply (@segPrime z)] ; auto. split.
      intros. destruct (LEM ((@head z) C)) ; auto. exfalso. apply J3.
-     exists [Box C]. cbn ; repeat split ; auto. intros. destruct H2 ; subst ; auto ; try contradiction. exists C ; split ; auto.
+     exists [□ C]. cbn ; repeat split ; auto. intros. destruct H2 ; subst ; auto ; try contradiction. exists C ; split ; auto.
      eapply MP. apply Ax ; left ; left ; eapply IA3 ; reflexivity.
      apply Id ; auto.
      intro. apply NP. apply Psegment_prf_irrel. apply Extensionality_Ensembles.

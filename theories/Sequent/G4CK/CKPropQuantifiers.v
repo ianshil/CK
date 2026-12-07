@@ -2306,7 +2306,7 @@ unfold Ef, Af.
 intros Hp φ Hvarsφ; repeat split.
   + intros x Hx.
     apply (@EA_vars p _ ⊥ x) in Hx.
-    destruct Hx as [Hneq [θ [Hθ Hocc]]]. apply elem_of_list_singleton in Hθ. subst.
+    destruct Hx as [Hneq [θ [Hθ Hocc]]]. apply list_elem_of_singleton in Hθ. subst.
     apply Hvarsφ in Hocc. destruct Hocc; subst; tauto.
   + replace {[φ]} with (list_to_set_disj [φ] : env) by ms.
     peapply (@entail_correct p [φ] ⊥).

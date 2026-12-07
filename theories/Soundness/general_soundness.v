@@ -44,9 +44,9 @@ Variable AdAx : form -> Prop.
 Variable FraP : frame -> Prop.
 Hypothesis corresp_AdAx_FraP : forall F, FraP F -> (forall A, AdAx A -> fvalid F A).
 
-Theorem Soundness : forall Γ phi, (extCKH_prv AdAx Γ phi) ->  (loc_conseq FraP Γ phi).
+Theorem Soundness : forall Γ φ, (extCKH_prv AdAx Γ φ) ->  (loc_conseq FraP Γ φ).
 Proof.
-intros Γ phi D. induction D ; intros C FrProp w Hw.
+intros Γ φ D. induction D ; intros C FrProp w Hw.
 (* Id *)
 - apply Hw ; auto.
 (* Ax *)

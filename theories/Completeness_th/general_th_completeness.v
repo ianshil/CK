@@ -24,8 +24,10 @@ Class cworld : Type :=
   { th : @Ensemble form ;
 
     (* th is deductively closed *)
+
     Closed : closed AdAxCdIdb th ;
     (* th is quasi-prime *)
+
     Prime : prime th ;
   }.
 
@@ -88,7 +90,7 @@ split ; intro ; subst.
 - apply cworld_prf_irrel.
   apply Extensionality_Ensembles. split ; intros A HA ; auto.
   unfold In ; unfold th ; cbn ; unfold AllForm ; auto.
-  assert (th Bot). unfold th. apply H. unfold th. unfold th ; unfold cexpl.
+  assert (th ⊥). unfold th. apply H. unfold th. unfold th ; unfold cexpl.
   unfold AllForm. auto. apply Closed ; auto. eapply MP. apply EFQ. apply Id ; auto.
 - unfold cmreach. unfold th. unfold cexpl. split ; intros ; auto.
 Qed.
@@ -164,13 +166,13 @@ Proof.
 induction ψ ; intros c ; split ; intros H0 ; simpl ; try simpl in H1 ; auto.
 (* nat *)
 - inversion H0. firstorder.
-(* Bot *)
+(* ⊥ *)
 - apply cworld_prf_irrel.
   apply Extensionality_Ensembles. split ; intros C HC ; auto.
   * unfold In in *. unfold th in * ; unfold cexpl ; cbn. unfold AllForm ; auto.
   * unfold In in *. apply Closed ; auto. eapply MP.
     apply EFQ. apply Id ; auto.
-(* And ψ1 ψ2 *)
+(* ψ1 ∧ ψ2 *)
 - destruct H0. apply IHψ1 in H ; auto. apply IHψ2 in H0 ; auto. apply Closed ; auto.
   eapply MP. eapply MP. eapply MP. apply Ax ; left ; left ; eapply IA8 ; reflexivity.
   apply imp_Id_gen. eapply MP. apply Thm_irrel. 1-2: apply Id ; auto.
@@ -179,7 +181,7 @@ induction ψ ; intros c ; split ; intros H0 ; simpl ; try simpl in H1 ; auto.
   apply Ax ; left ; left ; eapply IA6 ; reflexivity. apply Id. exact H0.
   apply IHψ2 ; auto. apply Closed ; auto. eapply MP.
   apply Ax ; left ; left ; eapply IA7 ; reflexivity. apply Id. exact H0.
-(* Or ψ1 ψ2 *)
+(* ψ1 ∨ ψ2 *)
 - destruct H0.
   apply IHψ1 in H ; auto. apply Closed ; auto. eapply MP.
   apply Ax ; left ; left ; eapply IA3 ; reflexivity. apply Id. exact H.
@@ -188,7 +190,7 @@ induction ψ ; intros c ; split ; intros H0 ; simpl ; try simpl in H1 ; auto.
 - destruct (Prime ψ1 ψ2) ; auto.
   left. apply IHψ1 ; auto.
   right. apply IHψ2 ; auto.
-(* Imp ψ1 ψ2 *)
+(* ψ1 → ψ2 *)
 - destruct (LEM (th (ψ1 → ψ2))) ; auto. exfalso.
   assert (~ pair_extCKH_prv AdAxCdIdb (Union _ th (Singleton _ ψ1)) (Singleton _ ψ2)).
   intro. destruct H1 as (l & J0 & J1). apply extCKH_Deduction_Theorem in J1. apply H.
@@ -208,7 +210,7 @@ induction ψ ; intros c ; split ; intros H0 ; simpl ; try simpl in H1 ; auto.
   apply IHψ2 ; auto.
   assert (extCKH_prv AdAxCdIdb th ψ2). eapply MP. apply Id ; exact H0.
   apply Id ; auto. apply Closed ; auto.
-(* Box ψ *)
+(* □ ψ *)
 - destruct (LEM (th (□ ψ))) ; auto. exfalso.
   assert (~ pair_extCKH_prv AdAxCdIdb (fun x => exists A, (@th c) (□ A) /\ x = A) (Singleton _ ψ)).
   { intro. destruct H1 as (l & K0 & K1).
@@ -222,7 +224,7 @@ induction ψ ; intros c ; split ; intros H0 ; simpl ; try simpl in H1 ; auto.
     destruct (list_disj_map_Box l) as (l' & Hl') ; subst. intros. apply K0 in H2. destruct H2. destruct H2 ; subst ; eexists ; auto.
     apply list_disj_Box in K1.
     assert (exists dl, (forall A : form, List.In A dl -> (fun x => exists A, (@th w) A /\ x = ◊ A) A) /\
-    extCKH_prv AdAxCdIdb (Union _ (@th c) (Singleton _ (list_conj dl)))  (Box (list_disj l'))).
+    extCKH_prv AdAxCdIdb (Union _ (@th c) (Singleton _ (list_conj dl)))  (□ (list_disj l'))).
     destruct (partial_finite _ _ _ _ K1) as (l & G0 & G1). exists l. split ; auto.
     apply prv_list_left_conj ; auto.
     destruct H2 as (dl & K2 & K3).
@@ -235,10 +237,10 @@ induction ψ ; intros c ; split ; intros H0 ; simpl ; try simpl in H1 ; auto.
     eapply MP. apply Ax ; right ; right ; eexists ; eexists ; right ; reflexivity. auto.
     assert ((@th w) (list_disj l')). apply Closed. apply MP with (list_conj dl'). apply Id.
     unfold In. apply Hw1. unfold In ; eexists ; split ; auto. apply Closed ; auto.
-    apply forall_list_conj. intros. apply Id. destruct (K2 (Diam B)).
+    apply forall_list_conj. intros. apply Id. destruct (K2 (◊ B)).
     apply in_map ; auto. destruct H5 ; subst ; auto. inversion H6 ; subst ; auto.
     apply prime_list_disj in H4. destruct H4 as (A & [G0 | G0] & G1).
-    assert (List.In (Box A) (map Box l')). apply in_map_iff ; exists A ; auto. apply K0 in H4.
+    assert (List.In (□ A) (map Box l')). apply in_map_iff ; exists A ; auto. apply K0 in H4.
     destruct H4 as (B & G2 & G3) ; inversion G3 ; subst. auto.
     subst. assert ((@th w) ψ). apply Closed. eapply MP. apply EFQ. apply Id ; auto.
     assert ((Singleton form ψ) ψ). apply In_singleton. apply Hw2 in H5. auto. apply Prime. }
@@ -253,7 +255,7 @@ induction ψ ; intros c ; split ; intros H0 ; simpl ; try simpl in H1 ; auto.
     apply Hw2. apply In_singleton ; auto.
   auto.
 - intros. apply IHψ ; auto. apply H in H0. destruct H1. apply H1 ; auto.
-(* Diam ψ *)
+(* ◊ ψ *)
 - simpl in H0. destruct (LEM (th (◊ ψ))) ; auto. exfalso.
   destruct (H0 _ (cireach_refl c)) as (dc & H2 & H3).
   apply IHψ in H3 ; auto. apply H2 in H3. auto.

@@ -50,7 +50,7 @@ end.
 
 Fixpoint subform (φ : form) : Ensemble form :=
 match φ with
-| Var p => Singleton _ (Var p)
+| # p => Singleton _ (# p)
 | ⊥ => Singleton _ ⊥
 | ψ ∧ χ => Union _ (Singleton _ (ψ ∧ χ)) (Union _ (subform ψ) (subform χ))
 | ψ ∨ χ => Union _ (Singleton _ (ψ ∨ χ)) (Union _ (subform ψ) (subform χ))
@@ -66,11 +66,11 @@ Qed.
 
 Fixpoint subformlist (φ : form) : list form :=
 match φ with
-| Var p => (Var p) :: nil
+| # p => (# p) :: nil
 | ⊥ => [⊥]
 | ψ ∧ χ => (ψ ∧ χ) :: (subformlist ψ) ++ (subformlist χ)
 | ψ ∨ χ => (ψ ∨ χ) :: (subformlist ψ) ++ (subformlist χ)
-| ψ → χ => (Imp ψ χ) :: (subformlist ψ) ++ (subformlist χ)
+| ψ → χ => (ψ → χ) :: (subformlist ψ) ++ (subformlist χ)
 | □ ψ => (□ ψ) :: (subformlist ψ)
 | ◊ ψ => (◊ ψ) :: (subformlist ψ)
 end.
@@ -137,14 +137,16 @@ Qed.
 
 Definition UnBox φ : form :=
   match φ with
-  | Box ψ => ψ
+  | □ ψ => ψ
   | _ => φ
   end.
 
+(* Conjunctions and disjunctions of lists of formulas. *)
+
 Fixpoint list_conj (l : list form) :=
 match l with
- | [] => ⊤
- | φ :: l => φ ∧ (list_conj l)
+ | nil => ⊤
+ | h :: t => h ∧ list_conj t
 end.
 
 Lemma list_conj_map_Diam : forall l, (forall A, List.In A l -> exists B, A = ◊ B) ->
@@ -159,8 +161,8 @@ Qed.
 
 Fixpoint list_disj (l : list form) :=
 match l with
- | nil => Bot
- | h :: t => Or h (list_disj t)
+ | nil => ⊥
+ | h :: t => h ∨ list_disj t
 end.
 
 Lemma list_disj_map_Box : forall l, (forall A, List.In A l -> exists B, A = □ B) ->
@@ -173,25 +175,5 @@ induction l ; cbn ; intros ; auto.
   exists (x :: x0). cbn ; auto.
 Qed.
 
-(* More lemmas about lists of formulas. *)
-
-Lemma list_Box_map_repr : forall l, (forall A : form, List.In A l -> exists B : form, A = □ B) ->
-      exists l', l = map Box l'.
-Proof.
-induction l ; cbn ; intros.
-- exists [] ; auto.
-- destruct (H a) ; auto ; subst. destruct IHl ; auto ; subst.
-  exists (x :: x0). cbn ; auto.
-Qed.
-
-Lemma list_Diam_map_repr : forall l, (forall A : form, List.In A l -> exists B : form, A = ◊ B) ->
-      exists l', l = map Diam l'.
-Proof.
-induction l ; cbn ; intros.
-- exists [] ; auto.
-- destruct (H a) ; auto ; subst. destruct IHl ; auto ; subst.
-  exists (x :: x0). cbn ; auto.
-Qed.
-
-
-
+Definition list_Box_map_repr := list_disj_map_Box.
+Definition list_Diam_map_repr := list_conj_map_Diam.

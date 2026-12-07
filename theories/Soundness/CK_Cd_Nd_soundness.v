@@ -13,7 +13,7 @@ Section CK_Cd_Nd_soundness.
 
 Definition CdNd_frame := fun F => Cd_frame F /\ Nd_frame F.
 
-Theorem CKCdNd_Soundness : forall Γ phi, CKCdNdH_prv Γ phi ->  loc_conseq CdNd_frame Γ phi.
+Theorem CKCdNd_Soundness : forall Γ φ, CKCdNdH_prv Γ φ ->  loc_conseq CdNd_frame Γ φ.
 Proof.
 apply Soundness. pose correspond_Cd. pose correspond_Nd.
 intro F ; intros H A HA ; destruct H ; destruct HA as [ (B & C & J) | J] ; subst.

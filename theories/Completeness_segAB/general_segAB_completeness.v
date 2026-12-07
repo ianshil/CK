@@ -26,11 +26,14 @@ Class ABsegment : Type :=
     tail : @Ensemble (@Ensemble form) ;
 
     (* head and tail are closed under deduction *)
+
     segClosed : forall th, (th = head \/ tail th) -> closed AdAxCd th ;
     (* head and tail of the ABsegment are quasi-prime *)
+
     segPrime : forall th, (th = head \/ tail th) -> prime th ;
 
     (* The ABsegment is A or B *)
+
     segAorB : (forall th, Theory AdAxCd th -> (tail th <-> (forall C, (head (□ C) -> th C) /\ (th C -> head (◊ C))))) (*A*) \/
                     (forall th, Theory AdAxCd th -> (tail th <-> (forall C, (head (□ C) -> th C)))) (*B*) ;
   }.
@@ -55,7 +58,7 @@ intros. destruct segAorB.
      intro C ; split ; intro HC.
      unfold AllForm ; auto. apply segClosed ; auto. eapply MP. eapply MP.
      apply Ax ; left ; right ; eapply Kd ; reflexivity. apply Nec. apply EFQ. apply Id ; auto.
-  + assert (~ pair_extCKH_prv AdAxCd (Union _ (fun x => exists B, head (Box B) /\ x = B) (Singleton _ A)) (fun y => exists B, y = B /\ ~ head (◊ B))).
+  + assert (~ pair_extCKH_prv AdAxCd (Union _ (fun x => exists B, head (□ B) /\ x = B) (Singleton _ A)) (fun y => exists B, y = B /\ ~ head (◊ B))).
      { intro. destruct H2 as (l & H2 & H3). destruct l.
      * apply H1. apply segClosed ; auto.
        eapply MP. 2: apply Id ; exact H. eapply MP. apply Ax ; left ; right ; eapply Kd ; reflexivity.
@@ -157,7 +160,7 @@ assert (@tail  u = @tail  cexpl).
   - unfold In in *. unfold tail in *. unfold cexpl.
     assert (C = AllForm). apply Extensionality_Ensembles.
     split ; intros A HA ; auto. unfold AllForm ; unfold In ; auto.
-    assert (In form C Bot). apply boxreflect with u ; auto. rewrite H0.
+    assert (In form C ⊥). apply boxreflect with u ; auto. rewrite H0.
     unfold head. unfold cexpl. unfold AllForm. auto.
     apply segClosed ; auto. eapply MP. apply EFQ. apply Id ; auto.
     subst. apply In_singleton.
@@ -184,7 +187,7 @@ split ; intro ; subst.
     * unfold In in *. unfold tail in *. unfold cexpl.
       assert (C = AllForm). apply Extensionality_Ensembles.
       split ; intros A HA ; auto. unfold In ; unfold AllForm ; auto.
-      assert (In form C Bot). apply boxreflect with u ; auto. rewrite H0.
+      assert (In form C ⊥). apply boxreflect with u ; auto. rewrite H0.
       unfold head. unfold cexpl. unfold AllForm ; auto.
       apply segClosed ; auto. eapply MP. apply EFQ. apply Id ; auto.
       subst. apply In_singleton.
@@ -269,7 +272,7 @@ Proof.
 induction ψ ; intros s ; split ; intros H0 ; simpl ; try simpl in H0 ; auto.
 (* nat *)
 - inversion H0. firstorder.
-(* Bot *)
+(* ⊥ *)
 - assert (@head s = @head cexpl). unfold head. unfold cexpl.
   { apply Extensionality_Ensembles. split ; intros C HC ; auto.
     * unfold In in *. unfold AllForm ; auto.
@@ -280,7 +283,7 @@ induction ψ ; intros s ; split ; intros H0 ; simpl ; try simpl in H0 ; auto.
     * unfold In in *. unfold tail in *. unfold cexpl.
       assert (C = AllForm). apply Extensionality_Ensembles.
       split ; intros A HA ; auto. unfold In ; unfold AllForm ; auto.
-      assert (In form C Bot). apply boxreflect with s ; auto. rewrite H.
+      assert (In form C ⊥). apply boxreflect with s ; auto. rewrite H.
       unfold head. unfold cexpl. unfold AllForm ; auto.
       apply segClosed ; auto. eapply MP. apply EFQ. apply Id ; auto.
       subst. apply In_singleton.
@@ -291,7 +294,7 @@ induction ψ ; intros s ; split ; intros H0 ; simpl ; try simpl in H0 ; auto.
       split ; intros A HA ; auto. unfold In ; unfold AllForm ; auto.
       apply segClosed ; auto. eapply MP. apply EFQ. apply Id ; auto. subst. auto. }
   apply ABsegment_prf_irrel ; auto.
-(* And ψ1 ψ2 *)
+(* ψ1 ∧ ψ2 *)
 - destruct H0. apply IHψ1 in H ; auto. apply IHψ2 in H0 ; auto. apply segClosed ; auto.
   eapply MP. eapply MP. eapply MP. apply Ax ; left ; left ; eapply IA8 ; reflexivity.
   apply imp_Id_gen. eapply MP. apply Thm_irrel. 1-2: apply Id ; auto.
@@ -300,7 +303,7 @@ induction ψ ; intros s ; split ; intros H0 ; simpl ; try simpl in H0 ; auto.
   apply Ax ; left ; left ; eapply IA6 ; reflexivity. apply Id. exact H0.
   apply IHψ2 ; auto. apply segClosed ; auto. eapply MP.
   apply Ax ; left ; left ; eapply IA7 ; reflexivity. apply Id. exact H0.
-(* Or ψ1 ψ2 *)
+(* ψ1 ∨ ψ2 *)
 - destruct H0.
   apply IHψ1 in H ; auto. apply segClosed ; auto. eapply MP.
   apply Ax ; left ; left ; eapply IA3 ; reflexivity. apply Id. exact H.
@@ -310,7 +313,7 @@ induction ψ ; intros s ; split ; intros H0 ; simpl ; try simpl in H0 ; auto.
   apply H in H0. destruct H0 ; auto.
   left. apply IHψ1 ; auto.
   right. apply IHψ2 ; auto.
-(* Imp ψ1 ψ2 *)
+(* ψ1 → ψ2 *)
 - destruct (LEM (head (ψ1 → ψ2))) ; auto. exfalso.
   assert (~ extCKH_prv AdAxCd (Union _ head (Singleton _ ψ1)) ψ2).
   intro. apply extCKH_Deduction_Theorem in H1. apply H. apply segClosed ; auto.
@@ -325,7 +328,7 @@ induction ψ ; intros s ; split ; intros H0 ; simpl ; try simpl in H0 ; auto.
   apply IHψ2 ; auto.
   assert (extCKH_prv AdAxCd head ψ2). eapply MP. apply Id ; exact H0.
   apply Id ; auto. apply segClosed ; auto.
-(* Box ψ *)
+(* □ ψ *)
 - destruct (LEM (head (□ ψ))) ; auto. exfalso.
   assert (~ extCKH_prv AdAxCd (fun x => exists A, (@head s) (□ A) /\ x = A) ψ).
   intro. apply H. apply segClosed ; auto. apply K_rule in H1.
@@ -355,7 +358,7 @@ induction ψ ; intros s ; split ; intros H0 ; simpl ; try simpl in H0 ; auto.
   apply H0 with (u:=a0) in H4. apply IHψ in H4 ; auto. apply J3. apply Id. auto.
   unfold cmreach. unfold tail. unfold head. cbn. repeat split ; auto. intros. apply J0. exists C ; split ; auto.
 - intros. apply IHψ ; auto. apply H in H0. pose (boxreflect _ _ H0). apply p ; auto.
-(* Diam ψ *)
+(* ◊ ψ *)
 - destruct (LEM (head (◊ ψ))) ; auto. exfalso.
   assert (forall th : Ensemble form, th = head \/ (fun x => Theory AdAxCd x /\ (forall C, (head (□ C) -> x C) /\ (x C -> head (◊ C)))) th -> closed AdAxCd th).
   intros. destruct H1 ; subst ; auto. apply (@segClosed s) ; auto. destruct H1 ; destruct H1 ; auto.

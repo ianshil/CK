@@ -13,7 +13,7 @@ Section CK_Idb_Ndb_soundness.
 
 Definition IdbNdb_frame := fun F => Ndb_frame F /\ Idb_frame F.
 
-Theorem CKIdbNdb_Soundness : forall Γ phi, CKIdbNdbH_prv Γ phi ->  loc_conseq IdbNdb_frame Γ phi.
+Theorem CKIdbNdb_Soundness : forall Γ φ, CKIdbNdbH_prv Γ φ ->  loc_conseq IdbNdb_frame Γ φ.
 Proof.
 apply Soundness. pose correspond_Ndb. pose correspond_Idb.
 intro F ; intros H A HA ; destruct HA as [(B & C & J) | H0].

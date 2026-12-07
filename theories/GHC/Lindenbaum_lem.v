@@ -25,10 +25,10 @@ Definition closed Γ :=
   forall φ, extCKH_prv AdAx Γ φ -> Γ φ.
 
 Definition prime (Γ : @Ensemble form) :=
-  forall φ ψ, Γ (Or φ ψ) -> Γ φ \/ Γ ψ.
+  forall φ ψ, Γ (φ ∨ ψ) -> Γ φ \/ Γ ψ.
 
 Definition quasi_prime (Γ : @Ensemble form) :=
-  forall φ ψ, Γ (Or φ ψ) -> ~ ~ (Γ φ \/ Γ ψ).
+  forall φ ψ, Γ (φ ∨ ψ) -> ~ ~ (Γ φ \/ Γ ψ).
 
 End Sets_of_forms.
 
@@ -36,13 +36,13 @@ End Sets_of_forms.
 Section prelims.
 
 Lemma prime_list_disj l Δ :
-  prime Δ -> Δ (list_disj l) -> exists A, (List.In A l \/ A = Bot) /\ Δ A.
+  prime Δ -> Δ (list_disj l) -> exists A, (List.In A l \/ A = ⊥) /\ Δ A.
 Proof.
 induction l ; cbn ; intros.
-- exists Bot ; auto.
+- exists ⊥ ; auto.
 - destruct (H _ _ H0). exists a ; split ; auto. apply IHl in H1 ; auto.
   destruct H1 as (A & [H2 | H2] & H3). exists A ; split ; auto. subst.
-  exists Bot ; split ; auto.
+  exists ⊥ ; split ; auto.
 Qed.
 
 Definition Theory Γ := closed Γ /\ prime Γ.
