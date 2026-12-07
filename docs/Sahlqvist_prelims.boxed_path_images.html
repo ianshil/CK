@@ -1,0 +1,87 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link href="coqdoc.css" rel="stylesheet" type="text/css" />
+<link href="coqdocjs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="config.js"></script>
+<script type="text/javascript" src="coqdocjs.js"></script>
+</head>
+
+<body onload="document.getElementById('content').focus()">
+  <div id="header">
+    <span class="left">
+      <span class="modulename"> <script> document.write(document.title) </script> </span>
+    </span>
+
+    <span class="button" id="toggle-proofs"></span>
+
+    <span class="right">
+      <a href="https://github.com/ianshil/CK">Project Page</a>
+      <a href="./indexpage.html"> Index </a>
+      <a href="./toc.html"> Table of Contents </a>
+    </span>
+</div>
+    <div id="content" tabindex="-1" onblur="document.getElementById('content').focus()">
+    <div id="main">
+<h1 class="libtitle">Sahlqvist_prelims.boxed_path_images</h1>
+
+<div class="code">
+<span class="id" title="keyword">From</span> <span class="id" title="var">Kripke</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Kripke.kripke_sem.html#"><span class="id" title="library">kripke_sem</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Sahlqvist_prelims</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Sahlqvist_prelims.sahlqvist_semantics.html#"><span class="id" title="library">sahlqvist_semantics</span></a>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab146"></a><h1 class="section">Extending a box path at its endpoint</h1>
+
+
+<div class="paragraph"> </div>
+
+    <span class="inlinecode"><a class="idref" href="Sahlqvist_prelims.sahlqvist_semantics.html#box_path"><span class="id" title="definition">box_path</span></a></span> is defined by its first modal step. To prove that sets of
+    endpoints are closed, we express the endpoints at the next depth as
+    the upward closure of the modal image of the previous set. A path
+    starting at the exploding world can return there at every depth. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Lemma</span> <a id="box_path_last_step" class="idref" href="#box_path_last_step"><span class="id" title="lemma">box_path_last_step</span></a> (<a id="F:1" class="idref" href="#F:1"><span class="id" title="binder">F</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a>) (<a id="n:2" class="idref" href="#n:2"><span class="id" title="binder">n</span></a> : <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#nat"><span class="id" title="inductive">nat</span></a>) (<a id="w:3" class="idref" href="#w:3"><span class="id" title="binder">w</span></a> <a id="z:4" class="idref" href="#z:4"><span class="id" title="binder">z</span></a> : @<a class="idref" href="Kripke.kripke_sem.html#nodes"><span class="id" title="method">nodes</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#F:1"><span class="id" title="variable">F</span></a>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="Sahlqvist_prelims.sahlqvist_semantics.html#box_path"><span class="id" title="definition">box_path</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#F:1"><span class="id" title="variable">F</span></a> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#S"><span class="id" title="constructor">S</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#n:2"><span class="id" title="variable">n</span></a>) <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#w:3"><span class="id" title="variable">w</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#z:4"><span class="id" title="variable">z</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#::type_scope:x_'&lt;-&gt;'_x"><span class="id" title="notation">&lt;-&gt;</span></a><br/>
+&nbsp;&nbsp;<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#a883bdd010993579f99d60b3775bcf54"><span class="id" title="notation">exists</span></a> <a id="x:5" class="idref" href="#x:5"><span class="id" title="binder">x</span></a> <a id="y:6" class="idref" href="#y:6"><span class="id" title="binder">y</span></a><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#a883bdd010993579f99d60b3775bcf54"><span class="id" title="notation">,</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_semantics.html#box_path"><span class="id" title="definition">box_path</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#F:1"><span class="id" title="variable">F</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#n:2"><span class="id" title="variable">n</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#w:3"><span class="id" title="variable">w</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#x:5"><span class="id" title="variable">x</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#ba2b0e492d2b4675a0acf3ea92aabadd"><span class="id" title="notation">/\</span></a><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;@<a class="idref" href="Kripke.kripke_sem.html#mreachable"><span class="id" title="method">mreachable</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#F:1"><span class="id" title="variable">F</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#x:5"><span class="id" title="variable">x</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#y:6"><span class="id" title="variable">y</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#ba2b0e492d2b4675a0acf3ea92aabadd"><span class="id" title="notation">/\</span></a> @<a class="idref" href="Kripke.kripke_sem.html#ireachable"><span class="id" title="method">ireachable</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#F:1"><span class="id" title="variable">F</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#y:6"><span class="id" title="variable">y</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#z:4"><span class="id" title="variable">z</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="var">revert</span> <span class="id" title="var">w</span> <span class="id" title="var">z</span>. <span class="id" title="tactic">induction</span> <span class="id" title="var">n</span> <span class="id" title="keyword">as</span> [|<span class="id" title="var">n</span> <span class="id" title="var">IH</span>]; <span class="id" title="tactic">intros</span> <span class="id" title="var">w</span> <span class="id" title="var">z</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">reflexivity</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">split</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;+ <span class="id" title="tactic">intros</span> [<span class="id" title="var">u</span> [<span class="id" title="var">v</span> [<span class="id" title="var">Hwu</span> [<span class="id" title="var">Huv</span> <span class="id" title="var">Hvz</span>]]]].<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <span class="id" title="var">IH</span> <span class="id" title="tactic">in</span> <span class="id" title="var">Hvz</span>. <span class="id" title="tactic">destruct</span> <span class="id" title="var">Hvz</span> <span class="id" title="keyword">as</span> [<span class="id" title="var">x</span> [<span class="id" title="var">y</span> [<span class="id" title="var">Hvx</span> [<span class="id" title="var">Hxy</span> <span class="id" title="var">Hyz</span>]]]].<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">exists</span> <span class="id" title="var">x</span>, <span class="id" title="var">y</span>. <span class="id" title="tactic">split</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* <span class="id" title="tactic">exists</span> <span class="id" title="var">u</span>, <span class="id" title="var">v</span>. <span class="id" title="tactic">repeat</span> <span class="id" title="tactic">split</span>; <span class="id" title="tactic">assumption</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* <span class="id" title="tactic">split</span>; <span class="id" title="tactic">assumption</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;+ <span class="id" title="tactic">intros</span> [<span class="id" title="var">x</span> [<span class="id" title="var">y</span> [<span class="id" title="var">Hwx</span> [<span class="id" title="var">Hxy</span> <span class="id" title="var">Hyz</span>]]]].<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">destruct</span> <span class="id" title="var">Hwx</span> <span class="id" title="keyword">as</span> [<span class="id" title="var">u</span> [<span class="id" title="var">v</span> [<span class="id" title="var">Hwu</span> [<span class="id" title="var">Huv</span> <span class="id" title="var">Hvx</span>]]]].<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">exists</span> <span class="id" title="var">u</span>, <span class="id" title="var">v</span>. <span class="id" title="tactic">split</span>; [<span class="id" title="tactic">exact</span> <span class="id" title="var">Hwu</span> |]. <span class="id" title="tactic">split</span>; [<span class="id" title="tactic">exact</span> <span class="id" title="var">Huv</span> |].<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <span class="id" title="var">IH</span>. <span class="id" title="tactic">exists</span> <span class="id" title="var">x</span>, <span class="id" title="var">y</span>. <span class="id" title="tactic">repeat</span> <span class="id" title="tactic">split</span>; <span class="id" title="tactic">assumption</span>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Lemma</span> <a id="box_path_at_explosion" class="idref" href="#box_path_at_explosion"><span class="id" title="lemma">box_path_at_explosion</span></a> (<a id="F:7" class="idref" href="#F:7"><span class="id" title="binder">F</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a>) (<a id="n:8" class="idref" href="#n:8"><span class="id" title="binder">n</span></a> : <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#nat"><span class="id" title="inductive">nat</span></a>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="Sahlqvist_prelims.sahlqvist_semantics.html#box_path"><span class="id" title="definition">box_path</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#F:7"><span class="id" title="variable">F</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#n:8"><span class="id" title="variable">n</span></a> (@<a class="idref" href="Kripke.kripke_sem.html#expl"><span class="id" title="method">expl</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#F:7"><span class="id" title="variable">F</span></a>) (@<a class="idref" href="Kripke.kripke_sem.html#expl"><span class="id" title="method">expl</span></a> <a class="idref" href="Sahlqvist_prelims.boxed_path_images.html#F:7"><span class="id" title="variable">F</span></a>).<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">induction</span> <span class="id" title="var">n</span> <span class="id" title="keyword">as</span> [|<span class="id" title="var">n</span> <span class="id" title="var">IH</span>].<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">apply</span> <a class="idref" href="Kripke.kripke_sem.html#ireach_refl"><span class="id" title="method">ireach_refl</span></a>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">exists</span> (@<a class="idref" href="Kripke.kripke_sem.html#expl"><span class="id" title="method">expl</span></a> <span class="id" title="var">F</span>), (@<a class="idref" href="Kripke.kripke_sem.html#expl"><span class="id" title="method">expl</span></a> <span class="id" title="var">F</span>). <span class="id" title="tactic">split</span>; [<span class="id" title="tactic">apply</span> <a class="idref" href="Kripke.kripke_sem.html#ireach_refl"><span class="id" title="method">ireach_refl</span></a> |].<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">split</span>; [<span class="id" title="tactic">apply</span> <a class="idref" href="Kripke.kripke_sem.html#mreach_expl"><span class="id" title="method">mreach_expl</span></a>; <span class="id" title="tactic">reflexivity</span> | <span class="id" title="tactic">exact</span> <span class="id" title="var">IH</span>].<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+</div>
+</div>
+<div id="footer">
+  Generated by <a href="http://coq.inria.fr/">coqdoc</a> and improved with <a href="https://github.com/tebbi/coqdocjs">CoqdocJS</a>
+</div>
+</div>
+</body>
+
+</html>

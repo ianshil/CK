@@ -1,0 +1,185 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link href="coqdoc.css" rel="stylesheet" type="text/css" />
+<link href="coqdocjs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="config.js"></script>
+<script type="text/javascript" src="coqdocjs.js"></script>
+</head>
+
+<body onload="document.getElementById('content').focus()">
+  <div id="header">
+    <span class="left">
+      <span class="modulename"> <script> document.write(document.title) </script> </span>
+    </span>
+
+    <span class="button" id="toggle-proofs"></span>
+
+    <span class="right">
+      <a href="https://github.com/ianshil/CK">Project Page</a>
+      <a href="./indexpage.html"> Index </a>
+      <a href="./toc.html"> Table of Contents </a>
+    </span>
+</div>
+    <div id="content" tabindex="-1" onblur="document.getElementById('content').focus()">
+    <div id="main">
+<h1 class="libtitle">Algebra.Goldblatt_Thomason.goldblatt_thomason</h1>
+
+<div class="code">
+</div>
+
+<div class="doc">
+<a id="lab91"></a><h1 class="section">The Goldblatt–Thomason conditions for CK-frames</h1>
+
+
+<div class="paragraph"> </div>
+
+    <span class="inlinecode"><a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#goldblatt_thomason_forward"><span class="id" title="lemma">goldblatt_thomason_forward</span></a></span> gives four necessary conditions on an
+    axiomatic frame class. The second part proves the homomorphic-image
+    step towards the converse. The subalgebra step needed to complete
+    that direction remains open in this development. The paper's
+    characterisation is Theorem 5.6 of
+    <a href="https://arxiv.org/abs/2601.03762v2">Duality for Constructive Modal Logics</a>
+    by Jim de Groot, Ian Shillito and Ranald Clouston. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="keyword">Syntax</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Syntax.im_syntax.html#"><span class="id" title="library">im_syntax</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Kripke</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Kripke.kripke_sem.html#"><span class="id" title="library">kripke_sem</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.CK_algebras</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.CK_algebras.ck_algebra.html#"><span class="id" title="library">ck_algebra</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.General_frames</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.General_frames.general_frames.html#"><span class="id" title="library">general_frames</span></a> <a class="idref" href="Algebra.General_frames.frame_morphisms.html#"><span class="id" title="library">frame_morphisms</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.Frame_constructions</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.Frame_constructions.generated_subframes.html#"><span class="id" title="library">generated_subframes</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.Birkhoff</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.Birkhoff.equational_classes.html#"><span class="id" title="library">equational_classes</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.Representation</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.Representation.algebra_segments.html#"><span class="id" title="library">algebra_segments</span></a> <a class="idref" href="Algebra.Representation.segment_surjections.html#"><span class="id" title="library">segment_surjections</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.Goldblatt_Thomason</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#"><span class="id" title="library">axiomatic_classes</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#"><span class="id" title="library">segment_extension</span></a>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab92"></a><h2 class="section">Necessary conditions for axiomatizability</h2>
+
+
+<div class="paragraph"> </div>
+
+    Reflection passes membership from the segment extension back to the
+    original frame. The validity reflection theorem gives this property
+    first for classes defined by formulas and then for axiomatic classes. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Definition</span> <a id="reflects_segment_extensions" class="idref" href="#reflects_segment_extensions"><span class="id" title="definition">reflects_segment_extensions</span></a> (<a id="C:1" class="idref" href="#C:1"><span class="id" title="binder">C</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <span class="id" title="keyword">Prop</span>) : <span class="id" title="keyword">Prop</span> :=<br/>
+&nbsp;&nbsp;<span class="id" title="keyword">forall</span> <a id="F:2" class="idref" href="#F:2"><span class="id" title="binder">F</span></a>, <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:1"><span class="id" title="variable">C</span></a> (<a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#segment_extension"><span class="id" title="definition">segment_extension</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#F:2"><span class="id" title="variable">F</span></a>) <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:1"><span class="id" title="variable">C</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#F:2"><span class="id" title="variable">F</span></a>.<br/>
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="formula_class_reflects_segment_extensions" class="idref" href="#formula_class_reflects_segment_extensions"><span class="id" title="lemma">formula_class_reflects_segment_extensions</span></a> (<a id="Phi:3" class="idref" href="#Phi:3"><span class="id" title="binder">Phi</span></a> : <a class="idref" href="Syntax.im_syntax.html#form"><span class="id" title="inductive">form</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <span class="id" title="keyword">Prop</span>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#reflects_segment_extensions"><span class="id" title="definition">reflects_segment_extensions</span></a> (<a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#validates_formulas"><span class="id" title="definition">validates_formulas</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#Phi:3"><span class="id" title="variable">Phi</span></a>).<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">F</span> <span class="id" title="var">HF</span> φ <span class="id" title="var">H</span>φ. <span class="id" title="tactic">apply</span> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#segment_extension_reflects_validity"><span class="id" title="lemma">segment_extension_reflects_validity</span></a>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">exact</span> (<span class="id" title="var">HF</span> φ <span class="id" title="var">H</span>φ).<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="axiomatic_frame_class_reflects_segment_extensions" class="idref" href="#axiomatic_frame_class_reflects_segment_extensions"><span class="id" title="lemma">axiomatic_frame_class_reflects_segment_extensions</span></a><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a id="C:4" class="idref" href="#C:4"><span class="id" title="binder">C</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <span class="id" title="keyword">Prop</span>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#axiomatic_frame_class"><span class="id" title="definition">axiomatic_frame_class</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:4"><span class="id" title="variable">C</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#reflects_segment_extensions"><span class="id" title="definition">reflects_segment_extensions</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:4"><span class="id" title="variable">C</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span> [<span class="id" title="var">Lambda</span> <span class="id" title="var">HC</span>] <span class="id" title="var">F</span> <span class="id" title="var">HF</span>. <span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj2"><span class="id" title="lemma">proj2</span></a> (<span class="id" title="var">HC</span> <span class="id" title="var">F</span>)).<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#formula_class_reflects_segment_extensions"><span class="id" title="lemma">formula_class_reflects_segment_extensions</span></a>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj1"><span class="id" title="lemma">proj1</span></a> (<span class="id" title="var">HC</span> (<a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#segment_extension"><span class="id" title="definition">segment_extension</span></a> <span class="id" title="var">F</span>))). <span class="id" title="tactic">exact</span> <span class="id" title="var">HF</span>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+For the forward direction of Theorem 5.6, combine reflection with
+    closure under coproducts, generated subframes and bounded morphic
+    images. Axiomatizability alone supplies all four properties. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="goldblatt_thomason_forward" class="idref" href="#goldblatt_thomason_forward"><span class="id" title="lemma">goldblatt_thomason_forward</span></a> (<a id="C:5" class="idref" href="#C:5"><span class="id" title="binder">C</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <span class="id" title="keyword">Prop</span>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#axiomatic_frame_class"><span class="id" title="definition">axiomatic_frame_class</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:5"><span class="id" title="variable">C</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a><br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#reflects_segment_extensions"><span class="id" title="definition">reflects_segment_extensions</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:5"><span class="id" title="variable">C</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#ba2b0e492d2b4675a0acf3ea92aabadd"><span class="id" title="notation">/\</span></a><br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#closed_under_coproducts"><span class="id" title="definition">closed_under_coproducts</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:5"><span class="id" title="variable">C</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#ba2b0e492d2b4675a0acf3ea92aabadd"><span class="id" title="notation">/\</span></a><br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#closed_under_generated_subframes"><span class="id" title="definition">closed_under_generated_subframes</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:5"><span class="id" title="variable">C</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#ba2b0e492d2b4675a0acf3ea92aabadd"><span class="id" title="notation">/\</span></a><br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#closed_under_bounded_morphic_images"><span class="id" title="definition">closed_under_bounded_morphic_images</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:5"><span class="id" title="variable">C</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intro</span> <span class="id" title="var">HC</span>. <span class="id" title="tactic">split</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">apply</span> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#axiomatic_frame_class_reflects_segment_extensions"><span class="id" title="lemma">axiomatic_frame_class_reflects_segment_extensions</span></a>. <span class="id" title="tactic">exact</span> <span class="id" title="var">HC</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">apply</span> <a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#axiomatic_frame_class_closure"><span class="id" title="lemma">axiomatic_frame_class_closure</span></a>. <span class="id" title="tactic">exact</span> <span class="id" title="var">HC</span>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab93"></a><h2 class="section">The homomorphic-image step of the converse</h2>
+
+
+<div class="paragraph"> </div>
+
+    Given a surjection from <span class="inlinecode"><a class="idref" href="Sequent.G4WK.WKPropQuantifiers.html#A"><span class="id" title="definition">A</span></a></span> onto <span class="inlinecode"><a class="idref" href="Algebra.Representation.segment_surjections.html#AdmissibleSets.B"><span class="id" title="variable">B</span></a></span>, take the generated subframe
+    of the segment frame of <span class="inlinecode"><a class="idref" href="Sequent.G4WK.WKPropQuantifiers.html#A"><span class="id" title="definition">A</span></a></span> corresponding to <span class="inlinecode"><a class="idref" href="Algebra.Representation.segment_surjections.html#AdmissibleSets.B"><span class="id" title="variable">B</span></a></span>. A surjective
+    bounded morphism from this subframe onto the segment frame of <span class="inlinecode"><a class="idref" href="Algebra.Representation.segment_surjections.html#AdmissibleSets.B"><span class="id" title="variable">B</span></a></span>
+    then transfers membership in the class. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="segment_homomorphic_image_class" class="idref" href="#segment_homomorphic_image_class"><span class="id" title="lemma">segment_homomorphic_image_class</span></a> (<a id="C:6" class="idref" href="#C:6"><span class="id" title="binder">C</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <span class="id" title="keyword">Prop</span>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a id="Hgen:7" class="idref" href="#Hgen:7"><span class="id" title="binder">Hgen</span></a> : <a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#closed_under_generated_subframes"><span class="id" title="definition">closed_under_generated_subframes</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:6"><span class="id" title="variable">C</span></a>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a id="Himage:8" class="idref" href="#Himage:8"><span class="id" title="binder">Himage</span></a> : <a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#closed_under_bounded_morphic_images"><span class="id" title="definition">closed_under_bounded_morphic_images</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:6"><span class="id" title="variable">C</span></a>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;{<a id="A:9" class="idref" href="#A:9"><span class="id" title="binder">A</span></a> <a id="B:10" class="idref" href="#B:10"><span class="id" title="binder">B</span></a> : <a class="idref" href="Algebra.CK_algebras.ck_algebra.html#ck_algebra"><span class="id" title="record">ck_algebra</span></a>} (<a id="h:11" class="idref" href="#h:11"><span class="id" title="binder">h</span></a> : <a class="idref" href="Algebra.CK_algebras.ck_algebra.html#alg_hom"><span class="id" title="record">alg_hom</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#A:9"><span class="id" title="variable">A</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#B:10"><span class="id" title="variable">B</span></a>) (<a id="Hsur:12" class="idref" href="#Hsur:12"><span class="id" title="binder">Hsur</span></a> : <a class="idref" href="Algebra.Birkhoff.equational_classes.html#alg_hom_surjective"><span class="id" title="definition">alg_hom_surjective</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#h:11"><span class="id" title="variable">h</span></a>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:6"><span class="id" title="variable">C</span></a> (<a class="idref" href="Algebra.Representation.algebra_segments.html#segment_frame"><span class="id" title="definition">segment_frame</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#A:9"><span class="id" title="variable">A</span></a>) <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:6"><span class="id" title="variable">C</span></a> (<a class="idref" href="Algebra.Representation.algebra_segments.html#segment_frame"><span class="id" title="definition">segment_frame</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#B:10"><span class="id" title="variable">B</span></a>).<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intro</span> <span class="id" title="var">HA</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">apply</span> (<span class="id" title="var">Himage</span> <span class="id" title="var">_</span> <span class="id" title="var">_</span> (<a class="idref" href="Algebra.Representation.segment_surjections.html#surjective_segment_from_range"><span class="id" title="definition">surjective_segment_from_range</span></a> <span class="id" title="var">h</span> <span class="id" title="var">Hsur</span>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a class="idref" href="Algebra.Representation.segment_surjections.html#surjective_segment_from_range_surjective"><span class="id" title="lemma">surjective_segment_from_range_surjective</span></a> <span class="id" title="var">h</span> <span class="id" title="var">Hsur</span>)).<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <span class="id" title="var">Hgen</span>. <span class="id" title="tactic">exact</span> <span class="id" title="var">HA</span>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+Applied to the surjective map S -&gt; F+ supplied by Birkhoff, this
+    completes the final H step once membership of the S-segment frame
+    has been established.  The preceding S step is still unresolved. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="goldblatt_thomason_homomorphic_image_step" class="idref" href="#goldblatt_thomason_homomorphic_image_step"><span class="id" title="lemma">goldblatt_thomason_homomorphic_image_step</span></a> (<a id="C:13" class="idref" href="#C:13"><span class="id" title="binder">C</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <span class="id" title="keyword">Prop</span>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a id="Hgen:14" class="idref" href="#Hgen:14"><span class="id" title="binder">Hgen</span></a> : <a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#closed_under_generated_subframes"><span class="id" title="definition">closed_under_generated_subframes</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:13"><span class="id" title="variable">C</span></a>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a id="Himage:15" class="idref" href="#Himage:15"><span class="id" title="binder">Himage</span></a> : <a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#closed_under_bounded_morphic_images"><span class="id" title="definition">closed_under_bounded_morphic_images</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:13"><span class="id" title="variable">C</span></a>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a id="Hreflect:16" class="idref" href="#Hreflect:16"><span class="id" title="binder">Hreflect</span></a> : <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#reflects_segment_extensions"><span class="id" title="definition">reflects_segment_extensions</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:13"><span class="id" title="variable">C</span></a>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a id="A:17" class="idref" href="#A:17"><span class="id" title="binder">A</span></a> : <a class="idref" href="Algebra.CK_algebras.ck_algebra.html#ck_algebra"><span class="id" title="record">ck_algebra</span></a>) (<a id="F:18" class="idref" href="#F:18"><span class="id" title="binder">F</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a>) (<a id="h:19" class="idref" href="#h:19"><span class="id" title="binder">h</span></a> : <a class="idref" href="Algebra.CK_algebras.ck_algebra.html#alg_hom"><span class="id" title="record">alg_hom</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#A:17"><span class="id" title="variable">A</span></a> (<a class="idref" href="Algebra.General_frames.general_frames.html#complex_algebra"><span class="id" title="definition">complex_algebra</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#F:18"><span class="id" title="variable">F</span></a>))<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a id="Hsur:20" class="idref" href="#Hsur:20"><span class="id" title="binder">Hsur</span></a> : <a class="idref" href="Algebra.Birkhoff.equational_classes.html#alg_hom_surjective"><span class="id" title="definition">alg_hom_surjective</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#h:19"><span class="id" title="variable">h</span></a>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:13"><span class="id" title="variable">C</span></a> (<a class="idref" href="Algebra.Representation.algebra_segments.html#segment_frame"><span class="id" title="definition">segment_frame</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#A:17"><span class="id" title="variable">A</span></a>) <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#C:13"><span class="id" title="variable">C</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#F:18"><span class="id" title="variable">F</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intro</span> <span class="id" title="var">HA</span>. <span class="id" title="tactic">apply</span> <span class="id" title="var">Hreflect</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">exact</span> (<a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#segment_homomorphic_image_class"><span class="id" title="lemma">segment_homomorphic_image_class</span></a> <span class="id" title="var">C</span> <span class="id" title="var">Hgen</span> <span class="id" title="var">Himage</span> <span class="id" title="var">h</span> <span class="id" title="var">Hsur</span> <span class="id" title="var">HA</span>).<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Print</span> <span class="id" title="keyword">Assumptions</span> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#formula_class_reflects_segment_extensions"><span class="id" title="lemma">formula_class_reflects_segment_extensions</span></a>.<br/>
+<span class="id" title="keyword">Print</span> <span class="id" title="keyword">Assumptions</span> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#axiomatic_frame_class_reflects_segment_extensions"><span class="id" title="lemma">axiomatic_frame_class_reflects_segment_extensions</span></a>.<br/>
+<span class="id" title="keyword">Print</span> <span class="id" title="keyword">Assumptions</span> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#goldblatt_thomason_forward"><span class="id" title="lemma">goldblatt_thomason_forward</span></a>.<br/>
+<span class="id" title="keyword">Print</span> <span class="id" title="keyword">Assumptions</span> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#segment_homomorphic_image_class"><span class="id" title="lemma">segment_homomorphic_image_class</span></a>.<br/>
+<span class="id" title="keyword">Print</span> <span class="id" title="keyword">Assumptions</span> <a class="idref" href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html#goldblatt_thomason_homomorphic_image_step"><span class="id" title="lemma">goldblatt_thomason_homomorphic_image_step</span></a>.<br/>
+</div>
+</div>
+<div id="footer">
+  Generated by <a href="http://coq.inria.fr/">coqdoc</a> and improved with <a href="https://github.com/tebbi/coqdocjs">CoqdocJS</a>
+</div>
+</div>
+</body>
+
+</html>

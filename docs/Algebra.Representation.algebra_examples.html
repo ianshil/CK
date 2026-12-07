@@ -1,0 +1,162 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link href="coqdoc.css" rel="stylesheet" type="text/css" />
+<link href="coqdocjs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="config.js"></script>
+<script type="text/javascript" src="coqdocjs.js"></script>
+</head>
+
+<body onload="document.getElementById('content').focus()">
+  <div id="header">
+    <span class="left">
+      <span class="modulename"> <script> document.write(document.title) </script> </span>
+    </span>
+
+    <span class="button" id="toggle-proofs"></span>
+
+    <span class="right">
+      <a href="https://github.com/ianshil/CK">Project Page</a>
+      <a href="./indexpage.html"> Index </a>
+      <a href="./toc.html"> Table of Contents </a>
+    </span>
+</div>
+    <div id="content" tabindex="-1" onblur="document.getElementById('content').focus()">
+    <div id="main">
+<h1 class="libtitle">Algebra.Representation.algebra_examples</h1>
+
+<div class="code">
+</div>
+
+<div class="doc">
+<a id="lab101"></a><h1 class="section">A two-element example of the segment representation</h1>
+
+
+<div class="paragraph"> </div>
+
+    On the two-element Boolean algebra, take both modal operations to
+    be the identity. Its segment general frame is descriptive, and its
+    underlying Kripke frame refutes <span class="inlinecode">□</span> <span class="inlinecode">□</span> <span class="inlinecode">⊥</span>. The counterexample uses a
+    concrete nonexploding segment with a modal loop. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Stdlib</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <span class="id" title="library">Bool.Bool</span>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="keyword">Syntax</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Syntax.im_syntax.html#"><span class="id" title="library">im_syntax</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Kripke</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Kripke.kripke_sem.html#"><span class="id" title="library">kripke_sem</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.CK_algebras</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.CK_algebras.ck_algebra.html#"><span class="id" title="library">ck_algebra</span></a> <a class="idref" href="Algebra.CK_algebras.prime_filters.html#"><span class="id" title="library">prime_filters</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.General_frames</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.General_frames.general_frames.html#"><span class="id" title="library">general_frames</span></a> <a class="idref" href="Algebra.General_frames.descriptive_frames.html#"><span class="id" title="library">descriptive_frames</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.Representation</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.Representation.algebra_segments.html#"><span class="id" title="library">algebra_segments</span></a> <a class="idref" href="Algebra.Representation.segment_descriptive.html#"><span class="id" title="library">segment_descriptive</span></a><br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.Representation.segment_compactness.html#"><span class="id" title="library">segment_compactness</span></a>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab102"></a><h2 class="section">The algebra and its reflexive segment</h2>
+
+
+<div class="paragraph"> </div>
+
+    The proper prime filter contains just <span class="inlinecode"><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#true"><span class="id" title="constructor">true</span></a></span>. Taking it as the head
+    and as the only member of the tail gives a segment that is its own
+    modal successor. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Definition</span> <a id="identity_bool_algebra" class="idref" href="#identity_bool_algebra"><span class="id" title="definition">identity_bool_algebra</span></a> : <a class="idref" href="Algebra.CK_algebras.ck_algebra.html#ck_algebra"><span class="id" title="record">ck_algebra</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">refine</span> {| <a class="idref" href="Algebra.CK_algebras.ck_algebra.html#alg_carrier"><span class="id" title="projection">alg_carrier</span></a> := <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#bool"><span class="id" title="inductive">bool</span></a>;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<a class="idref" href="Algebra.CK_algebras.ck_algebra.html#alg_le"><span class="id" title="projection">alg_le</span></a> := <span class="id" title="keyword">fun</span> <a id="x:1" class="idref" href="#x:1"><span class="id" title="binder"><span id="x:7" class="id">x</span></span></a> <a id="y:2" class="idref" href="#y:2"><span class="id" title="binder"><span id="y:8" class="id">y</span></span></a> =&gt; <a class="idref" href="Algebra.Representation.algebra_examples.html#x:1"><span class="id" title="variable">x</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"><span class="id" title="notation">=</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#true"><span class="id" title="constructor">true</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="Algebra.Representation.algebra_examples.html#y:2"><span class="id" title="variable">y</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"><span class="id" title="notation">=</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#true"><span class="id" title="constructor">true</span></a>;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<a class="idref" href="Algebra.CK_algebras.ck_algebra.html#alg_top"><span class="id" title="projection">alg_top</span></a> := <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#true"><span class="id" title="constructor">true</span></a>; <a class="idref" href="Algebra.CK_algebras.ck_algebra.html#alg_bot"><span class="id" title="projection">alg_bot</span></a> := <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#false"><span class="id" title="constructor">false</span></a>;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<a class="idref" href="Algebra.CK_algebras.ck_algebra.html#alg_meet"><span class="id" title="projection">alg_meet</span></a> := <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#andb"><span class="id" title="definition">andb</span></a>; <a class="idref" href="Algebra.CK_algebras.ck_algebra.html#alg_join"><span class="id" title="projection">alg_join</span></a> := <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#orb"><span class="id" title="definition">orb</span></a>;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<a class="idref" href="Algebra.CK_algebras.ck_algebra.html#alg_imp"><span class="id" title="projection">alg_imp</span></a> := <span class="id" title="keyword">fun</span> <a id="x:3" class="idref" href="#x:3"><span class="id" title="binder"><span id="x:9" class="id">x</span></span></a> <a id="y:4" class="idref" href="#y:4"><span class="id" title="binder"><span id="y:10" class="id">y</span></span></a> =&gt; <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#orb"><span class="id" title="definition">orb</span></a> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#negb"><span class="id" title="definition">negb</span></a> <a class="idref" href="Algebra.Representation.algebra_examples.html#x:3"><span class="id" title="variable">x</span></a>) <a class="idref" href="Algebra.Representation.algebra_examples.html#y:4"><span class="id" title="variable">y</span></a>;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<a class="idref" href="Algebra.CK_algebras.ck_algebra.html#alg_box"><span class="id" title="projection">alg_box</span></a> := <span class="id" title="keyword">fun</span> <a id="x:5" class="idref" href="#x:5"><span class="id" title="binder"><span id="x:11" class="id">x</span></span></a> =&gt; <a class="idref" href="Algebra.Representation.algebra_examples.html#x:5"><span class="id" title="variable">x</span></a>; <a class="idref" href="Algebra.CK_algebras.ck_algebra.html#alg_diamond"><span class="id" title="projection">alg_diamond</span></a> := <span class="id" title="keyword">fun</span> <a id="x:6" class="idref" href="#x:6"><span class="id" title="binder"><span id="x:12" class="id">x</span></span></a> =&gt; <a class="idref" href="Algebra.Representation.algebra_examples.html#x:6"><span class="id" title="variable">x</span></a> |}.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">auto</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">auto</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> [] []; <span class="id" title="var">cbn</span>; <span class="id" title="tactic">intuition</span> <span class="id" title="tactic">discriminate</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> <span class="id" title="var">x</span> <span class="id" title="var">H</span>. <span class="id" title="tactic">discriminate</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">auto</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> [] []; <span class="id" title="var">cbn</span>; <span class="id" title="tactic">intuition</span> <span class="id" title="tactic">discriminate</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> [] []; <span class="id" title="var">cbn</span>; <span class="id" title="tactic">intuition</span> <span class="id" title="tactic">discriminate</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> [] [] []; <span class="id" title="var">cbn</span>; <span class="id" title="tactic">intuition</span> <span class="id" title="tactic">discriminate</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> [] []; <span class="id" title="var">cbn</span>; <span class="id" title="tactic">intuition</span> <span class="id" title="tactic">discriminate</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> [] []; <span class="id" title="var">cbn</span>; <span class="id" title="tactic">intuition</span> <span class="id" title="tactic">discriminate</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> [] [] []; <span class="id" title="var">cbn</span>; <span class="id" title="tactic">intuition</span> <span class="id" title="tactic">discriminate</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> [] [] []; <span class="id" title="var">cbn</span>; <span class="id" title="tactic">intuition</span> <span class="id" title="tactic">discriminate</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">reflexivity</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">reflexivity</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> [] []; <span class="id" title="var">cbn</span>; <span class="id" title="tactic">intuition</span> <span class="id" title="tactic">discriminate</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> [] []; <span class="id" title="var">cbn</span>; <span class="id" title="tactic">intuition</span> <span class="id" title="tactic">discriminate</span>.<br/>
+<span class="id" title="keyword">Defined</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Definition</span> <a id="boolean_proper_filter" class="idref" href="#boolean_proper_filter"><span class="id" title="definition">boolean_proper_filter</span></a> : <a class="idref" href="Algebra.CK_algebras.prime_filters.html#prime_filter"><span class="id" title="record">prime_filter</span></a> <a class="idref" href="Algebra.Representation.algebra_examples.html#identity_bool_algebra"><span class="id" title="definition">identity_bool_algebra</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">refine</span> (@<a class="idref" href="Algebra.CK_algebras.prime_filters.html#Build_prime_filter"><span class="id" title="constructor">Build_prime_filter</span></a> <a class="idref" href="Algebra.Representation.algebra_examples.html#identity_bool_algebra"><span class="id" title="definition">identity_bool_algebra</span></a> (<span class="id" title="keyword">fun</span> <a id="b:13" class="idref" href="#b:13"><span class="id" title="binder"><span id="b:14" class="id">b</span></span></a> =&gt; <a class="idref" href="Algebra.Representation.algebra_examples.html#b:13"><span class="id" title="variable">b</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"><span class="id" title="notation">=</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#true"><span class="id" title="constructor">true</span></a>) <span class="id" title="var">_</span> <span class="id" title="var">_</span> <span class="id" title="var">_</span> <span class="id" title="var">_</span>).<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">reflexivity</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> <span class="id" title="var">x</span> <span class="id" title="var">y</span> <span class="id" title="var">Hxy</span> <span class="id" title="var">Hx</span>. <span class="id" title="tactic">apply</span> <span class="id" title="var">Hxy</span>. <span class="id" title="tactic">exact</span> <span class="id" title="var">Hx</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> [] []; <span class="id" title="var">cbn</span>; <span class="id" title="tactic">intuition</span> <span class="id" title="tactic">discriminate</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> [] []; <span class="id" title="var">cbn</span>; <span class="id" title="tactic">intuition</span> <span class="id" title="tactic">discriminate</span>.<br/>
+<span class="id" title="keyword">Defined</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Definition</span> <a id="boolean_reflexive_segment" class="idref" href="#boolean_reflexive_segment"><span class="id" title="definition">boolean_reflexive_segment</span></a> : <a class="idref" href="Algebra.Representation.algebra_segments.html#alg_segment"><span class="id" title="record">alg_segment</span></a> <a class="idref" href="Algebra.Representation.algebra_examples.html#identity_bool_algebra"><span class="id" title="definition">identity_bool_algebra</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">refine</span> {| <a class="idref" href="Algebra.Representation.algebra_segments.html#seg_head"><span class="id" title="projection">seg_head</span></a> := <a class="idref" href="Algebra.Representation.algebra_examples.html#boolean_proper_filter"><span class="id" title="definition">boolean_proper_filter</span></a>;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<a class="idref" href="Algebra.Representation.algebra_segments.html#seg_tail"><span class="id" title="projection">seg_tail</span></a> := <span class="id" title="keyword">fun</span> <a id="p:15" class="idref" href="#p:15"><span class="id" title="binder"><span id="p:16" class="id">p</span></span></a> =&gt; <a class="idref" href="Algebra.Representation.algebra_examples.html#p:15"><span class="id" title="variable">p</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"><span class="id" title="notation">=</span></a> <a class="idref" href="Algebra.Representation.algebra_examples.html#boolean_proper_filter"><span class="id" title="definition">boolean_proper_filter</span></a> |}.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> <span class="id" title="var">a</span> <span class="id" title="var">Ha</span> <span class="id" title="var">p</span> <span class="id" title="var">Hp</span>. <span class="id" title="tactic">subst</span> <span class="id" title="var">p</span>. <span class="id" title="tactic">exact</span> <span class="id" title="var">Ha</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> <span class="id" title="var">a</span> <span class="id" title="var">Ha</span>. <span class="id" title="tactic">exists</span> <a class="idref" href="Algebra.Representation.algebra_examples.html#boolean_proper_filter"><span class="id" title="definition">boolean_proper_filter</span></a>. <span class="id" title="tactic">split</span>; [<span class="id" title="tactic">reflexivity</span> | <span class="id" title="tactic">exact</span> <span class="id" title="var">Ha</span>].<br/>
+<span class="id" title="keyword">Defined</span>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab103"></a><h2 class="section">Descriptiveness and failure of double-boxed bottom</h2>
+
+
+<div class="paragraph"> </div>
+
+    Descriptiveness follows from the representation theorem for all
+    CK-algebras. At the reflexive segment we can follow the modal loop
+    twice and reach the same world. Its head omits <span class="inlinecode"><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#false"><span class="id" title="constructor">false</span></a></span>, so bottom
+    fails there. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Example</span> <a id="identity_boolean_segment_descriptive" class="idref" href="#identity_boolean_segment_descriptive"><span class="id" title="definition">identity_boolean_segment_descriptive</span></a> :<br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.General_frames.descriptive_frames.html#descriptive"><span class="id" title="record">descriptive</span></a> (<a class="idref" href="Algebra.Representation.algebra_segments.html#segment_general_frame"><span class="id" title="definition">segment_general_frame</span></a> <a class="idref" href="Algebra.Representation.algebra_examples.html#identity_bool_algebra"><span class="id" title="definition">identity_bool_algebra</span></a>).<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <a class="idref" href="Algebra.Representation.segment_descriptive.html#algebra_segment_descriptive"><span class="id" title="lemma">algebra_segment_descriptive</span></a>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Example</span> <a id="identity_boolean_not_box_box_bottom" class="idref" href="#identity_boolean_not_box_box_bottom"><span class="id" title="definition">identity_boolean_not_box_box_bottom</span></a> :<br/>
+&nbsp;&nbsp;<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#63a68285c81db8f9bc456233bb9ed181"><span class="id" title="notation">~</span></a> <a class="idref" href="Kripke.kripke_sem.html#fvalid"><span class="id" title="definition">fvalid</span></a> (<a class="idref" href="Algebra.Representation.algebra_segments.html#segment_frame"><span class="id" title="definition">segment_frame</span></a> <a class="idref" href="Algebra.Representation.algebra_examples.html#identity_bool_algebra"><span class="id" title="definition">identity_bool_algebra</span></a>) (<a class="idref" href="Syntax.im_syntax.html#373f5348a1e56721b8e6227b079f6465"><span class="id" title="notation">□</span></a> <a class="idref" href="Syntax.im_syntax.html#373f5348a1e56721b8e6227b079f6465"><span class="id" title="notation">□</span></a> <a class="idref" href="Syntax.im_syntax.html#1a3a4fd597219ab65145ec13c238adc3"><span class="id" title="notation">⊥</span></a>).<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intro</span> <span class="id" title="var">Hvalid</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">set</span> (<span class="id" title="var">M</span> := <a class="idref" href="Algebra.General_frames.general_frames.html#general_model"><span class="id" title="definition">general_model</span></a> (<span class="id" title="keyword">fun</span> <span class="id" title="var">_</span> =&gt; <a class="idref" href="Algebra.Representation.algebra_segments.html#theta_admissible"><span class="id" title="definition">theta_admissible</span></a> (@<a class="idref" href="Algebra.CK_algebras.ck_algebra.html#alg_top"><span class="id" title="projection">alg_top</span></a> <a class="idref" href="Algebra.Representation.algebra_examples.html#identity_bool_algebra"><span class="id" title="definition">identity_bool_algebra</span></a>))).<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">pose</span> <span class="id" title="var">proof</span> (<span class="id" title="var">Hvalid</span> <span class="id" title="var">M</span> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#eq_refl"><span class="id" title="constructor">eq_refl</span></a> <a class="idref" href="Algebra.Representation.algebra_examples.html#boolean_reflexive_segment"><span class="id" title="definition">boolean_reflexive_segment</span></a><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<a class="idref" href="Algebra.Representation.algebra_examples.html#boolean_reflexive_segment"><span class="id" title="definition">boolean_reflexive_segment</span></a> (<span class="id" title="keyword">fun</span> <a id="a:17" class="idref" href="#a:17"><span class="id" title="binder"><span id="a:21" class="id">a</span></span></a> <a id="Ha:18" class="idref" href="#Ha:18"><span class="id" title="binder"><span id="Ha:22" class="id">Ha</span></span></a> =&gt; <a class="idref" href="Algebra.Representation.algebra_examples.html#Ha:18"><span class="id" title="variable">Ha</span></a>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<a class="idref" href="Algebra.Representation.algebra_examples.html#boolean_reflexive_segment"><span class="id" title="definition">boolean_reflexive_segment</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#eq_refl"><span class="id" title="constructor">eq_refl</span></a><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<a class="idref" href="Algebra.Representation.algebra_examples.html#boolean_reflexive_segment"><span class="id" title="definition">boolean_reflexive_segment</span></a> (<span class="id" title="keyword">fun</span> <a id="a:19" class="idref" href="#a:19"><span class="id" title="binder"><span id="a:23" class="id">a</span></span></a> <a id="Ha:20" class="idref" href="#Ha:20"><span class="id" title="binder"><span id="Ha:24" class="id">Ha</span></span></a> =&gt; <a class="idref" href="Algebra.Representation.algebra_examples.html#Ha:20"><span class="id" title="variable">Ha</span></a>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<a class="idref" href="Algebra.Representation.algebra_examples.html#boolean_reflexive_segment"><span class="id" title="definition">boolean_reflexive_segment</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#eq_refl"><span class="id" title="constructor">eq_refl</span></a>) <span class="id" title="keyword">as</span> <span class="id" title="var">Hexpl</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">change</span> (<a class="idref" href="Algebra.Representation.algebra_examples.html#boolean_reflexive_segment"><span class="id" title="definition">boolean_reflexive_segment</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"><span class="id" title="notation">=</span></a> <a class="idref" href="Algebra.Representation.algebra_segments.html#exploding_segment"><span class="id" title="definition">exploding_segment</span></a> <a class="idref" href="Algebra.Representation.algebra_examples.html#identity_bool_algebra"><span class="id" title="definition">identity_bool_algebra</span></a>) <span class="id" title="tactic">in</span> <span class="id" title="var">Hexpl</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">pose</span> <span class="id" title="var">proof</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj2"><span class="id" title="lemma">proj2</span></a> (<a class="idref" href="Algebra.Representation.algebra_segments.html#theta_bot"><span class="id" title="lemma">theta_bot</span></a> <a class="idref" href="Algebra.Representation.algebra_examples.html#boolean_reflexive_segment"><span class="id" title="definition">boolean_reflexive_segment</span></a>) <span class="id" title="var">Hexpl</span>) <span class="id" title="keyword">as</span> <span class="id" title="var">Hbot</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">discriminate</span> <span class="id" title="var">Hbot</span>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+</div>
+</div>
+<div id="footer">
+  Generated by <a href="http://coq.inria.fr/">coqdoc</a> and improved with <a href="https://github.com/tebbi/coqdocjs">CoqdocJS</a>
+</div>
+</div>
+</body>
+
+</html>

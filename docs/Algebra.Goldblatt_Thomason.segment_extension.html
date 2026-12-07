@@ -1,0 +1,214 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link href="coqdoc.css" rel="stylesheet" type="text/css" />
+<link href="coqdocjs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="config.js"></script>
+<script type="text/javascript" src="coqdocjs.js"></script>
+</head>
+
+<body onload="document.getElementById('content').focus()">
+  <div id="header">
+    <span class="left">
+      <span class="modulename"> <script> document.write(document.title) </script> </span>
+    </span>
+
+    <span class="button" id="toggle-proofs"></span>
+
+    <span class="right">
+      <a href="https://github.com/ianshil/CK">Project Page</a>
+      <a href="./indexpage.html"> Index </a>
+      <a href="./toc.html"> Table of Contents </a>
+    </span>
+</div>
+    <div id="content" tabindex="-1" onblur="document.getElementById('content').focus()">
+    <div id="main">
+<h1 class="libtitle">Algebra.Goldblatt_Thomason.segment_extension</h1>
+
+<div class="code">
+</div>
+
+<div class="doc">
+<a id="lab97"></a><h1 class="section">Segment extensions of CK-frames</h1>
+
+
+<div class="paragraph"> </div>
+
+    Starting from a frame <span class="inlinecode"><a class="idref" href="Algebra.General_frames.pruning.html#Pruning.F"><span class="id" title="variable">F</span></a></span>, take its complex algebra and then the
+    segment frame of that algebra. Each counterexample on <span class="inlinecode"><a class="idref" href="Algebra.General_frames.pruning.html#Pruning.F"><span class="id" title="variable">F</span></a></span> lifts to a
+    counterexample on this extension. Consequently validity on the
+    extension implies validity on <span class="inlinecode"><a class="idref" href="Algebra.General_frames.pruning.html#Pruning.F"><span class="id" title="variable">F</span></a></span>, the reflection property used in
+    the Goldblatt–Thomason argument. The evaluation map and the three
+    assertions of Lemma 5.3 are from Section 5 of
+    <a href="https://arxiv.org/abs/2601.03762v2">Duality for Constructive Modal Logics</a>
+    by Jim de Groot, Ian Shillito and Ranald Clouston. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="keyword">Syntax</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Syntax.im_syntax.html#"><span class="id" title="library">im_syntax</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Kripke</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Kripke.kripke_sem.html#"><span class="id" title="library">kripke_sem</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.CK_algebras</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.CK_algebras.ck_algebra.html#"><span class="id" title="library">ck_algebra</span></a> <a class="idref" href="Algebra.CK_algebras.prime_filters.html#"><span class="id" title="library">prime_filters</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.General_frames</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.General_frames.general_frames.html#"><span class="id" title="library">general_frames</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.Representation</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.Representation.algebra_segments.html#"><span class="id" title="library">algebra_segments</span></a> <a class="idref" href="Algebra.Representation.general_representation.html#"><span class="id" title="library">general_representation</span></a>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab98"></a><h2 class="section">The extension and its lifted valuations</h2>
+
+
+<div class="paragraph"> </div>
+
+    The construction starts with the full general frame on an arbitrary
+    CK-frame. A valuation gives elements of its complex algebra, which
+    become admissible sets of segments under <span class="inlinecode"><a class="idref" href="Algebra.Representation.algebra_segments.html#theta_admissible"><span class="id" title="definition">theta_admissible</span></a></span>. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Definition</span> <a id="segment_extension" class="idref" href="#segment_extension"><span class="id" title="definition">segment_extension</span></a> (<a id="F:1" class="idref" href="#F:1"><span class="id" title="binder">F</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a>) : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a> :=<br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.Representation.algebra_segments.html#segment_frame"><span class="id" title="definition">segment_frame</span></a> (<a class="idref" href="Algebra.General_frames.general_frames.html#complex_algebra"><span class="id" title="definition">complex_algebra</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#F:1"><span class="id" title="variable">F</span></a>).<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+The evaluation map η̄ of Lemma 5.3(2) sends <span class="inlinecode"><span class="id" title="var">x</span></span> to a segment whose
+    head is the filter of admissible sets containing <span class="inlinecode"><span class="id" title="var">x</span></span>. Its tail consists
+    of the evaluation filters of the modal successors of <span class="inlinecode"><span class="id" title="var">x</span></span>. The truth
+    lemma below concerns the valuation lifted from the original model. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Definition</span> <a id="segment_extension_point" class="idref" href="#segment_extension_point"><span class="id" title="definition">segment_extension_point</span></a> (<a id="F:2" class="idref" href="#F:2"><span class="id" title="binder">F</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a>) (<a id="x:3" class="idref" href="#x:3"><span class="id" title="binder">x</span></a> : @<a class="idref" href="Kripke.kripke_sem.html#nodes"><span class="id" title="method">nodes</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#F:2"><span class="id" title="variable">F</span></a>) :<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;@<a class="idref" href="Kripke.kripke_sem.html#nodes"><span class="id" title="method">nodes</span></a> (<a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#segment_extension"><span class="id" title="definition">segment_extension</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#F:2"><span class="id" title="variable">F</span></a>) :=<br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.Representation.general_representation.html#evaluation_segment"><span class="id" title="definition">evaluation_segment</span></a> (<a class="idref" href="Algebra.General_frames.general_frames.html#full_general_frame"><span class="id" title="definition">full_general_frame</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#F:2"><span class="id" title="variable">F</span></a>) <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#x:3"><span class="id" title="variable">x</span></a>.<br/>
+
+<br/>
+<span class="id" title="keyword">Definition</span> <a id="segment_extension_model" class="idref" href="#segment_extension_model"><span class="id" title="definition">segment_extension_model</span></a> (<a id="M:4" class="idref" href="#M:4"><span class="id" title="binder">M</span></a> : <a class="idref" href="Kripke.kripke_sem.html#model"><span class="id" title="class">model</span></a>) : <a class="idref" href="Kripke.kripke_sem.html#model"><span class="id" title="class">model</span></a> :=<br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.General_frames.general_frames.html#general_model"><span class="id" title="definition">general_model</span></a> (<span class="id" title="keyword">fun</span> <a id="p:5" class="idref" href="#p:5"><span class="id" title="binder">p</span></a> =&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;@<a class="idref" href="Algebra.Representation.algebra_segments.html#theta_admissible"><span class="id" title="definition">theta_admissible</span></a> (<a class="idref" href="Algebra.General_frames.general_frames.html#complex_algebra"><span class="id" title="definition">complex_algebra</span></a> (@<a class="idref" href="Kripke.kripke_sem.html#fra"><span class="id" title="method">fra</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#M:4"><span class="id" title="variable">M</span></a>)) (<a class="idref" href="Algebra.General_frames.general_frames.html#model_general_valuation"><span class="id" title="definition">model_general_valuation</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#M:4"><span class="id" title="variable">M</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#p:5"><span class="id" title="variable">p</span></a>)).<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab99"></a><h2 class="section">Truth sets in the original model</h2>
+
+
+<div class="paragraph"> </div>
+
+    Persistence makes the truth set of <span class="inlinecode">φ</span> upward closed, and explosion
+    puts the exploding world in it. It is thus an element of the complex
+    algebra, where it agrees with the algebraic evaluation of <span class="inlinecode">φ</span>. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Definition</span> <a id="model_truth_set" class="idref" href="#model_truth_set"><span class="id" title="definition">model_truth_set</span></a> (<a id="M:6" class="idref" href="#M:6"><span class="id" title="binder">M</span></a> : <a class="idref" href="Kripke.kripke_sem.html#model"><span class="id" title="class">model</span></a>) (<a id="318b893980ba1f14a5a856f2bbea644a" class="idref" href="#318b893980ba1f14a5a856f2bbea644a"><span class="id" title="binder">φ</span></a> : <a class="idref" href="Syntax.im_syntax.html#form"><span class="id" title="inductive">form</span></a>) :<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<a class="idref" href="Algebra.CK_algebras.ck_algebra.html#alg_carrier"><span class="id" title="projection">alg_carrier</span></a> (<a class="idref" href="Algebra.General_frames.general_frames.html#complex_algebra"><span class="id" title="definition">complex_algebra</span></a> (@<a class="idref" href="Kripke.kripke_sem.html#fra"><span class="id" title="method">fra</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#M:6"><span class="id" title="variable">M</span></a>)).<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">refine</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Specif.html#exist"><span class="id" title="constructor">exist</span></a> <span class="id" title="var">_</span> (<span class="id" title="keyword">fun</span> <a id="x:8" class="idref" href="#x:8"><span class="id" title="binder"><span id="x:9" class="id">x</span></span></a> =&gt; <a class="idref" href="Kripke.kripke_sem.html#forces"><span class="id" title="definition">forces</span></a> <span class="id" title="var">M</span> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#x:8"><span class="id" title="variable">x</span></a> φ) <span class="id" title="var">_</span>). <span class="id" title="tactic">split</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> <span class="id" title="var">x</span> <span class="id" title="var">y</span> <span class="id" title="var">Hxy</span> <span class="id" title="var">Hx</span>. <span class="id" title="tactic">exact</span> (<a class="idref" href="Kripke.kripke_sem.html#Persistence"><span class="id" title="lemma">Persistence</span></a> φ <span class="id" title="var">M</span> <span class="id" title="var">x</span> <span class="id" title="var">Hx</span> <span class="id" title="var">y</span> <span class="id" title="var">Hxy</span>).<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">apply</span> <a class="idref" href="Kripke.kripke_sem.html#Expl"><span class="id" title="lemma">Expl</span></a>.<br/>
+<span class="id" title="keyword">Defined</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Lemma</span> <a id="model_truth_set_eval" class="idref" href="#model_truth_set_eval"><span class="id" title="lemma">model_truth_set_eval</span></a> (<a id="M:10" class="idref" href="#M:10"><span class="id" title="binder">M</span></a> : <a class="idref" href="Kripke.kripke_sem.html#model"><span class="id" title="class">model</span></a>) (<a id="e6d4c98ae473993ff04763d655d26b6f" class="idref" href="#e6d4c98ae473993ff04763d655d26b6f"><span class="id" title="binder">φ</span></a> : <a class="idref" href="Syntax.im_syntax.html#form"><span class="id" title="inductive">form</span></a>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#model_truth_set"><span class="id" title="definition">model_truth_set</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#M:10"><span class="id" title="variable">M</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#e6d4c98ae473993ff04763d655d26b6f"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"><span class="id" title="notation">=</span></a><br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.CK_algebras.ck_algebra.html#alg_eval"><span class="id" title="definition">alg_eval</span></a> (<a class="idref" href="Algebra.General_frames.general_frames.html#complex_algebra"><span class="id" title="definition">complex_algebra</span></a> (@<a class="idref" href="Kripke.kripke_sem.html#fra"><span class="id" title="method">fra</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#M:10"><span class="id" title="variable">M</span></a>)) (<a class="idref" href="Algebra.General_frames.general_frames.html#model_general_valuation"><span class="id" title="definition">model_general_valuation</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#M:10"><span class="id" title="variable">M</span></a>) <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#e6d4c98ae473993ff04763d655d26b6f"><span class="id" title="variable">φ</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <a class="idref" href="Algebra.General_frames.general_frames.html#admissible_set_ext"><span class="id" title="lemma">admissible_set_ext</span></a>. <span class="id" title="tactic">intro</span> <span class="id" title="var">x</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">change</span> (<a class="idref" href="Kripke.kripke_sem.html#forces"><span class="id" title="definition">forces</span></a> <span class="id" title="var">M</span> <span class="id" title="var">x</span> φ <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#::type_scope:x_'&lt;-&gt;'_x"><span class="id" title="notation">&lt;-&gt;</span></a><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<a class="idref" href="Algebra.General_frames.general_frames.html#aset_holds"><span class="id" title="definition">aset_holds</span></a> (<a class="idref" href="Algebra.CK_algebras.ck_algebra.html#alg_eval"><span class="id" title="definition">alg_eval</span></a> (<a class="idref" href="Algebra.General_frames.general_frames.html#complex_algebra"><span class="id" title="definition">complex_algebra</span></a> (@<a class="idref" href="Kripke.kripke_sem.html#fra"><span class="id" title="method">fra</span></a> <span class="id" title="var">M</span>))<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<a class="idref" href="Algebra.General_frames.general_frames.html#model_general_valuation"><span class="id" title="definition">model_general_valuation</span></a> <span class="id" title="var">M</span>) φ) <span class="id" title="var">x</span>).<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">rewrite</span> <a class="idref" href="Algebra.General_frames.general_frames.html#general_algebra_truth"><span class="id" title="lemma">general_algebra_truth</span></a>.<br/>
+&nbsp;&nbsp;<span class="id" title="var">revert</span> <span class="id" title="var">x</span>. <span class="id" title="tactic">induction</span> φ; <span class="id" title="tactic">intro</span> <span class="id" title="var">x</span>; <span class="id" title="var">cbn</span> [<a class="idref" href="Kripke.kripke_sem.html#forces"><span class="id" title="definition">forces</span></a>]; <span class="id" title="tactic">try</span> <span class="id" title="tactic">reflexivity</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">rewrite</span> <span class="id" title="var">IH</span>φ1, <span class="id" title="var">IH</span>φ2. <span class="id" title="tactic">reflexivity</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">rewrite</span> <span class="id" title="var">IH</span>φ1, <span class="id" title="var">IH</span>φ2. <span class="id" title="tactic">reflexivity</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">setoid_rewrite</span> <span class="id" title="var">IH</span>φ1. <span class="id" title="tactic">setoid_rewrite</span> <span class="id" title="var">IH</span>φ2. <span class="id" title="tactic">reflexivity</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">setoid_rewrite</span> <span class="id" title="var">IH</span>φ. <span class="id" title="tactic">reflexivity</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">setoid_rewrite</span> <span class="id" title="var">IH</span>φ. <span class="id" title="tactic">reflexivity</span>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab100"></a><h2 class="section">Truth in the extension and reflection of validity</h2>
+
+
+<div class="paragraph"> </div>
+
+    Lemma 5.3(1) describes truth at every segment as membership of the
+    original truth set in its head filter. At the segment associated to
+    a world <span class="inlinecode"><span class="id" title="var">x</span></span>, its head tests membership at <span class="inlinecode"><span class="id" title="var">x</span></span> itself. This recovers
+    truth in the original model and transfers any failure of validity. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="segment_extension_truth" class="idref" href="#segment_extension_truth"><span class="id" title="lemma">segment_extension_truth</span></a> (<a id="M:12" class="idref" href="#M:12"><span class="id" title="binder">M</span></a> : <a class="idref" href="Kripke.kripke_sem.html#model"><span class="id" title="class">model</span></a>) (<a id="713be9c9aff90a1d11db78397c105d4d" class="idref" href="#713be9c9aff90a1d11db78397c105d4d"><span class="id" title="binder">φ</span></a> : <a class="idref" href="Syntax.im_syntax.html#form"><span class="id" title="inductive">form</span></a>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a id="s:14" class="idref" href="#s:14"><span class="id" title="binder">s</span></a> : @<a class="idref" href="Kripke.kripke_sem.html#nodes"><span class="id" title="method">nodes</span></a> (<a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#segment_extension"><span class="id" title="definition">segment_extension</span></a> (@<a class="idref" href="Kripke.kripke_sem.html#fra"><span class="id" title="method">fra</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#M:12"><span class="id" title="variable">M</span></a>))) :<br/>
+&nbsp;&nbsp;<a class="idref" href="Kripke.kripke_sem.html#forces"><span class="id" title="definition">forces</span></a> (<a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#segment_extension_model"><span class="id" title="definition">segment_extension_model</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#M:12"><span class="id" title="variable">M</span></a>) <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#s:14"><span class="id" title="variable">s</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#713be9c9aff90a1d11db78397c105d4d"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#::type_scope:x_'&lt;-&gt;'_x"><span class="id" title="notation">&lt;-&gt;</span></a><br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.CK_algebras.prime_filters.html#pf_holds"><span class="id" title="projection">pf_holds</span></a> (<a class="idref" href="Algebra.Representation.algebra_segments.html#seg_head"><span class="id" title="projection">seg_head</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#s:14"><span class="id" title="variable">s</span></a>) (<a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#model_truth_set"><span class="id" title="definition">model_truth_set</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#M:12"><span class="id" title="variable">M</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#713be9c9aff90a1d11db78397c105d4d"><span class="id" title="variable">φ</span></a>).<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">unfold</span> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#segment_extension_model"><span class="id" title="definition">segment_extension_model</span></a>. <span class="id" title="tactic">rewrite</span> <a class="idref" href="Algebra.Representation.algebra_segments.html#theta_truth"><span class="id" title="lemma">theta_truth</span></a>, <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#model_truth_set_eval"><span class="id" title="lemma">model_truth_set_eval</span></a>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">reflexivity</span>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+Lemma 5.3(2): the evaluation map preserves and reflects truth for
+    the lifted valuation. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="segment_extension_point_truth" class="idref" href="#segment_extension_point_truth"><span class="id" title="lemma">segment_extension_point_truth</span></a> (<a id="M:15" class="idref" href="#M:15"><span class="id" title="binder">M</span></a> : <a class="idref" href="Kripke.kripke_sem.html#model"><span class="id" title="class">model</span></a>) (<a id="x:16" class="idref" href="#x:16"><span class="id" title="binder">x</span></a> : @<a class="idref" href="Kripke.kripke_sem.html#nodes"><span class="id" title="method">nodes</span></a> (@<a class="idref" href="Kripke.kripke_sem.html#fra"><span class="id" title="method">fra</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#M:15"><span class="id" title="variable">M</span></a>))<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a id="cf2bafe08dc6a1e0f9e48d8c55d06dab" class="idref" href="#cf2bafe08dc6a1e0f9e48d8c55d06dab"><span class="id" title="binder">φ</span></a> : <a class="idref" href="Syntax.im_syntax.html#form"><span class="id" title="inductive">form</span></a>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="Kripke.kripke_sem.html#forces"><span class="id" title="definition">forces</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#M:15"><span class="id" title="variable">M</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#x:16"><span class="id" title="variable">x</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#cf2bafe08dc6a1e0f9e48d8c55d06dab"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#::type_scope:x_'&lt;-&gt;'_x"><span class="id" title="notation">&lt;-&gt;</span></a><br/>
+&nbsp;&nbsp;<a class="idref" href="Kripke.kripke_sem.html#forces"><span class="id" title="definition">forces</span></a> (<a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#segment_extension_model"><span class="id" title="definition">segment_extension_model</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#M:15"><span class="id" title="variable">M</span></a>) (<a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#segment_extension_point"><span class="id" title="definition">segment_extension_point</span></a> (@<a class="idref" href="Kripke.kripke_sem.html#fra"><span class="id" title="method">fra</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#M:15"><span class="id" title="variable">M</span></a>) <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#x:16"><span class="id" title="variable">x</span></a>) <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#cf2bafe08dc6a1e0f9e48d8c55d06dab"><span class="id" title="variable">φ</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">rewrite</span> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#segment_extension_truth"><span class="id" title="lemma">segment_extension_truth</span></a>. <span class="id" title="tactic">reflexivity</span>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+Lemma 5.3(3): validity on the segment extension, under all valuations,
+    implies validity on the original frame. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="segment_extension_reflects_validity" class="idref" href="#segment_extension_reflects_validity"><span class="id" title="lemma">segment_extension_reflects_validity</span></a> (<a id="F:18" class="idref" href="#F:18"><span class="id" title="binder">F</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a>) (<a id="811db5421995400350703bd290e285cb" class="idref" href="#811db5421995400350703bd290e285cb"><span class="id" title="binder">φ</span></a> : <a class="idref" href="Syntax.im_syntax.html#form"><span class="id" title="inductive">form</span></a>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="Kripke.kripke_sem.html#fvalid"><span class="id" title="definition">fvalid</span></a> (<a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#segment_extension"><span class="id" title="definition">segment_extension</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#F:18"><span class="id" title="variable">F</span></a>) <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#811db5421995400350703bd290e285cb"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="Kripke.kripke_sem.html#fvalid"><span class="id" title="definition">fvalid</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#F:18"><span class="id" title="variable">F</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#811db5421995400350703bd290e285cb"><span class="id" title="variable">φ</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">Hvalid</span> <span class="id" title="var">M</span> <span class="id" title="var">Hframe</span> <span class="id" title="var">x</span>. <span class="id" title="tactic">subst</span> <span class="id" title="var">F</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj2"><span class="id" title="lemma">proj2</span></a> (<a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#segment_extension_point_truth"><span class="id" title="lemma">segment_extension_point_truth</span></a> <span class="id" title="var">M</span> <span class="id" title="var">x</span> φ)).<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">exact</span> (<span class="id" title="var">Hvalid</span> (<a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#segment_extension_model"><span class="id" title="definition">segment_extension_model</span></a> <span class="id" title="var">M</span>) <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#eq_refl"><span class="id" title="constructor">eq_refl</span></a><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#segment_extension_point"><span class="id" title="definition">segment_extension_point</span></a> (@<a class="idref" href="Kripke.kripke_sem.html#fra"><span class="id" title="method">fra</span></a> <span class="id" title="var">M</span>) <span class="id" title="var">x</span>)).<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Print</span> <span class="id" title="keyword">Assumptions</span> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#segment_extension_truth"><span class="id" title="lemma">segment_extension_truth</span></a>.<br/>
+<span class="id" title="keyword">Print</span> <span class="id" title="keyword">Assumptions</span> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#segment_extension_point_truth"><span class="id" title="lemma">segment_extension_point_truth</span></a>.<br/>
+<span class="id" title="keyword">Print</span> <span class="id" title="keyword">Assumptions</span> <a class="idref" href="Algebra.Goldblatt_Thomason.segment_extension.html#segment_extension_reflects_validity"><span class="id" title="lemma">segment_extension_reflects_validity</span></a>.<br/>
+</div>
+</div>
+<div id="footer">
+  Generated by <a href="http://coq.inria.fr/">coqdoc</a> and improved with <a href="https://github.com/tebbi/coqdocjs">CoqdocJS</a>
+</div>
+</div>
+</body>
+
+</html>

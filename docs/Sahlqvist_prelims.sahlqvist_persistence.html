@@ -1,0 +1,99 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link href="coqdoc.css" rel="stylesheet" type="text/css" />
+<link href="coqdocjs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="config.js"></script>
+<script type="text/javascript" src="coqdocjs.js"></script>
+</head>
+
+<body onload="document.getElementById('content').focus()">
+  <div id="header">
+    <span class="left">
+      <span class="modulename"> <script> document.write(document.title) </script> </span>
+    </span>
+
+    <span class="button" id="toggle-proofs"></span>
+
+    <span class="right">
+      <a href="https://github.com/ianshil/CK">Project Page</a>
+      <a href="./indexpage.html"> Index </a>
+      <a href="./toc.html"> Table of Contents </a>
+    </span>
+</div>
+    <div id="content" tabindex="-1" onblur="document.getElementById('content').focus()">
+    <div id="main">
+<h1 class="libtitle">Sahlqvist_prelims.sahlqvist_persistence</h1>
+
+<div class="code">
+<span class="id" title="keyword">From</span> <span class="id" title="keyword">Syntax</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Syntax.im_syntax.html#"><span class="id" title="library">im_syntax</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Kripke</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Kripke.kripke_sem.html#"><span class="id" title="library">kripke_sem</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.General_frames</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.General_frames.general_frames.html#"><span class="id" title="library">general_frames</span></a> <a class="idref" href="Algebra.General_frames.descriptive_frames.html#"><span class="id" title="library">descriptive_frames</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Sahlqvist_prelims</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Sahlqvist_prelims.semi_descriptive.html#"><span class="id" title="library">semi_descriptive</span></a> <a class="idref" href="Sahlqvist_prelims.closed_valuations.html#"><span class="id" title="library">closed_valuations</span></a><br/>
+&nbsp;&nbsp;<a class="idref" href="Sahlqvist_prelims.sahlqvist_syntax.html#"><span class="id" title="library">sahlqvist_syntax</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_semantics.html#"><span class="id" title="library">sahlqvist_semantics</span></a> <a class="idref" href="Sahlqvist_prelims.minimum_valuation.html#"><span class="id" title="library">minimum_valuation</span></a> <a class="idref" href="Sahlqvist_prelims.minimum_closed.html#"><span class="id" title="library">minimum_closed</span></a>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab172"></a><h1 class="section">From general-frame validity to validity on the underlying frame</h1>
+
+
+<div class="paragraph"> </div>
+
+    Fix a world and a branch of the antecedent. Its minimum valuation is
+    closed, and every admissible valuation above it forces the antecedent
+    there. General validity gives the consequent under each of these
+    valuations. By continuity of positive formulas it holds under the
+    minimum valuation too, as required by the branch test. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="semi_descriptive_dagger_sahlqvist" class="idref" href="#semi_descriptive_dagger_sahlqvist"><span class="id" title="lemma">semi_descriptive_dagger_sahlqvist</span></a> {<a id="F:1" class="idref" href="#F:1"><span class="id" title="binder">F</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a>} (<a id="G:2" class="idref" href="#G:2"><span class="id" title="binder">G</span></a> : <a class="idref" href="Algebra.General_frames.general_frames.html#general_frame"><span class="id" title="record">general_frame</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_persistence.html#F:1"><span class="id" title="variable">F</span></a>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a id="Hsemi:3" class="idref" href="#Hsemi:3"><span class="id" title="binder">Hsemi</span></a> : <a class="idref" href="Sahlqvist_prelims.semi_descriptive.html#semi_descriptive_dagger"><span class="id" title="record">semi_descriptive_dagger</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_persistence.html#G:2"><span class="id" title="variable">G</span></a>) (<a id="6d99d4a7cb908e141b2f4c9b66be9fba" class="idref" href="#6d99d4a7cb908e141b2f4c9b66be9fba"><span class="id" title="binder">φ</span></a> : <a class="idref" href="Syntax.im_syntax.html#form"><span class="id" title="inductive">form</span></a>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="Sahlqvist_prelims.sahlqvist_syntax.html#sahlqvist"><span class="id" title="definition">sahlqvist</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_persistence.html#6d99d4a7cb908e141b2f4c9b66be9fba"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="Algebra.General_frames.general_frames.html#general_valid"><span class="id" title="definition">general_valid</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_persistence.html#G:2"><span class="id" title="variable">G</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_persistence.html#6d99d4a7cb908e141b2f4c9b66be9fba"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="Kripke.kripke_sem.html#fvalid"><span class="id" title="definition">fvalid</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_persistence.html#F:1"><span class="id" title="variable">F</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_persistence.html#6d99d4a7cb908e141b2f4c9b66be9fba"><span class="id" title="variable">φ</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span> [<span class="id" title="var">a</span> [ψ [-&gt; <span class="id" title="var">Hpositive</span>]]] <span class="id" title="var">Hvalid</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj2"><span class="id" title="lemma">proj2</span></a> (<a class="idref" href="Sahlqvist_prelims.minimum_valuation.html#sahlqvist_fvalid_minimum"><span class="id" title="lemma">sahlqvist_fvalid_minimum</span></a> <span class="id" title="var">F</span> <span class="id" title="var">a</span> ψ <span class="id" title="var">Hpositive</span>)).<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">w</span> <span class="id" title="var">b</span> <span class="id" title="var">Hin</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj2"><span class="id" title="lemma">proj2</span></a> (<a class="idref" href="Sahlqvist_prelims.closed_valuations.html#positive_closed_continuity_dagger"><span class="id" title="lemma">positive_closed_continuity_dagger</span></a> <span class="id" title="var">G</span> <span class="id" title="var">Hsemi</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a class="idref" href="Sahlqvist_prelims.minimum_valuation.html#minimum_valuation"><span class="id" title="definition">minimum_valuation</span></a> <span class="id" title="var">F</span> <span class="id" title="var">w</span> <span class="id" title="var">b</span>) (<a class="idref" href="Sahlqvist_prelims.minimum_closed.html#minimum_valuation_closed_dagger"><span class="id" title="lemma">minimum_valuation_closed_dagger</span></a> <span class="id" title="var">G</span> <span class="id" title="var">Hsemi</span> <span class="id" title="var">w</span> <span class="id" title="var">b</span>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;ψ <span class="id" title="var">Hpositive</span> <span class="id" title="var">w</span>)).<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">U</span> [<span class="id" title="var">Hle</span> <span class="id" title="var">HU</span>].<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">assert</span> (<span class="id" title="var">Hantecedent</span> : <a class="idref" href="Kripke.kripke_sem.html#forces"><span class="id" title="definition">forces</span></a> (<a class="idref" href="Sahlqvist_prelims.sahlqvist_semantics.html#vmodel"><span class="id" title="definition">vmodel</span></a> <span class="id" title="var">U</span>) <span class="id" title="var">w</span> (<a class="idref" href="Sahlqvist_prelims.sahlqvist_syntax.html#antecedent_form"><span class="id" title="definition">antecedent_form</span></a> <span class="id" title="var">a</span>)).<br/>
+&nbsp;&nbsp;{ <span class="id" title="tactic">eapply</span> <a class="idref" href="Sahlqvist_prelims.sahlqvist_semantics.html#positive_monotone"><span class="id" title="lemma">positive_monotone</span></a>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;- <span class="id" title="tactic">apply</span> <a class="idref" href="Sahlqvist_prelims.sahlqvist_syntax.html#positive_antecedent_form"><span class="id" title="lemma">positive_antecedent_form</span></a>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;- <span class="id" title="tactic">exact</span> <span class="id" title="var">Hle</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;- <span class="id" title="tactic">apply</span> <a class="idref" href="Sahlqvist_prelims.minimum_valuation.html#minimum_branch_satisfies_antecedent"><span class="id" title="lemma">minimum_branch_satisfies_antecedent</span></a>. <span class="id" title="tactic">exact</span> <span class="id" title="var">Hin</span>. }<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">pose</span> <span class="id" title="var">proof</span> (<span class="id" title="var">Hvalid</span> (<a class="idref" href="Sahlqvist_prelims.closed_valuations.html#valuation_as_general"><span class="id" title="definition">valuation_as_general</span></a> <span class="id" title="var">G</span> <span class="id" title="var">U</span> <span class="id" title="var">HU</span>) <span class="id" title="var">w</span>) <span class="id" title="keyword">as</span> <span class="id" title="var">Himp</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj1"><span class="id" title="lemma">proj1</span></a> (<a class="idref" href="Sahlqvist_prelims.closed_valuations.html#valuation_as_general_truth"><span class="id" title="lemma">valuation_as_general_truth</span></a> <span class="id" title="var">G</span> <span class="id" title="var">U</span> <span class="id" title="var">HU</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a class="idref" href="Sahlqvist_prelims.sahlqvist_syntax.html#antecedent_form"><span class="id" title="definition">antecedent_form</span></a> <span class="id" title="var">a</span> <a class="idref" href="Syntax.im_syntax.html#bb8d9050f9df35c0476eae46ff96b3be"><span class="id" title="notation">→</span></a> ψ) <span class="id" title="var">w</span>)) <span class="id" title="tactic">in</span> <span class="id" title="var">Himp</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">exact</span> (<span class="id" title="var">Himp</span> <span class="id" title="var">w</span> (@<a class="idref" href="Kripke.kripke_sem.html#ireach_refl"><span class="id" title="method">ireach_refl</span></a> <span class="id" title="var">F</span> <span class="id" title="var">w</span>) <span class="id" title="var">Hantecedent</span>).<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+The persistence theorem for frames satisfying D4′ follows from the
+    version with D4†. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="semi_descriptive_sahlqvist" class="idref" href="#semi_descriptive_sahlqvist"><span class="id" title="lemma">semi_descriptive_sahlqvist</span></a> {<a id="F:5" class="idref" href="#F:5"><span class="id" title="binder">F</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a>} (<a id="G:6" class="idref" href="#G:6"><span class="id" title="binder">G</span></a> : <a class="idref" href="Algebra.General_frames.general_frames.html#general_frame"><span class="id" title="record">general_frame</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_persistence.html#F:5"><span class="id" title="variable">F</span></a>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a id="Hsemi:7" class="idref" href="#Hsemi:7"><span class="id" title="binder">Hsemi</span></a> : <a class="idref" href="Sahlqvist_prelims.semi_descriptive.html#semi_descriptive"><span class="id" title="record">semi_descriptive</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_persistence.html#G:6"><span class="id" title="variable">G</span></a>) (<a id="ff6bfbc9a0c453784b0bcccf32874e12" class="idref" href="#ff6bfbc9a0c453784b0bcccf32874e12"><span class="id" title="binder">φ</span></a> : <a class="idref" href="Syntax.im_syntax.html#form"><span class="id" title="inductive">form</span></a>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="Sahlqvist_prelims.sahlqvist_syntax.html#sahlqvist"><span class="id" title="definition">sahlqvist</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_persistence.html#ff6bfbc9a0c453784b0bcccf32874e12"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="Algebra.General_frames.general_frames.html#general_valid"><span class="id" title="definition">general_valid</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_persistence.html#G:6"><span class="id" title="variable">G</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_persistence.html#ff6bfbc9a0c453784b0bcccf32874e12"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="Kripke.kripke_sem.html#fvalid"><span class="id" title="definition">fvalid</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_persistence.html#F:5"><span class="id" title="variable">F</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_persistence.html#ff6bfbc9a0c453784b0bcccf32874e12"><span class="id" title="variable">φ</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>. <span class="id" title="tactic">exact</span> (<a class="idref" href="Sahlqvist_prelims.sahlqvist_persistence.html#semi_descriptive_dagger_sahlqvist"><span class="id" title="lemma">semi_descriptive_dagger_sahlqvist</span></a> <span class="id" title="var">G</span> (<a class="idref" href="Sahlqvist_prelims.semi_descriptive.html#semi_descriptive_to_dagger"><span class="id" title="lemma">semi_descriptive_to_dagger</span></a> <span class="id" title="var">G</span> <span class="id" title="var">Hsemi</span>) φ). <span class="id" title="keyword">Qed</span>.<br/>
+</div>
+</div>
+<div id="footer">
+  Generated by <a href="http://coq.inria.fr/">coqdoc</a> and improved with <a href="https://github.com/tebbi/coqdocjs">CoqdocJS</a>
+</div>
+</div>
+</body>
+
+</html>

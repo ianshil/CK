@@ -1,0 +1,178 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link href="coqdoc.css" rel="stylesheet" type="text/css" />
+<link href="coqdocjs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="config.js"></script>
+<script type="text/javascript" src="coqdocjs.js"></script>
+</head>
+
+<body onload="document.getElementById('content').focus()">
+  <div id="header">
+    <span class="left">
+      <span class="modulename"> <script> document.write(document.title) </script> </span>
+    </span>
+
+    <span class="button" id="toggle-proofs"></span>
+
+    <span class="right">
+      <a href="https://github.com/ianshil/CK">Project Page</a>
+      <a href="./indexpage.html"> Index </a>
+      <a href="./toc.html"> Table of Contents </a>
+    </span>
+</div>
+    <div id="content" tabindex="-1" onblur="document.getElementById('content').focus()">
+    <div id="main">
+<h1 class="libtitle">Algebra.Goldblatt_Thomason.hsp_frames</h1>
+
+<div class="code">
+</div>
+
+<div class="doc">
+<a id="lab94"></a><h1 class="section">Axiomatic frame classes through their complex algebras</h1>
+
+
+<div class="paragraph"> </div>
+
+    Birkhoff's theorem expresses satisfaction of equations by an HSP
+    representation. Here the algebras are complex algebras of frames,
+    so those equations can be read as modal formulas. The main result,
+    <span class="inlinecode"><a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#axiomatic_frame_class_hsp"><span class="id" title="lemma">axiomatic_frame_class_hsp</span></a></span>, characterises axiomatic classes in
+    terms of these algebraic representations. This is Lemma 5.5 of
+    <a href="https://arxiv.org/abs/2601.03762v2">Duality for Constructive Modal Logics</a>
+    by Jim de Groot, Ian Shillito and Ranald Clouston. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="keyword">Syntax</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Syntax.im_syntax.html#"><span class="id" title="library">im_syntax</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">GHC</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="GHC.CKH.html#"><span class="id" title="library">CKH</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Kripke</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Kripke.kripke_sem.html#"><span class="id" title="library">kripke_sem</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Soundness</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Soundness.general_soundness.html#"><span class="id" title="library">general_soundness</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.CK_algebras</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.CK_algebras.ck_algebra.html#"><span class="id" title="library">ck_algebra</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.General_frames</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.General_frames.general_frames.html#"><span class="id" title="library">general_frames</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.Birkhoff</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.Birkhoff.equational_classes.html#"><span class="id" title="library">equational_classes</span></a> <a class="idref" href="Algebra.Birkhoff.birkhoff.html#"><span class="id" title="library">birkhoff</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.Algebraic_completeness</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.Algebraic_completeness.canonical_general.html#"><span class="id" title="library">canonical_general</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.Goldblatt_Thomason</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#"><span class="id" title="library">axiomatic_classes</span></a>.<br/>
+
+<br/>
+<span class="id" title="keyword">Definition</span> <a id="complex_algebra_class" class="idref" href="#complex_algebra_class"><span class="id" title="definition">complex_algebra_class</span></a> (<a id="K:1" class="idref" href="#K:1"><span class="id" title="binder">K</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <span class="id" title="keyword">Prop</span>) (<a id="A:2" class="idref" href="#A:2"><span class="id" title="binder">A</span></a> : <a class="idref" href="Algebra.CK_algebras.ck_algebra.html#ck_algebra"><span class="id" title="record">ck_algebra</span></a>) : <span class="id" title="keyword">Prop</span> :=<br/>
+&nbsp;&nbsp;<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#a883bdd010993579f99d60b3775bcf54"><span class="id" title="notation">exists</span></a> <a id="F:3" class="idref" href="#F:3"><span class="id" title="binder">F</span></a><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#a883bdd010993579f99d60b3775bcf54"><span class="id" title="notation">,</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#K:1"><span class="id" title="variable">K</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#F:3"><span class="id" title="variable">F</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#ba2b0e492d2b4675a0acf3ea92aabadd"><span class="id" title="notation">/\</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#A:2"><span class="id" title="variable">A</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"><span class="id" title="notation">=</span></a> <a class="idref" href="Algebra.General_frames.general_frames.html#complex_algebra"><span class="id" title="definition">complex_algebra</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#F:3"><span class="id" title="variable">F</span></a>.<br/>
+
+<br/>
+<span class="id" title="keyword">Definition</span> <a id="frame_theory" class="idref" href="#frame_theory"><span class="id" title="definition">frame_theory</span></a> (<a id="K:4" class="idref" href="#K:4"><span class="id" title="binder">K</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <span class="id" title="keyword">Prop</span>) (<a id="b22fe073e837927eaf1a55cd742674b8" class="idref" href="#b22fe073e837927eaf1a55cd742674b8"><span class="id" title="binder">φ</span></a> : <a class="idref" href="Syntax.im_syntax.html#form"><span class="id" title="inductive">form</span></a>) : <span class="id" title="keyword">Prop</span> :=<br/>
+&nbsp;&nbsp;<span class="id" title="keyword">forall</span> <a id="F:6" class="idref" href="#F:6"><span class="id" title="binder">F</span></a>, <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#K:4"><span class="id" title="variable">K</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#F:6"><span class="id" title="variable">F</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="Kripke.kripke_sem.html#fvalid"><span class="id" title="definition">fvalid</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#F:6"><span class="id" title="variable">F</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#b22fe073e837927eaf1a55cd742674b8"><span class="id" title="variable">φ</span></a>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab95"></a><h2 class="section">From axiom schemas to formula validity</h2>
+
+
+<div class="paragraph"> </div>
+
+    Definition 2.23 takes all frames validating every theorem of a given
+    schema extension. Frame validity is closed under substitution, and soundness
+    passes validity of the schemas to all derived theorems. Conversely,
+    each axiom is itself a theorem of the extension. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="frame_formula_class_iff_logic_class" class="idref" href="#frame_formula_class_iff_logic_class"><span class="id" title="lemma">frame_formula_class_iff_logic_class</span></a> (<a id="Lambda:7" class="idref" href="#Lambda:7"><span class="id" title="binder">Lambda</span></a> : <a class="idref" href="Syntax.im_syntax.html#form"><span class="id" title="inductive">form</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <span class="id" title="keyword">Prop</span>) (<a id="F:8" class="idref" href="#F:8"><span class="id" title="binder">F</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#validates_formulas"><span class="id" title="definition">validates_formulas</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#Lambda:7"><span class="id" title="variable">Lambda</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#F:8"><span class="id" title="variable">F</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#::type_scope:x_'&lt;-&gt;'_x"><span class="id" title="notation">&lt;-&gt;</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#logic_frame_class"><span class="id" title="definition">logic_frame_class</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#Lambda:7"><span class="id" title="variable">Lambda</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#F:8"><span class="id" title="variable">F</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">split</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> <span class="id" title="var">HF</span> φ <span class="id" title="var">Hprv</span> <span class="id" title="var">M</span> <span class="id" title="var">HM</span> <span class="id" title="var">w</span>. <span class="id" title="tactic">subst</span> <span class="id" title="var">F</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">assert</span> (<span class="id" title="var">Hax</span> : <span class="id" title="keyword">forall</span> <a id="G:9" class="idref" href="#G:9"><span class="id" title="binder"><span id="G:11" class="id">G</span></span></a>, <a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#validates_formulas"><span class="id" title="definition">validates_formulas</span></a> <span class="id" title="var">Lambda</span> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#G:9"><span class="id" title="variable">G</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="keyword">forall</span> <a id="ax:10" class="idref" href="#ax:10"><span class="id" title="binder"><span id="ax:12" class="id">ax</span></span></a>, <a class="idref" href="Algebra.Algebraic_completeness.canonical_general.html#schema_axioms"><span class="id" title="definition">schema_axioms</span></a> <span class="id" title="var">Lambda</span> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#ax:10"><span class="id" title="variable">ax</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="Kripke.kripke_sem.html#fvalid"><span class="id" title="definition">fvalid</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#G:9"><span class="id" title="variable">G</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#ax:10"><span class="id" title="variable">ax</span></a>).<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="id" title="tactic">intros</span> <span class="id" title="var">G</span> <span class="id" title="var">HG</span> <span class="id" title="var">ax</span> [ψ [<span class="id" title="var">sigma</span> [<span class="id" title="var">H</span>ψ -&gt;]]].<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <a class="idref" href="Algebra.Algebraic_completeness.canonical_general.html#frame_valid_substitution"><span class="id" title="lemma">frame_valid_substitution</span></a>, <span class="id" title="var">HG</span>, <span class="id" title="var">H</span>ψ. }<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> (<a class="idref" href="Soundness.general_soundness.html#Soundness"><span class="id" title="lemma">Soundness</span></a> (<a class="idref" href="Algebra.Algebraic_completeness.canonical_general.html#schema_axioms"><span class="id" title="definition">schema_axioms</span></a> <span class="id" title="var">Lambda</span>) (<a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#validates_formulas"><span class="id" title="definition">validates_formulas</span></a> <span class="id" title="var">Lambda</span>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="var">Hax</span> <span class="id" title="var">_</span> <span class="id" title="var">_</span> <span class="id" title="var">Hprv</span> <span class="id" title="var">M</span> <span class="id" title="var">HF</span> <span class="id" title="var">w</span>).<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">intros</span> ψ <span class="id" title="var">Hfalse</span>. <span class="id" title="var">contradiction</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> <span class="id" title="var">HF</span> φ <span class="id" title="var">H</span>φ. <span class="id" title="tactic">apply</span> <span class="id" title="var">HF</span>. <span class="id" title="tactic">apply</span> <a class="idref" href="GHC.CKH.html#Ax"><span class="id" title="constructor">Ax</span></a>. <span class="id" title="tactic">right</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <a class="idref" href="Algebra.Algebraic_completeness.canonical_general.html#schema_axioms_contains"><span class="id" title="lemma">schema_axioms_contains</span></a>. <span class="id" title="tactic">exact</span> <span class="id" title="var">H</span>φ.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab96"></a><h2 class="section">Applying Birkhoff to the common theory of a frame class</h2>
+
+
+<div class="paragraph"> </div>
+
+    If the complex algebra of <span class="inlinecode"><a class="idref" href="Algebra.General_frames.pruning.html#Pruning.F"><span class="id" title="variable">F</span></a></span> has an HSP representation over the
+    complex algebras of <span class="inlinecode"><span class="id" title="var">K</span></span>, preservation gives every formula common to
+    <span class="inlinecode"><span class="id" title="var">K</span></span>. Conversely, translate each common equation into a formula and
+    use Birkhoff to obtain the product, embedding and surjection. Both
+    arguments pass between a frame and its complex algebra by validity. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="complex_algebra_hsp_theory" class="idref" href="#complex_algebra_hsp_theory"><span class="id" title="lemma">complex_algebra_hsp_theory</span></a> (<a id="K:13" class="idref" href="#K:13"><span class="id" title="binder">K</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <span class="id" title="keyword">Prop</span>) (<a id="F:14" class="idref" href="#F:14"><span class="id" title="binder">F</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.Birkhoff.equational_classes.html#hsp_representation"><span class="id" title="definition">hsp_representation</span></a> (<a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#complex_algebra_class"><span class="id" title="definition">complex_algebra_class</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#K:13"><span class="id" title="variable">K</span></a>) (<a class="idref" href="Algebra.General_frames.general_frames.html#complex_algebra"><span class="id" title="definition">complex_algebra</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#F:14"><span class="id" title="variable">F</span></a>) <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#::type_scope:x_'&lt;-&gt;'_x"><span class="id" title="notation">&lt;-&gt;</span></a><br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#validates_formulas"><span class="id" title="definition">validates_formulas</span></a> (<a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#frame_theory"><span class="id" title="definition">frame_theory</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#K:13"><span class="id" title="variable">K</span></a>) <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#F:14"><span class="id" title="variable">F</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">split</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> <span class="id" title="var">Hrep</span> φ <span class="id" title="var">H</span>φ. <span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj1"><span class="id" title="lemma">proj1</span></a> (<a class="idref" href="Algebra.General_frames.general_frames.html#complex_algebra_validity"><span class="id" title="lemma">complex_algebra_validity</span></a> <span class="id" title="var">F</span> φ)).<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">eapply</span> (<a class="idref" href="Algebra.Birkhoff.equational_classes.html#hsp_formula_validity"><span class="id" title="lemma">hsp_formula_validity</span></a> (<a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#complex_algebra_class"><span class="id" title="definition">complex_algebra_class</span></a> <span class="id" title="var">K</span>)).<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;+ <span class="id" title="tactic">intros</span> <span class="id" title="var">A</span> [<span class="id" title="var">G</span> [<span class="id" title="var">HG</span> -&gt;]]. <span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj2"><span class="id" title="lemma">proj2</span></a> (<a class="idref" href="Algebra.General_frames.general_frames.html#complex_algebra_validity"><span class="id" title="lemma">complex_algebra_validity</span></a> <span class="id" title="var">G</span> φ)).<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <span class="id" title="var">H</span>φ, <span class="id" title="var">HG</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;+ <span class="id" title="tactic">apply</span> <a class="idref" href="Algebra.Birkhoff.equational_classes.html#hsp_representation_in_closure"><span class="id" title="lemma">hsp_representation_in_closure</span></a>. <span class="id" title="tactic">exact</span> <span class="id" title="var">Hrep</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intro</span> <span class="id" title="var">HF</span>. <span class="id" title="tactic">apply</span> <a class="idref" href="Algebra.Birkhoff.birkhoff.html#birkhoff_representation"><span class="id" title="lemma">birkhoff_representation</span></a>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">intros</span> φ ψ <span class="id" title="var">Heq</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj2"><span class="id" title="lemma">proj2</span></a> (<a class="idref" href="Algebra.Birkhoff.equational_classes.html#equation_valid_iff_formula"><span class="id" title="lemma">equation_valid_iff_formula</span></a> (<a class="idref" href="Algebra.General_frames.general_frames.html#complex_algebra"><span class="id" title="definition">complex_algebra</span></a> <span class="id" title="var">F</span>) φ ψ)).<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj2"><span class="id" title="lemma">proj2</span></a> (<a class="idref" href="Algebra.General_frames.general_frames.html#complex_algebra_validity"><span class="id" title="lemma">complex_algebra_validity</span></a> <span class="id" title="var">F</span> (<a class="idref" href="Algebra.Birkhoff.equational_classes.html#equation_formula"><span class="id" title="definition">equation_formula</span></a> φ ψ))).<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <span class="id" title="var">HF</span>. <span class="id" title="tactic">intros</span> <span class="id" title="var">G</span> <span class="id" title="var">HG</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj1"><span class="id" title="lemma">proj1</span></a> (<a class="idref" href="Algebra.General_frames.general_frames.html#complex_algebra_validity"><span class="id" title="lemma">complex_algebra_validity</span></a> <span class="id" title="var">G</span> (<a class="idref" href="Algebra.Birkhoff.equational_classes.html#equation_formula"><span class="id" title="definition">equation_formula</span></a> φ ψ))).<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj1"><span class="id" title="lemma">proj1</span></a> (<a class="idref" href="Algebra.Birkhoff.equational_classes.html#equation_valid_iff_formula"><span class="id" title="lemma">equation_valid_iff_formula</span></a> (<a class="idref" href="Algebra.General_frames.general_frames.html#complex_algebra"><span class="id" title="definition">complex_algebra</span></a> <span class="id" title="var">G</span>) φ ψ)).<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">intro</span> <span class="id" title="var">V</span>. <span class="id" title="tactic">apply</span> <span class="id" title="var">Heq</span>. <span class="id" title="tactic">exists</span> <span class="id" title="var">G</span>. <span class="id" title="tactic">split</span>; [<span class="id" title="tactic">exact</span> <span class="id" title="var">HG</span> |<span class="id" title="tactic">reflexivity</span>].<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+For an axiomatic class <span class="inlinecode"><span class="id" title="var">K</span></span>, a frame belongs to <span class="inlinecode"><span class="id" title="var">K</span></span> exactly when it
+    validates the common theory of <span class="inlinecode"><span class="id" title="var">K</span></span>. Combining this observation with
+    the preceding equivalence gives Lemma 5.5. In the reverse direction
+    the common theory itself supplies the defining schemas. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="axiomatic_frame_class_hsp" class="idref" href="#axiomatic_frame_class_hsp"><span class="id" title="lemma">axiomatic_frame_class_hsp</span></a> (<a id="K:15" class="idref" href="#K:15"><span class="id" title="binder">K</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <span class="id" title="keyword">Prop</span>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="Algebra.Goldblatt_Thomason.axiomatic_classes.html#axiomatic_frame_class"><span class="id" title="definition">axiomatic_frame_class</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#K:15"><span class="id" title="variable">K</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#::type_scope:x_'&lt;-&gt;'_x"><span class="id" title="notation">&lt;-&gt;</span></a><br/>
+&nbsp;&nbsp;<span class="id" title="keyword">forall</span> <a id="F:16" class="idref" href="#F:16"><span class="id" title="binder">F</span></a>, <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#K:15"><span class="id" title="variable">K</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#F:16"><span class="id" title="variable">F</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#::type_scope:x_'&lt;-&gt;'_x"><span class="id" title="notation">&lt;-&gt;</span></a><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<a class="idref" href="Algebra.Birkhoff.equational_classes.html#hsp_representation"><span class="id" title="definition">hsp_representation</span></a> (<a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#complex_algebra_class"><span class="id" title="definition">complex_algebra_class</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#K:15"><span class="id" title="variable">K</span></a>) (<a class="idref" href="Algebra.General_frames.general_frames.html#complex_algebra"><span class="id" title="definition">complex_algebra</span></a> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#F:16"><span class="id" title="variable">F</span></a>).<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">split</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> [<span class="id" title="var">Lambda</span> <span class="id" title="var">HK</span>] <span class="id" title="var">F</span>. <span class="id" title="tactic">rewrite</span> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#complex_algebra_hsp_theory"><span class="id" title="lemma">complex_algebra_hsp_theory</span></a>. <span class="id" title="tactic">split</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;+ <span class="id" title="tactic">intros</span> <span class="id" title="var">HF</span> φ <span class="id" title="var">H</span>φ. <span class="id" title="tactic">apply</span> <span class="id" title="var">H</span>φ, <span class="id" title="var">HF</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;+ <span class="id" title="tactic">intro</span> <span class="id" title="var">HF</span>. <span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj2"><span class="id" title="lemma">proj2</span></a> (<span class="id" title="var">HK</span> <span class="id" title="var">F</span>)). <span class="id" title="tactic">intros</span> φ <span class="id" title="var">H</span>φ.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> <span class="id" title="var">HF</span>. <span class="id" title="tactic">intros</span> <span class="id" title="var">G</span> <span class="id" title="var">HG</span>. <span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj1"><span class="id" title="lemma">proj1</span></a> (<span class="id" title="var">HK</span> <span class="id" title="var">G</span>) <span class="id" title="var">HG</span> φ <span class="id" title="var">H</span>φ).<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intro</span> <span class="id" title="var">HK</span>. <span class="id" title="tactic">exists</span> (<a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#frame_theory"><span class="id" title="definition">frame_theory</span></a> <span class="id" title="var">K</span>). <span class="id" title="tactic">intro</span> <span class="id" title="var">F</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">rewrite</span> &lt;- <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#frame_formula_class_iff_logic_class"><span class="id" title="lemma">frame_formula_class_iff_logic_class</span></a>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">rewrite</span> &lt;- <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#complex_algebra_hsp_theory"><span class="id" title="lemma">complex_algebra_hsp_theory</span></a>. <span class="id" title="tactic">apply</span> <span class="id" title="var">HK</span>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+<span class="id" title="keyword">Print</span> <span class="id" title="keyword">Assumptions</span> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#frame_formula_class_iff_logic_class"><span class="id" title="lemma">frame_formula_class_iff_logic_class</span></a>.<br/>
+<span class="id" title="keyword">Print</span> <span class="id" title="keyword">Assumptions</span> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#complex_algebra_hsp_theory"><span class="id" title="lemma">complex_algebra_hsp_theory</span></a>.<br/>
+<span class="id" title="keyword">Print</span> <span class="id" title="keyword">Assumptions</span> <a class="idref" href="Algebra.Goldblatt_Thomason.hsp_frames.html#axiomatic_frame_class_hsp"><span class="id" title="lemma">axiomatic_frame_class_hsp</span></a>.<br/>
+</div>
+</div>
+<div id="footer">
+  Generated by <a href="http://coq.inria.fr/">coqdoc</a> and improved with <a href="https://github.com/tebbi/coqdocjs">CoqdocJS</a>
+</div>
+</div>
+</body>
+
+</html>

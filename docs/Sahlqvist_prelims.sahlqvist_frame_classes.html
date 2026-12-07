@@ -1,0 +1,112 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link href="coqdoc.css" rel="stylesheet" type="text/css" />
+<link href="coqdocjs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="config.js"></script>
+<script type="text/javascript" src="coqdocjs.js"></script>
+</head>
+
+<body onload="document.getElementById('content').focus()">
+  <div id="header">
+    <span class="left">
+      <span class="modulename"> <script> document.write(document.title) </script> </span>
+    </span>
+
+    <span class="button" id="toggle-proofs"></span>
+
+    <span class="right">
+      <a href="https://github.com/ianshil/CK">Project Page</a>
+      <a href="./indexpage.html"> Index </a>
+      <a href="./toc.html"> Table of Contents </a>
+    </span>
+</div>
+    <div id="content" tabindex="-1" onblur="document.getElementById('content').focus()">
+    <div id="main">
+<h1 class="libtitle">Sahlqvist_prelims.sahlqvist_frame_classes</h1>
+
+<div class="code">
+<span class="id" title="keyword">From</span> <span class="id" title="keyword">Syntax</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Syntax.im_syntax.html#"><span class="id" title="library">im_syntax</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Kripke</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Kripke.kripke_sem.html#"><span class="id" title="library">kripke_sem</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Sahlqvist_prelims</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Sahlqvist_prelims.sahlqvist_syntax.html#"><span class="id" title="library">sahlqvist_syntax</span></a> <a class="idref" href="Sahlqvist_prelims.first_order.html#"><span class="id" title="library">first_order</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_compiler.html#"><span class="id" title="library">sahlqvist_compiler</span></a>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab170"></a><h1 class="section">The frame class defined by a set of Sahlqvist axioms</h1>
+
+
+<div class="paragraph"> </div>
+
+    The correspondence theorem extends from one axiom to a family
+    <span class="inlinecode"><span class="id" title="var">Lambda</span></span>. We show that validating every axiom and satisfying every
+    compiled correspondent define the same class of frames whenever all
+    members of <span class="inlinecode"><span class="id" title="var">Lambda</span></span> are CK-Sahlqvist formulas. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Definition</span> <a id="modal_axiom_frames" class="idref" href="#modal_axiom_frames"><span class="id" title="definition">modal_axiom_frames</span></a> (<a id="Lambda:1" class="idref" href="#Lambda:1"><span class="id" title="binder">Lambda</span></a> : <a class="idref" href="Syntax.im_syntax.html#form"><span class="id" title="inductive">form</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <span class="id" title="keyword">Prop</span>) (<a id="F:2" class="idref" href="#F:2"><span class="id" title="binder">F</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a>) : <span class="id" title="keyword">Prop</span> :=<br/>
+&nbsp;&nbsp;<span class="id" title="keyword">forall</span> <a id="4285642db9f9c7b847d79f5d0db46174" class="idref" href="#4285642db9f9c7b847d79f5d0db46174"><span class="id" title="binder">φ</span></a>, <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#Lambda:1"><span class="id" title="variable">Lambda</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#4285642db9f9c7b847d79f5d0db46174"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="Kripke.kripke_sem.html#fvalid"><span class="id" title="definition">fvalid</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#F:2"><span class="id" title="variable">F</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#4285642db9f9c7b847d79f5d0db46174"><span class="id" title="variable">φ</span></a>.<br/>
+
+<br/>
+<span class="comment">(*&nbsp;The&nbsp;class&nbsp;is&nbsp;expressed&nbsp;using&nbsp;the&nbsp;actual&nbsp;output&nbsp;of&nbsp;the&nbsp;verified<br/>
+&nbsp;&nbsp;&nbsp;compiler,&nbsp;so&nbsp;no&nbsp;additional&nbsp;choice&nbsp;of&nbsp;correspondents&nbsp;is&nbsp;needed.&nbsp;*)</span><br/>
+
+<br/>
+<span class="id" title="keyword">Definition</span> <a id="first_order_axiom_frames" class="idref" href="#first_order_axiom_frames"><span class="id" title="definition">first_order_axiom_frames</span></a> (<a id="Lambda:4" class="idref" href="#Lambda:4"><span class="id" title="binder">Lambda</span></a> : <a class="idref" href="Syntax.im_syntax.html#form"><span class="id" title="inductive">form</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <span class="id" title="keyword">Prop</span>) (<a id="F:5" class="idref" href="#F:5"><span class="id" title="binder">F</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a>) : <span class="id" title="keyword">Prop</span> :=<br/>
+&nbsp;&nbsp;<span class="id" title="keyword">forall</span> <a id="f31941f97cff399b3460ce2d587b0530" class="idref" href="#f31941f97cff399b3460ce2d587b0530"><span class="id" title="binder">φ</span></a> <a id="2da0b50a22a61fa2ece028fab9967e32" class="idref" href="#2da0b50a22a61fa2ece028fab9967e32"><span class="id" title="binder">α</span></a>, <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#Lambda:4"><span class="id" title="variable">Lambda</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#f31941f97cff399b3460ce2d587b0530"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_compiler.html#compile_correspondent"><span class="id" title="definition">compile_correspondent</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#f31941f97cff399b3460ce2d587b0530"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"><span class="id" title="notation">=</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Datatypes.html#Some"><span class="id" title="constructor">Some</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#2da0b50a22a61fa2ece028fab9967e32"><span class="id" title="variable">α</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<a class="idref" href="Sahlqvist_prelims.first_order.html#frame_satisfies"><span class="id" title="definition">frame_satisfies</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#F:5"><span class="id" title="variable">F</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#2da0b50a22a61fa2ece028fab9967e32"><span class="id" title="variable">α</span></a>.<br/>
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="sahlqvist_frame_classes" class="idref" href="#sahlqvist_frame_classes"><span class="id" title="lemma">sahlqvist_frame_classes</span></a> (<a id="Lambda:8" class="idref" href="#Lambda:8"><span class="id" title="binder">Lambda</span></a> : <a class="idref" href="Syntax.im_syntax.html#form"><span class="id" title="inductive">form</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <span class="id" title="keyword">Prop</span>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">(</span></a><span class="id" title="keyword">forall</span> <a id="d0ef999d5cf1ae64cfccc412cd27a7cb" class="idref" href="#d0ef999d5cf1ae64cfccc412cd27a7cb"><span class="id" title="binder">φ</span></a>, <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#Lambda:8"><span class="id" title="variable">Lambda</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#d0ef999d5cf1ae64cfccc412cd27a7cb"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_syntax.html#sahlqvist"><span class="id" title="definition">sahlqvist</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#d0ef999d5cf1ae64cfccc412cd27a7cb"><span class="id" title="variable">φ</span></a><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">)</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a><br/>
+&nbsp;&nbsp;<span class="id" title="keyword">forall</span> <a id="F:10" class="idref" href="#F:10"><span class="id" title="binder">F</span></a>, <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#first_order_axiom_frames"><span class="id" title="definition">first_order_axiom_frames</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#Lambda:8"><span class="id" title="variable">Lambda</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#F:10"><span class="id" title="variable">F</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#::type_scope:x_'&lt;-&gt;'_x"><span class="id" title="notation">&lt;-&gt;</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#modal_axiom_frames"><span class="id" title="definition">modal_axiom_frames</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#Lambda:8"><span class="id" title="variable">Lambda</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#F:10"><span class="id" title="variable">F</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">Hsahl</span> <span class="id" title="var">F</span>. <span class="id" title="tactic">split</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> <span class="id" title="var">Hfo</span> φ <span class="id" title="var">H</span>φ.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">destruct</span> (<a class="idref" href="Sahlqvist_prelims.sahlqvist_compiler.html#compile_correspondent_complete"><span class="id" title="lemma">compile_correspondent_complete</span></a> φ (<span class="id" title="var">Hsahl</span> φ <span class="id" title="var">H</span>φ)) <span class="id" title="keyword">as</span> [<span class="id" title="var">α</span> <span class="id" title="var">Hcompile</span>].<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj1"><span class="id" title="lemma">proj1</span></a> (<a class="idref" href="Sahlqvist_prelims.sahlqvist_compiler.html#compile_correspondent_frame_correct"><span class="id" title="lemma">compile_correspondent_frame_correct</span></a> φ <span class="id" title="var">α</span> <span class="id" title="var">Hcompile</span> <span class="id" title="var">F</span>)).<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">exact</span> (<span class="id" title="var">Hfo</span> φ <span class="id" title="var">α</span> <span class="id" title="var">H</span>φ <span class="id" title="var">Hcompile</span>).<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">intros</span> <span class="id" title="var">Hmodal</span> φ <span class="id" title="var">α</span> <span class="id" title="var">H</span>φ <span class="id" title="var">Hcompile</span>.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj2"><span class="id" title="lemma">proj2</span></a> (<a class="idref" href="Sahlqvist_prelims.sahlqvist_compiler.html#compile_correspondent_frame_correct"><span class="id" title="lemma">compile_correspondent_frame_correct</span></a> φ <span class="id" title="var">α</span> <span class="id" title="var">Hcompile</span> <span class="id" title="var">F</span>)).<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id" title="tactic">exact</span> (<span class="id" title="var">Hmodal</span> φ <span class="id" title="var">H</span>φ).<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab171"></a><h1 class="section">Transferring local consequence</h1>
+
+
+<div class="paragraph"> </div>
+
+    Completeness can now be stated using either description of the
+    frame class. The general reason is that classes containing exactly
+    the same frames induce the same local consequence relation. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Lemma</span> <a id="consequence_same_frames" class="idref" href="#consequence_same_frames"><span class="id" title="lemma">consequence_same_frames</span></a> (<a id="C:11" class="idref" href="#C:11"><span class="id" title="binder">C</span></a> <a id="D:12" class="idref" href="#D:12"><span class="id" title="binder">D</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <span class="id" title="keyword">Prop</span>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a id="Gamma:13" class="idref" href="#Gamma:13"><span class="id" title="binder">Gamma</span></a> : <a class="idref" href="Syntax.im_syntax.html#form"><span class="id" title="inductive">form</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <span class="id" title="keyword">Prop</span>) (<a id="b2587f2dbfee6497283d5741c4979e45" class="idref" href="#b2587f2dbfee6497283d5741c4979e45"><span class="id" title="binder">φ</span></a> : <a class="idref" href="Syntax.im_syntax.html#form"><span class="id" title="inductive">form</span></a>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">(</span></a><span class="id" title="keyword">forall</span> <a id="F:15" class="idref" href="#F:15"><span class="id" title="binder">F</span></a>, <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#C:11"><span class="id" title="variable">C</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#F:15"><span class="id" title="variable">F</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#::type_scope:x_'&lt;-&gt;'_x"><span class="id" title="notation">&lt;-&gt;</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#D:12"><span class="id" title="variable">D</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#F:15"><span class="id" title="variable">F</span></a><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">)</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a><br/>
+&nbsp;&nbsp;<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">(</span></a><a class="idref" href="Kripke.kripke_sem.html#loc_conseq"><span class="id" title="definition">loc_conseq</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#C:11"><span class="id" title="variable">C</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#Gamma:13"><span class="id" title="variable">Gamma</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#b2587f2dbfee6497283d5741c4979e45"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#::type_scope:x_'&lt;-&gt;'_x"><span class="id" title="notation">&lt;-&gt;</span></a> <a class="idref" href="Kripke.kripke_sem.html#loc_conseq"><span class="id" title="definition">loc_conseq</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#D:12"><span class="id" title="variable">D</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#Gamma:13"><span class="id" title="variable">Gamma</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_frame_classes.html#b2587f2dbfee6497283d5741c4979e45"><span class="id" title="variable">φ</span></a><a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">)</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">Hclasses</span>. <span class="id" title="tactic">split</span>; <span class="id" title="tactic">intros</span> <span class="id" title="var">H</span> <span class="id" title="var">M</span> <span class="id" title="var">HM</span> <span class="id" title="var">w</span> <span class="id" title="var">Hw</span>.<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">apply</span> (<span class="id" title="var">H</span> <span class="id" title="var">M</span>); [<span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj2"><span class="id" title="lemma">proj2</span></a> (<span class="id" title="var">Hclasses</span> <span class="id" title="var">_</span>)); <span class="id" title="tactic">exact</span> <span class="id" title="var">HM</span> | <span class="id" title="tactic">exact</span> <span class="id" title="var">Hw</span>].<br/>
+&nbsp;&nbsp;- <span class="id" title="tactic">apply</span> (<span class="id" title="var">H</span> <span class="id" title="var">M</span>); [<span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj1"><span class="id" title="lemma">proj1</span></a> (<span class="id" title="var">Hclasses</span> <span class="id" title="var">_</span>)); <span class="id" title="tactic">exact</span> <span class="id" title="var">HM</span> | <span class="id" title="tactic">exact</span> <span class="id" title="var">Hw</span>].<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+</div>
+</div>
+<div id="footer">
+  Generated by <a href="http://coq.inria.fr/">coqdoc</a> and improved with <a href="https://github.com/tebbi/coqdocjs">CoqdocJS</a>
+</div>
+</div>
+</body>
+
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link href="coqdoc.css" rel="stylesheet" type="text/css" />
+<link href="coqdocjs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="config.js"></script>
+<script type="text/javascript" src="coqdocjs.js"></script>
+</head>
+
+<body onload="document.getElementById('content').focus()">
+  <div id="header">
+    <span class="left">
+      <span class="modulename"> <script> document.write(document.title) </script> </span>
+    </span>
+
+    <span class="button" id="toggle-proofs"></span>
+
+    <span class="right">
+      <a href="https://github.com/ianshil/CK">Project Page</a>
+      <a href="./indexpage.html"> Index </a>
+      <a href="./toc.html"> Table of Contents </a>
+    </span>
+</div>
+    <div id="content" tabindex="-1" onblur="document.getElementById('content').focus()">
+    <div id="main">
+<h1 class="libtitle">Sahlqvist.sahlqvist_persistence</h1>
+
+<div class="code">
+<span class="id" title="keyword">From</span> <span class="id" title="keyword">Syntax</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Syntax.im_syntax.html#"><span class="id" title="library">im_syntax</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Kripke</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Kripke.kripke_sem.html#"><span class="id" title="library">kripke_sem</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Algebra.General_frames</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Algebra.General_frames.general_frames.html#"><span class="id" title="library">general_frames</span></a> <a class="idref" href="Algebra.General_frames.descriptive_frames.html#"><span class="id" title="library">descriptive_frames</span></a> <a class="idref" href="Algebra.General_frames.pruning.html#"><span class="id" title="library">pruning</span></a>.<br/>
+<span class="id" title="keyword">From</span> <span class="id" title="var">Sahlqvist_prelims</span> <span class="id" title="keyword">Require</span> <span class="id" title="keyword">Import</span> <a class="idref" href="Sahlqvist_prelims.sahlqvist_syntax.html#"><span class="id" title="library">sahlqvist_syntax</span></a> <a class="idref" href="Sahlqvist_prelims.sahlqvist_persistence.html#"><span class="id" title="library">sahlqvist_persistence</span></a>.<br/>
+
+<br/>
+</div>
+
+<div class="doc">
+<a id="lab145"></a><h1 class="section">Persistence through pruning</h1>
+
+
+<div class="paragraph"> </div>
+
+    Pruning preserves validity under admissible valuations and yields a
+    semi-descriptive general frame. On that frame, Sahlqvist persistence
+    extends validity to all valuations. The conclusion therefore concerns
+    the underlying Kripke frame after pruning. 
+</div>
+<div class="code">
+
+<br/>
+<span class="id" title="keyword">Theorem</span> <a id="sahlqvist_pruning_persistence" class="idref" href="#sahlqvist_pruning_persistence"><span class="id" title="lemma">sahlqvist_pruning_persistence</span></a> {<a id="F:1" class="idref" href="#F:1"><span class="id" title="binder">F</span></a> : <a class="idref" href="Kripke.kripke_sem.html#frame"><span class="id" title="class">frame</span></a>} (<a id="G:2" class="idref" href="#G:2"><span class="id" title="binder">G</span></a> : <a class="idref" href="Algebra.General_frames.general_frames.html#general_frame"><span class="id" title="record">general_frame</span></a> <a class="idref" href="Sahlqvist.sahlqvist_persistence.html#F:1"><span class="id" title="variable">F</span></a>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a id="HD:3" class="idref" href="#HD:3"><span class="id" title="binder">HD</span></a> : <a class="idref" href="Algebra.General_frames.descriptive_frames.html#descriptive"><span class="id" title="record">descriptive</span></a> <a class="idref" href="Sahlqvist.sahlqvist_persistence.html#G:2"><span class="id" title="variable">G</span></a>) (<a id="6d99d4a7cb908e141b2f4c9b66be9fba" class="idref" href="#6d99d4a7cb908e141b2f4c9b66be9fba"><span class="id" title="binder">φ</span></a> : <a class="idref" href="Syntax.im_syntax.html#form"><span class="id" title="inductive">form</span></a>) :<br/>
+&nbsp;&nbsp;<a class="idref" href="Sahlqvist_prelims.sahlqvist_syntax.html#sahlqvist"><span class="id" title="definition">sahlqvist</span></a> <a class="idref" href="Sahlqvist.sahlqvist_persistence.html#6d99d4a7cb908e141b2f4c9b66be9fba"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="Algebra.General_frames.general_frames.html#general_valid"><span class="id" title="definition">general_valid</span></a> <a class="idref" href="Sahlqvist.sahlqvist_persistence.html#G:2"><span class="id" title="variable">G</span></a> <a class="idref" href="Sahlqvist.sahlqvist_persistence.html#6d99d4a7cb908e141b2f4c9b66be9fba"><span class="id" title="variable">φ</span></a> <a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"><span class="id" title="notation">-&gt;</span></a> <a class="idref" href="Kripke.kripke_sem.html#fvalid"><span class="id" title="definition">fvalid</span></a> (<a class="idref" href="Algebra.General_frames.pruning.html#prune_frame"><span class="id" title="definition">prune_frame</span></a> <a class="idref" href="Sahlqvist.sahlqvist_persistence.html#G:2"><span class="id" title="variable">G</span></a>) <a class="idref" href="Sahlqvist.sahlqvist_persistence.html#6d99d4a7cb908e141b2f4c9b66be9fba"><span class="id" title="variable">φ</span></a>.<br/>
+<span class="id" title="keyword">Proof</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">intros</span> <span class="id" title="var">Hsahl</span> <span class="id" title="var">Hvalid</span>.<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">apply</span> (<a class="idref" href="Sahlqvist_prelims.sahlqvist_persistence.html#semi_descriptive_sahlqvist"><span class="id" title="lemma">semi_descriptive_sahlqvist</span></a> (<a class="idref" href="Algebra.General_frames.pruning.html#prune_general_frame"><span class="id" title="definition">prune_general_frame</span></a> <span class="id" title="var">G</span> <span class="id" title="var">HD</span>)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(<a class="idref" href="Algebra.General_frames.pruning.html#prune_semi_descriptive"><span class="id" title="lemma">prune_semi_descriptive</span></a> <span class="id" title="var">G</span> <span class="id" title="var">HD</span>) φ <span class="id" title="var">Hsahl</span>).<br/>
+&nbsp;&nbsp;<span class="id" title="tactic">apply</span> (<a class="idref" href="http://rocq-prover.org/doc/V9.3.0/corelib//Corelib.Init.Logic.html#proj1"><span class="id" title="lemma">proj1</span></a> (<a class="idref" href="Algebra.General_frames.pruning.html#prune_validity"><span class="id" title="lemma">prune_validity</span></a> <span class="id" title="var">G</span> <span class="id" title="var">HD</span> φ)). <span class="id" title="tactic">exact</span> <span class="id" title="var">Hvalid</span>.<br/>
+<span class="id" title="keyword">Qed</span>.<br/>
+</div>
+</div>
+<div id="footer">
+  Generated by <a href="http://coq.inria.fr/">coqdoc</a> and improved with <a href="https://github.com/tebbi/coqdocjs">CoqdocJS</a>
+</div>
+</div>
+</body>
+
+</html>

@@ -2,6 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 
 <head>
+<title>CK — Table of Contents</title>
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <link href="coqdoc.css" rel="stylesheet" type="text/css" />
 <link href="coqdocjs.css" rel="stylesheet" type="text/css"/>
@@ -26,8 +27,9 @@
     <div id="content" tabindex="-1" onblur="document.getElementById('content').focus()">
     <div id="main">
 <div id="toc">
+<p><strong>Jump to</strong> <a href="#syntax">Syntax and semantics</a> · <a href="#interpolation">Uniform interpolation</a> · <a href="#algebra">Algebra and general frames</a> · <a href="#preliminaries">Sahlqvist preliminaries</a> · <a href="#sahlqvist">Sahlqvist completeness</a></p>
 
-<h2><a href="Syntax.im_syntax.html">Syntax</a></h2>
+<h2 id="syntax"><a href="Syntax.im_syntax.html">Syntax</a></h2>
 
 <h2><a>Generalised Hilbert calculus CK with axioms</a></h2>
 <ul class="doclist">
@@ -199,12 +201,12 @@
 <li><a href="Conservativity.CK_wCD_Nd_not_conserv_CK.html">Non-conservativity of CK + wCD + Nd over CK</a>
 
 </li>
-<li><a href="Conservativity.CK_Idb_Nd_not_incl_CK_Cd_Idb_Ndb.html">CK + Cd + Idb + Ndb is not included in CK + Idb + Nd</a>
+<li><a href="Conservativity.CK_Idb_Nd_not_incl_CK_Cd_Idb_Ndb.html">A diamond-free theorem of CK + Idb + Nd separating it from CK + Cd + Idb + Ndb and CK + Idb + Ndb</a>
 
 </li>
 </ul>
 
-<h2><a>Uniform interpolation à la Pitts</a></h2>
+<h2 id="interpolation"><a>Uniform interpolation à la Pitts</a></h2>
 <ul class="doclist">
 <li><a href="Sequent.syntax_facts.html">Additional facts about the syntax for sequents</a>
 
@@ -264,6 +266,114 @@
 </li>
 </ul>
   
+<h2 id="algebra">Algebra and general frames</h2>
+<ul class="doclist">
+  <li><strong>CK-algebras</strong>
+    <ul class="doclist">
+      <li><a href="Algebra.CK_algebras.ck_algebra.html">CK-algebras and formula validity</a></li>
+      <li><a href="Algebra.CK_algebras.algebra_products.html">Products of CK-algebras and their projections</a></li>
+      <li><a href="Algebra.CK_algebras.set_maximality.html">Zorn’s lemma for families of sets</a></li>
+      <li><a href="Algebra.CK_algebras.prime_filters.html">Prime-filter extension and separation</a></li>
+    </ul>
+  </li>
+  <li><strong>General frames</strong>
+    <ul class="doclist">
+      <li><a href="Algebra.General_frames.general_frames.html">General frames and their algebras of admissible sets</a></li>
+      <li><a href="Algebra.General_frames.frame_morphisms.html">Bounded morphisms of CK-frames</a></li>
+      <li><a href="Algebra.General_frames.general_morphisms.html">Bounded morphisms of general frames</a></li>
+      <li><a href="Algebra.General_frames.descriptive_frames.html">Descriptive general frames</a></li>
+      <li><a href="Algebra.General_frames.pruning.html">Pruning a descriptive general frame</a></li>
+    </ul>
+  </li>
+  <li><strong>Representation by segments</strong>
+    <ul class="doclist">
+      <li><a href="Algebra.Representation.algebra_segments.html">Representing a CK-algebra by sets of segments</a></li>
+      <li><a href="Algebra.Representation.segment_compactness.html">Compactness of the segment frame</a></li>
+      <li><a href="Algebra.Representation.segment_descriptive.html">Descriptiveness of the segment frame</a></li>
+      <li><a href="Algebra.Representation.general_representation.html">Recovering a descriptive frame from its algebra of admissible sets</a></li>
+      <li><a href="Algebra.Representation.algebra_examples.html">The segment representation of a two-element algebra</a></li>
+      <li><a href="Algebra.Representation.prime_filter_morphisms.html">Prime filters under algebra homomorphisms</a></li>
+      <li><a href="Algebra.Representation.segment_surjections.html">Segment frames of surjective homomorphic images</a></li>
+    </ul>
+  </li>
+  <li><strong>Algebraic soundness and completeness</strong>
+    <ul class="doclist">
+      <li><a href="Algebra.Algebraic_completeness.canonical_general.html">The canonical general frame for a schema extension of CK</a></li>
+      <li><a href="Algebra.Algebraic_completeness.algebra_soundness.html">Soundness for degree-preserving consequence</a></li>
+      <li><a href="Algebra.Algebraic_completeness.degree_completeness.html">Completeness for degree-preserving consequence</a></li>
+    </ul>
+  </li>
+  <li><strong>Birkhoff’s theorem</strong>
+    <ul class="doclist">
+      <li><a href="Algebra.Birkhoff.birkhoff_syntax.html">Algebraic terms and CK formulas</a></li>
+      <li><a href="Algebra.Birkhoff.equational_classes.html">Preservation of equations under homomorphic images, subalgebras and products</a></li>
+      <li><a href="Algebra.Birkhoff.birkhoff.html">Birkhoff’s theorem for CK-algebras</a></li>
+    </ul>
+  </li>
+  <li><strong>Frame constructions</strong>
+    <ul class="doclist">
+      <li><a href="Algebra.Frame_constructions.generated_subframes.html">Generated subframes</a></li>
+      <li><a href="Algebra.Frame_constructions.frame_coproducts.html">Coproducts of CK-frames</a></li>
+      <li><a href="Algebra.Frame_constructions.coproduct_algebra.html">The complex algebra of a coproduct</a></li>
+    </ul>
+  </li>
+  <li><strong>Goldblatt–Thomason conditions</strong>
+    <ul class="doclist">
+      <li><a href="Algebra.Goldblatt_Thomason.axiomatic_classes.html">Closure properties of axiomatic frame classes</a></li>
+      <li><a href="Algebra.Goldblatt_Thomason.segment_extension.html">Segment extensions and reflection of validity</a></li>
+      <li><a href="Algebra.Goldblatt_Thomason.hsp_frames.html">Axiomatic frame classes through their complex algebras</a></li>
+      <li><a href="Algebra.Goldblatt_Thomason.goldblatt_thomason.html">The forward Goldblatt–Thomason theorem and the homomorphic-image step of the converse</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="preliminaries">Sahlqvist preliminaries</h2>
+<ul class="doclist">
+  <li><strong>Syntax, semantics and minimum valuations</strong>
+    <ul class="doclist">
+      <li><a href="Sahlqvist_prelims.sahlqvist_syntax.html">CK-Sahlqvist formulas and normal forms for antecedents</a></li>
+      <li><a href="Sahlqvist_prelims.sahlqvist_semantics.html">Positive formulas and the interpretation of iterated boxes</a></li>
+      <li><a href="Sahlqvist_prelims.minimum_valuation.html">Minimum valuations for branches of an antecedent</a></li>
+      <li><a href="Sahlqvist_prelims.boxed_path_images.html">Extending a box path at its endpoint</a></li>
+    </ul>
+  </li>
+  <li><strong>First-order correspondence</strong>
+    <ul class="doclist">
+      <li><a href="Sahlqvist_prelims.first_order.html">First-order frame language and the standard translation</a></li>
+      <li><a href="Sahlqvist_prelims.first_order_minimum.html">First-order definitions of box paths and minimum valuations</a></li>
+      <li><a href="Sahlqvist_prelims.first_order_correspondence.html">First-order frame correspondents and their correctness</a></li>
+      <li><a href="Sahlqvist_prelims.sahlqvist_recognition.html">Recognising CK-Sahlqvist formulas</a></li>
+      <li><a href="Sahlqvist_prelims.sahlqvist_compiler.html">A verified compiler from CK-Sahlqvist formulas to frame conditions</a></li>
+      <li><a href="Sahlqvist_prelims.sahlqvist_frame_classes.html">Frame classes defined by axiom families and their compiled correspondents</a></li>
+    </ul>
+  </li>
+  <li><strong>Persistence on semi-descriptive frames</strong>
+    <ul class="doclist">
+      <li><a href="Sahlqvist_prelims.semi_descriptive.html">Semi-descriptive frames, compactness and closed modal images</a></li>
+      <li><a href="Sahlqvist_prelims.closed_valuations.html">Continuity of positive formulas at closed valuations</a></li>
+      <li><a href="Sahlqvist_prelims.minimum_closed.html">Closedness of box-path endpoints and minimum valuations</a></li>
+      <li><a href="Sahlqvist_prelims.sahlqvist_persistence.html">From validity on a semi-descriptive general frame to validity on its underlying Kripke frame</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="sahlqvist">Sahlqvist completeness and examples</h2>
+<ul class="doclist">
+  <li><strong>Pruning and completeness</strong>
+    <ul class="doclist">
+      <li><a href="Sahlqvist.sahlqvist_persistence.html">From validity on a descriptive frame to validity on its pruned Kripke frame</a></li>
+      <li><a href="Sahlqvist.sahlqvist_completeness.html">Soundness and strong completeness for CK-Sahlqvist extensions</a></li>
+    </ul>
+  </li>
+  <li><strong>Worked examples</strong>
+    <ul class="doclist">
+      <li><a href="Sahlqvist.sahlqvist_examples.html">Box T and seriality via minimum valuations</a></li>
+      <li><a href="Sahlqvist.first_order_examples.html">Computed correspondents for box T, seriality, branching and nested modalities</a></li>
+      <li><a href="Sahlqvist.completeness_examples.html">Soundness and strong completeness for CK extended by seriality or by box T</a></li>
+    </ul>
+  </li>
+</ul>
+
 </div>
 </div>
 <div id="footer">
