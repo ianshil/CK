@@ -115,6 +115,36 @@ Proof.
     + exists u'. auto.
 Qed.
 
+(** Lemma 2.7 of Canonicity Chronicles for Constructive Modal Logics.
+    Iterated boxes quantify over modal paths from each future of the
+    starting world. A final diamond requires a witness one modal step
+    beyond each endpoint.
+*)
+
+Lemma backward_confluent_box_paths (M : model) n A w :
+  backward_confluent (@fra M) ->
+  (forces M w (slf_box n A) <->
+   forall v u, ireachable w v -> Scott_Lemmon_path (@fra M) n v u ->
+     forces M u A) /\
+  (forces M w (slf_box n (◊ A)) <->
+   forall v u, ireachable w v -> Scott_Lemmon_path (@fra M) n v u ->
+     exists s, mreachable u s /\ forces M s A).
+Proof.
+  intro Hback. split.
+  - split.
+    + apply Scott_Lemmon_box_path.
+    + apply Scott_Lemmon_box_pure_sufficient, Hback.
+  - split.
+    + intros Hbox v u Hwv Hpath.
+      exact (Scott_Lemmon_box_path M n (◊ A) w Hbox v u Hwv Hpath
+               u (ireach_refl u)).
+    + intro Hpaths. apply (Scott_Lemmon_box_pure_sufficient M Hback).
+      intros v u Hwv Hpath t Hut.
+      destruct (Scott_Lemmon_path_lift (@fra M) Hback n v u t Hpath Hut)
+        as [v' [Hvv' Hpath']].
+      apply (Hpaths v' t); [eapply ireach_tran; eassumption | exact Hpath'].
+Qed.
+
 (** ** From the frame condition to validity
 
     At each future chosen by the game, an initial diamond in the antecedent
