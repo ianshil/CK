@@ -15,6 +15,13 @@ This far, it contains four distinct projects:
 Compiling the project requires Rocq version 9.3.0 and may not compile on other versions. One may enforce this locally by running
 `opam pin coq 9.3.0` in the project folder.
 
+Furthermore, the project depends on the packages stdpp 1.13.0 and Equations
+1.3.2+9.3. To install them, run
+
+```sh
+opam install rocq-stdpp.1.13.0 rocq-equations.1.3.2+9.3
+```
+
 ### Instruction
 
 The proof library compiles with `make all`.
